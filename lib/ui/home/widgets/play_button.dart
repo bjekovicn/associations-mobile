@@ -1,0 +1,66 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'styled_button.dart';
+import '/ui/home/state/home_bloc.dart';
+import '/ui/home/state/home_state.dart';
+import '/core/extensions/extensions.dart';
+import '/ui/home/widgets/game_type_chip.dart';
+
+class PlayButton extends StatelessWidget {
+  const PlayButton({
+    super.key,
+    required this.onTap,
+  });
+  final void Function() onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Stack(
+        children: [
+          StyledButton(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.play_arrow_outlined,
+                  size: 40,
+                  color: Colors.amber,
+                ),
+                Text(
+                  'Počni Igru',
+                  textAlign: TextAlign.center,
+                  style: context.textTheme.titleLarge!.copyWith(
+                    color: Colors.amber,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 8),
+              ],
+            ),
+          ),
+          BlocBuilder<HomeBloc, HomeState>(
+            builder: (_, state) {
+              if (state is CategoryLoaded &&
+                  state.categories.any((e) => e.isSelected)) {
+                return GameTypeChip(
+                  text: 'Prilagođeno',
+                  primaryColor: Colors.amber,
+                  secondaryColor: Color(0xff371F41),
+                );
+              }
+              return GameTypeChip(
+                text: 'Nasumično',
+                secondaryColor: Colors.amber,
+                primaryColor: Color(0xff371F41),
+              );
+            },
+          )
+        ],
+      ),
+    );
+  }
+}
