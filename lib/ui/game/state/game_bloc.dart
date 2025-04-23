@@ -7,25 +7,33 @@ import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
+import '/app/associations/domain/entities/association_answers_collector.dart';
 
-var _questionsCount = 2;
-var _roundDelaySeconds = 2;
+var _questionsCount = 10;
 
 @injectable
 class GameBloc extends Bloc<GameEvent, GameState> {
+  final int seconds;
   final String userUuid;
   final AssociationsRepository repository;
   final List<int> categoriesIdList;
 
+  final _answersCollector = AssociationAnswersCollector();
+
   GameBloc(
+    this.seconds,
     this.userUuid,
     this.categoriesIdList,
     this.repository,
   ) : super(InitialGameState()) {
     on<FetchAssociationsEvent>(_onFetchAssociations);
+    on<ShowAssociationEvent>(_onShowNewAssociation);
     on<AnswerCorrectEvent>(_onAnswerCorrect);
     on<AnswerWrongEvent>(_onAnswerWrong);
     on<GameEndEvent>(_onGameEnd);
+    on<UpdateAssociationsHistoryEvent>(
+      _onUpdateAssociationsHistory,
+    );
   }
   final _associations = <AssociationEntity>[];
 
@@ -39,16 +47,37 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     result.fold(
       (failure) => emit(GameErrorState(failure: failure)),
       (associations) {
-        if (associations.isEmpty) return;
-        //
         _associations.addAll(associations);
-        emit(NewAssociationGameState(
-          correctCount: state.correctCount,
-          incorrectCount: state.incorrectCount,
-          entity: _associations.removeAt(0),
-        ));
+        add(ShowAssociationEvent());
       },
     );
+  }
+
+  Future<void> _onUpdateAssociationsHistory(
+    UpdateAssociationsHistoryEvent event,
+    Emitter<GameState> emit,
+  ) async {
+    if (_answersCollector.isEmpty()) return;
+
+    repository.addManyAssociationHistories(
+      userUuid,
+      _answersCollector.answers,
+    );
+  }
+
+  void _onShowNewAssociation(
+    ShowAssociationEvent event,
+    Emitter<GameState> emit,
+  ) async {
+    if (_associations.isEmpty) {
+      return add(FetchAssociationsEvent());
+    }
+
+    emit(NewAssociationGameState(
+      entity: _associations.removeAt(0),
+      correctCount: state.correctCount,
+      incorrectCount: state.incorrectCount,
+    ));
   }
 
   void _onAnswerCorrect(
@@ -57,13 +86,15 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   ) async {
     if (state is! NewAssociationGameState) return;
 
+    //RECORD THE CORRECT ANSWER
+    final association = state.currentAssociation!;
+    _answersCollector.addCorrect(association.id);
+
     emit(CorrectAnswerGameState(
       entity: state.currentAssociation!,
       correctCount: state.correctCount + 1,
       incorrectCount: state.incorrectCount,
     ));
-
-    await _emitNextAssociation(emit);
   }
 
   void _onAnswerWrong(
@@ -72,34 +103,24 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   ) async {
     if (state is! NewAssociationGameState) return;
 
+    //RECORD THE INCORRECT ANSWER
+    final association = state.currentAssociation!;
+    _answersCollector.addIncorrect(association.id);
+
     emit(WrongAnswerGameState(
       entity: state.currentAssociation!,
       correctCount: state.correctCount,
       incorrectCount: state.incorrectCount + 1,
     ));
-
-    await _emitNextAssociation(emit);
   }
 
   void _onGameEnd(
     GameEndEvent event,
     Emitter<GameState> emit,
   ) {
+    add(UpdateAssociationsHistoryEvent());
+
     emit(GameOverState(
-      correctCount: state.correctCount,
-      incorrectCount: state.incorrectCount,
-    ));
-  }
-
-  Future<void> _emitNextAssociation(
-    Emitter<GameState> emit,
-  ) async {
-    await Future.delayed(Duration(seconds: _roundDelaySeconds));
-
-    if (_associations.isEmpty) return add(FetchAssociationsEvent());
-
-    emit(NewAssociationGameState(
-      entity: _associations.removeAt(0),
       correctCount: state.correctCount,
       incorrectCount: state.incorrectCount,
     ));

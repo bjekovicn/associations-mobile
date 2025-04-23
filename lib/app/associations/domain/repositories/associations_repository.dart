@@ -7,4 +7,7 @@ abstract class AssociationsRepository {
   Future<Either<Failure, List<AssociationEntity>>>
       getRandomAssociationsByCategories(
           List<int>? categoriesIdList, int count, String userUuid);
+
+  Future<Either<Failure, void>> addManyAssociationHistories(
+      String userUuid, Map<int, bool> associations);
 }

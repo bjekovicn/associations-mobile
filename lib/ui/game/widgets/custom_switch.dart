@@ -27,8 +27,8 @@ class _CustomSwitchState extends State<CustomSwitch> {
         width: 54,
         height: 30,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          color: widget.value ? Colors.green : Colors.grey,
+          borderRadius: BorderRadius.circular(10),
+          color: widget.value ? Colors.amber : Colors.deepPurple,
         ),
         child: Row(
           mainAxisAlignment:
@@ -41,7 +41,7 @@ class _CustomSwitchState extends State<CustomSwitch> {
                 width: 24,
                 height: 24,
                 decoration: BoxDecoration(
-                  shape: BoxShape.circle,
+                  borderRadius: BorderRadius.circular(8),
                   color: Colors.white,
                   boxShadow: [
                     BoxShadow(

@@ -1,4 +1,4 @@
-package com.example.associations
+package com.nb.associations
 
 import io.flutter.embedding.android.FlutterActivity
 

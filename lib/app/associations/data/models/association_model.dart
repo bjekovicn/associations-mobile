@@ -1,17 +1,23 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:json_annotation/json_annotation.dart';
 
-part 'association_model.freezed.dart';
 part 'association_model.g.dart';
 
-@freezed
-class AssociationModel with _$AssociationModel {
-  const factory AssociationModel({
-    required int id,
-    required String name,
-    required String? description,
-    required String categoryName,
-  }) = _AssociationModel;
+@JsonSerializable()
+class AssociationModel {
+  final int id;
+  final String name;
+  final String? description;
+  final String categoryName;
 
-  factory AssociationModel.fromJson(Map<String, Object?> json) =>
+  AssociationModel({
+    required this.id,
+    required this.name,
+    this.description,
+    required this.categoryName,
+  });
+
+  factory AssociationModel.fromJson(Map<String, dynamic> json) =>
       _$AssociationModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$AssociationModelToJson(this);
 }

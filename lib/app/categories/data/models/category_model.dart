@@ -1,16 +1,21 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:json_annotation/json_annotation.dart';
 
-part 'category_model.freezed.dart';
 part 'category_model.g.dart';
 
-@freezed
-class CategoryModel with _$CategoryModel {
-  factory CategoryModel({
-    required int id,
-    required String name,
-    String? photo,
-  }) = _CategoryModel;
+@JsonSerializable()
+class CategoryModel {
+  final int id;
+  final String name;
+  final String? photo;
+
+  CategoryModel({
+    required this.id,
+    required this.name,
+    this.photo,
+  });
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) =>
       _$CategoryModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CategoryModelToJson(this);
 }

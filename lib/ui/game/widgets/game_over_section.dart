@@ -1,3 +1,4 @@
+import 'package:associations/ui/home/widgets/styled_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -32,10 +33,25 @@ class GameOverSection extends StatelessWidget {
           },
         ),
         const SizedBox(height: 40),
-        ElevatedButton(
-          onPressed: context.nav.pop,
-          child: Text('Nazad'),
-        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            StyledButton(
+              padding: EdgeInsets.symmetric(
+                horizontal: 30,
+                vertical: 8,
+              ),
+              onTap: context.nav.pop,
+              child: Text(
+                'Nazad',
+                style: context.textTheme.bodyLarge!.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        )
       ],
     );
   }

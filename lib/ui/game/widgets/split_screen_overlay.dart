@@ -9,12 +9,12 @@ class SplitScreenOverlay extends StatelessWidget {
       children: [
         Expanded(
           child: Container(
-            color: Colors.green.withValues(alpha: 0.4),
+            color: Colors.green.withValues(alpha: 0.6),
           ),
         ),
         Expanded(
           child: Container(
-            color: Colors.red.withValues(alpha: 0.6),
+            color: Colors.red.withValues(alpha: 0.5),
           ),
         ),
       ],

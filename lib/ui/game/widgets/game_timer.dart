@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '/ui/game/state/game_bloc.dart';
 import '/core/extensions/extensions.dart';
 
 class GameTimer extends StatefulWidget {
@@ -16,11 +18,12 @@ class GameTimer extends StatefulWidget {
 
 class _GameTimerState extends State<GameTimer> {
   late Timer _timer;
-  var _remainingSeconds = 60;
+  late int _remainingSeconds;
 
   @override
   void initState() {
     super.initState();
+    _remainingSeconds = context.read<GameBloc>().seconds;
     _timer = Timer.periodic(const Duration(seconds: 1), _timerCallback);
   }
 

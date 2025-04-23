@@ -3,16 +3,19 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '/di.dart';
+import '/gen/assets.gen.dart';
 import '/ui/shared/common_error.dart';
 import '/ui/home/state/home_bloc.dart';
 import '/ui/game/state/game_bloc.dart';
-import '/ui/shared/common_loading.dart';
 import '/ui/shared/common_no_data.dart';
+import '/ui/shared/common_loading.dart';
 import '/ui/home/state/home_state.dart';
 import '/ui/home/state/home_event.dart';
 import '/core/extensions/extensions.dart';
 import '/ui/game/screens/game_screen.dart';
 import '/ui/home/widgets/play_button.dart';
+import '/ui/home/widgets/styled_button.dart';
+import '/ui/shared/common_bottom_sheet.dart';
 import '/ui/home/widgets/categories_info.dart';
 import '/ui/home/widgets/category_grid_view.dart';
 import '/ui/game/screens/game_control_screen.dart';
@@ -49,16 +52,28 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(20),
+      body: Container(
+        height: double.infinity,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            fit: BoxFit.cover,
+            image: AssetImage(Assets.image.background.path),
+          ),
+        ),
         child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisSize: MainAxisSize.max,
             children: [
               const SizedBox(height: 50),
-              PlayButton(onTap: _startGame),
+              PlayButton(
+                onTap: () async {
+                  final selectedTime = await _selectTime();
+                  if (selectedTime == null) return;
+                  _startGame(selectedTime);
+                },
+              ),
               const SizedBox(height: 30),
-
               CategoriesInfo(),
               const SizedBox(height: 10),
               //
@@ -83,7 +98,37 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _startGame() {
+  Future<int?> _selectTime() async {
+    return await showModalBottomSheet<int>(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(16),
+        ),
+      ),
+      builder: (context) {
+        return CommonBottomSheet(
+          title: 'Izaberi vreme trajanja igre',
+          children: [60, 90, 120, 150].map((seconds) {
+            return StyledButton(
+              padding: EdgeInsets.symmetric(vertical: 10),
+              child: Text(
+                '${seconds}s',
+                style: TextStyle(
+                  fontSize: 18,
+                  color: Colors.amber,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              onTap: () => Navigator.pop(context, seconds),
+            );
+          }).toList(),
+        );
+      },
+    );
+  }
+
+  void _startGame(int selectedTime) async {
     final homeBloc = context.read<HomeBloc>();
     if (homeBloc.state is! CategoryLoaded) return;
 
@@ -96,10 +141,9 @@ class _HomeScreenState extends State<HomeScreen> {
       MaterialPageRoute(
         builder: (_) => BlocProvider(
           create: (_) => GameBloc(
+            selectedTime,
             sharedPreferences.userUuid,
-            selectedCategories.map((category) {
-              return category.id;
-            }).toList(),
+            selectedCategories.map((category) => category.id).toList(),
             getIt<AssociationsRepository>(),
           ),
           child: GameControlScreen(

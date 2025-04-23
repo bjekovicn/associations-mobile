@@ -2,6 +2,10 @@ abstract class GameEvent {}
 
 class FetchAssociationsEvent extends GameEvent {}
 
+class UpdateAssociationsHistoryEvent extends GameEvent {}
+
+class ShowAssociationEvent extends GameEvent {}
+
 class AnswerCorrectEvent extends GameEvent {}
 
 class AnswerWrongEvent extends GameEvent {}

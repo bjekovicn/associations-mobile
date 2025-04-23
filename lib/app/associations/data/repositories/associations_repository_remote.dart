@@ -1,3 +1,4 @@
+import 'package:associations/app/associations/data/models/bulk_association_history_request.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 
@@ -29,6 +30,23 @@ class AssociationsRepositoryRemote implements AssociationsRepository {
       }).toList();
 
       return Right(entities);
+    } catch (exception) {
+      return Left(Failure.handle(exception));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> addManyAssociationHistories(
+      String userUuid, Map<int, bool> associations) async {
+    try {
+      await _apiService.addManyAssociationHistories(
+        BulkAssociationHistoryRequest(
+          userUuid: userUuid,
+          associations: associations,
+        ),
+      );
+
+      return const Right(null);
     } catch (exception) {
       return Left(Failure.handle(exception));
     }

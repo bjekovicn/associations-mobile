@@ -2,54 +2,51 @@ import '/core/enumerations/response_messages.dart';
 
 extension ResponseMessageExtension on ResponseMessage {
   String get localized {
-    //TODO
-    final localization = null;
-
     switch (this) {
       case ResponseMessage.success:
-        return localization?.success ?? 'Operation successful';
+        return 'Uspeh';
 
       case ResponseMessage.noContent:
-        return localization?.no_content ?? 'No content available';
+        return 'Trenutno nema dostupnog sadržaja. Molimo pokušajte ponovo kasnije.';
 
       case ResponseMessage.badRequest:
-        return localization?.bad_request_error ?? 'Bad request';
+        return 'Došlo je do problema sa zahtevom koji ste poslali. Molimo vas da proverite informacije i pokušate ponovo.';
 
       case ResponseMessage.unauthorized:
-        return localization?.unauthorized_error ?? 'Unauthorized access';
+        return 'Morate biti prijavljeni da biste izvršili ovu radnju. Molimo vas da se prijavite i pokušate ponovo.';
 
       case ResponseMessage.forbidden:
-        return localization?.forbidden_error ?? 'Access forbidden';
+        return 'Nemate dozvolu za pristup ovom resursu. Molimo vas da kontaktirate podršku ako mislite da je ovo greška.';
 
       case ResponseMessage.internalServerError:
-        return localization?.internal_server_error ?? 'Internal server error';
+        return 'Nešto nije u redu na našoj strani. Molimo vas da pokušate ponovo kasnije ili kontaktirate podršku ako problem potraje.';
 
       case ResponseMessage.notFound:
-        return localization?.not_found_error ?? 'Resource not found';
+        return 'Resurs koji tražite nije pronađen. Možda je premešten ili obrisan...';
 
       case ResponseMessage.connectTimeout:
-        return localization?.timeout_error ?? 'Connection timed out';
+        return 'Zahtev je trajao predugo da bi se završio. Molimo vas da proverite vašu internet konekciju i pokušate ponovo.';
 
       case ResponseMessage.cancel:
-        return localization?.default_error ?? 'Request cancelled';
+        return 'Došlo je do greške prilikom obrade vašeg zahteva. Molimo vas da pokušate ponovo kasnije.';
 
       case ResponseMessage.receiveTimeout:
-        return localization?.timeout_error ?? 'Receive timeout';
+        return 'Zahtev je trajao predugo da bi se završio. Molimo vas da proverite vašu internet konekciju i pokušate ponovo.';
 
       case ResponseMessage.sendTimeout:
-        return localization?.timeout_error ?? 'Send timeout';
+        return 'Zahtev je trajao predugo da bi se završio. Molimo vas da proverite vašu internet konekciju i pokušate ponovo.';
 
       case ResponseMessage.cacheError:
-        return localization?.cache_error ?? 'Cache error';
+        return 'Došlo je do problema prilikom preuzimanja keširanih podataka. Molimo vas da osvežite stranicu ili pokušate ponovo.';
 
       case ResponseMessage.noInternetConnection:
-        return localization?.no_internet_error ?? 'No internet connection';
+        return 'Izgleda da ste offline. Molimo vas da proverite vašu internet konekciju i pokušate ponovo.';
 
       case ResponseMessage.defaultError:
-        return localization?.default_error ?? 'An error occurred';
+        return 'Došlo je do greške prilikom obrade vašeg zahteva. Molimo vas da pokušate ponovo kasnije.';
 
       case ResponseMessage.connectionError:
-        return localization?.default_error ?? 'Connection error';
+        return 'Izgleda da ste offline. Molimo vas da proverite vašu internet konekciju i pokušate ponovo.';
     }
   }
 }

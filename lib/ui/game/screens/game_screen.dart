@@ -5,6 +5,7 @@ import '/ui/shared/common_error.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
+import '/core/extensions/extensions.dart';
 import '/ui/game/widgets/game_over_section.dart';
 import '/ui/game/widgets/game_active_section.dart';
 
@@ -19,7 +20,7 @@ class _GameScreenState extends State<GameScreen> {
   @override
   void initState() {
     final gameBloc = context.read<GameBloc>();
-    Future.delayed(Duration(seconds: 2), () {
+    Future.delayed(Duration(seconds: 3), () {
       gameBloc.add(FetchAssociationsEvent());
     });
 
@@ -42,8 +43,12 @@ class _GameScreenState extends State<GameScreen> {
           if (state is InitialGameState) {
             return Center(
               child: Text(
-                'Igra uskoro počinje',
-                style: Theme.of(context).textTheme.headlineSmall,
+                'IGRA UBRZO POČINJE',
+                textAlign: TextAlign.center,
+                style: context.textTheme.headlineSmall!.copyWith(
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.3,
+                ),
               ),
             );
           }
