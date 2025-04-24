@@ -12,6 +12,6 @@ abstract class CategoriesApiService {
   @factoryMethod
   factory CategoriesApiService(Dio dio) = _CategoriesApiService;
 
-  @GET('/categories/')
+  @GET('/categories')
   Future<HttpResponse<List<CategoryModel>>> getAllCategories();
 }

@@ -1,4 +1,5 @@
 import 'package:associations/ui/home/widgets/styled_button.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '/core/extensions/extensions.dart';
@@ -23,7 +24,7 @@ class CategoryListTile extends StatelessWidget {
             decoration: BoxDecoration(
               image: category.photo != null
                   ? DecorationImage(
-                      image: NetworkImage(category.photo!),
+                      image: CachedNetworkImageProvider(category.photo!),
                       fit: BoxFit.cover,
                     )
                   : null,
