@@ -15,7 +15,7 @@ import '/ui/game/widgets/game_actions_switch.dart';
 import '/ui/game/widgets/split_screen_overlay.dart';
 import '/core/storage/shared_preferences_module.dart';
 
-const _tiltThreshold = 30;
+const _tiltThreshold = 40;
 
 class GameControlScreen extends StatefulWidget {
   final Widget child;
@@ -34,23 +34,20 @@ class GameControlScreen extends StatefulWidget {
 class _GestureScreenState extends State<GameControlScreen> {
   late bool _isTiltUsed;
   late final GameBloc gameBloc;
-  var _isGameOver = false;
   StreamSubscription<AccelerometerEvent>? _tiltSubscription;
   late Debouncer _tiltDebouncer;
 
   @override
   void initState() {
     _isTiltUsed = widget.useTilt;
+    _tiltDebouncer = Debouncer(delay: Duration(milliseconds: 450));
+
+    SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft]);
+
     gameBloc = context.read<GameBloc>();
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.landscapeLeft,
-    ]);
     if (_isTiltUsed) {
       _tiltSubscription = accelerometerEventStream().listen(_handleTilt);
     }
-    _tiltDebouncer = Debouncer(
-      delay: Duration(milliseconds: 450),
-    );
     super.initState();
   }
 
@@ -69,14 +66,8 @@ class _GestureScreenState extends State<GameControlScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<GameBloc, GameState>(
-      listener: (_, state) {
-        if (state is! GameOverState) return;
-        //ON GAME END CANCEL LISTENING AND DO NOT SHOW SPLIT SCREEN OVERLAY
-        setState(() {
-          _isGameOver = true;
-          _tiltSubscription?.cancel();
-        });
-      },
+      listener: (_, state) => _tiltSubscription?.cancel(),
+      listenWhen: (_, currentState) => currentState is GameOverState,
       child: Scaffold(
         body: Stack(
           children: [
@@ -87,14 +78,9 @@ class _GestureScreenState extends State<GameControlScreen> {
                 child: widget.child,
               ),
             ),
-            BlocBuilder<GameBloc, GameState>(
-              builder: (_, state) {
-                if (state is GameOverState) return SizedBox();
-                return GameActionsSwitch(
-                  onChanged: _handleSwitch,
-                  value: _isTiltUsed,
-                );
-              },
+            GameActionsSwitch(
+              onChanged: _handleSwitch,
+              value: _isTiltUsed,
             ),
           ],
         ),
@@ -117,23 +103,26 @@ class _GestureScreenState extends State<GameControlScreen> {
   }
 
   void _handleTap(TapDownDetails details) {
-    if (_isGameOver || _isTiltUsed) return;
+    if (_isTiltUsed || gameBloc.state is! NewAssociationGameState) return;
 
     final screenWidth = MediaQuery.of(context).size.width;
     final tapPosition = details.globalPosition.dx;
-    final gameBloc = context.read<GameBloc>();
 
     if (tapPosition < screenWidth / 2) {
       gameBloc.add(AnswerCorrectEvent());
-      _showNewAssociation(delayMs: 600);
+      _showNewAssociation(delayMs: 800);
     } else {
       gameBloc.add(AnswerWrongEvent());
-      _showNewAssociation(delayMs: 600);
+      _showNewAssociation(delayMs: 800);
     }
   }
 
   void _handleTilt(AccelerometerEvent event) {
-    if (_isGameOver || !_isTiltUsed) return;
+    if (!_isTiltUsed) return;
+
+    if (gameBloc.state is InitialGameState || gameBloc.state is GameOverState) {
+      return;
+    }
 
     final ax = event.x;
     final ay = event.y;
@@ -150,11 +139,12 @@ class _GestureScreenState extends State<GameControlScreen> {
       return _tiltDebouncer(() => _showNewAssociation(delayMs: 450));
     }
 
+    //INCORRECT ANSWER
     if (pitch > _tiltThreshold) {
-      if (gameBloc.state is GameOverState) return;
       gameBloc.add(AnswerWrongEvent());
-    } else if (pitch < -_tiltThreshold) {
-      if (gameBloc.state is GameOverState) return;
+    }
+    //CORRECT ANSWER
+    if (pitch < -_tiltThreshold) {
       gameBloc.add(AnswerCorrectEvent());
     }
   }
@@ -162,8 +152,10 @@ class _GestureScreenState extends State<GameControlScreen> {
   void _showNewAssociation({required int delayMs}) {
     Future.delayed(Duration(milliseconds: delayMs)).then(
       (_) {
-        if (gameBloc.state is GameOverState) return;
-        gameBloc.add(ShowAssociationEvent());
+        if (gameBloc.state is! GameOverState &&
+            gameBloc.state is! InitialGameState) {
+          gameBloc.add(ShowAssociationEvent());
+        }
       },
     );
   }

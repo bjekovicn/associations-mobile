@@ -12,12 +12,12 @@ import '/ui/shared/common_loading.dart';
 import '/ui/home/state/home_state.dart';
 import '/ui/home/state/home_event.dart';
 import '/core/extensions/extensions.dart';
-import '/ui/game/screens/game_screen.dart';
 import '/ui/home/widgets/play_button.dart';
 import '/ui/home/widgets/styled_button.dart';
 import '/ui/shared/common_bottom_sheet.dart';
 import '/ui/home/widgets/categories_info.dart';
 import '/ui/home/widgets/category_grid_view.dart';
+import '/ui/game/screens/game_active_screen.dart';
 import '/ui/game/screens/game_control_screen.dart';
 import '/core/storage/shared_preferences_module.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
@@ -109,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (context) {
         return CommonBottomSheet(
           title: 'Izaberi vreme trajanja igre',
-          children: [60, 90, 120, 150].map((seconds) {
+          children: [60, 90, 120, 180, 240].map((seconds) {
             return StyledButton(
               padding: EdgeInsets.symmetric(vertical: 10),
               child: Text(
@@ -148,7 +148,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           child: GameControlScreen(
             useTilt: sharedPreferences.useTilt,
-            child: GameScreen(),
+            child: GameActiveScreen(),
           ),
         ),
       ),

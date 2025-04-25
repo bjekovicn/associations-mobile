@@ -5,18 +5,18 @@ import '/ui/shared/common_error.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
-import '/core/extensions/extensions.dart';
 import '/ui/game/widgets/game_over_section.dart';
+import '/ui/game/screens/game_prepare_screen.dart';
 import '/ui/game/widgets/game_active_section.dart';
 
-class GameScreen extends StatefulWidget {
-  const GameScreen({super.key});
+class GameActiveScreen extends StatefulWidget {
+  const GameActiveScreen({super.key});
 
   @override
-  State<GameScreen> createState() => _GameScreenState();
+  State<GameActiveScreen> createState() => _GameActiveScreenState();
 }
 
-class _GameScreenState extends State<GameScreen> {
+class _GameActiveScreenState extends State<GameActiveScreen> {
   @override
   void initState() {
     final gameBloc = context.read<GameBloc>();
@@ -41,16 +41,7 @@ class _GameScreenState extends State<GameScreen> {
             return CommonError(failure: state.failure);
           }
           if (state is InitialGameState) {
-            return Center(
-              child: Text(
-                'IGRA UBRZO POČINJE',
-                textAlign: TextAlign.center,
-                style: context.textTheme.headlineSmall!.copyWith(
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1.3,
-                ),
-              ),
-            );
+            return GamePrepareScreen();
           }
 
           if (state is GameOverState) return GameOverSection();

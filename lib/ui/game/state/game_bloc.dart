@@ -1,15 +1,13 @@
 import 'dart:async';
 
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
 import '/app/associations/domain/entities/association_answers_collector.dart';
-
-var _questionsCount = 10;
 
 @injectable
 class GameBloc extends Bloc<GameEvent, GameState> {
@@ -42,7 +40,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     Emitter<GameState> emit,
   ) async {
     final result = await repository.getRandomAssociationsByCategories(
-        categoriesIdList, _questionsCount, userUuid);
+        categoriesIdList, userUuid);
 
     result.fold(
       (failure) => emit(GameErrorState(failure: failure)),
@@ -69,6 +67,10 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     ShowAssociationEvent event,
     Emitter<GameState> emit,
   ) async {
+    if (state is GameOverState) {
+      return;
+    }
+
     if (_associations.isEmpty) {
       return add(FetchAssociationsEvent());
     }

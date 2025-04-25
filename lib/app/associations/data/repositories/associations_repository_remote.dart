@@ -17,10 +17,9 @@ class AssociationsRepositoryRemote implements AssociationsRepository {
   @override
   Future<Either<Failure, List<AssociationEntity>>>
       getRandomAssociationsByCategories(
-          List<int>? categoriesIdList, int count, String userUuid) async {
+          List<int>? categoriesIdList, String userUuid) async {
     try {
       final res = await _apiService.getRandomAssociationsByCategories(
-        count,
         categoriesIdList,
         userUuid,
       );

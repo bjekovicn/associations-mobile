@@ -8,7 +8,7 @@ class CategoriesInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      'Odaberite željene kategorije u nastavku dugim pritiskom na kategoriju. U slučaju da nijedna kategorija nije izabrana, koristiće se nasumičan izbor.',
+      'Odaberi željene kategorije za igru pritiskom na određenu kategoriju u nastavku. U slučaju da nijedna kategorija nije izabrana koristiće se nasumičan izbor.',
       textAlign: TextAlign.center,
       style: context.textTheme.labelLarge!.copyWith(
         fontWeight: FontWeight.w500,

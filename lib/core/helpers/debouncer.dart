@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 
@@ -11,7 +10,6 @@ class Debouncer {
 
   void call(VoidCallback action) {
     if (_timer?.isActive ?? false) {
-      log('RETURNED');
       return;
     }
 

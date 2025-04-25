@@ -38,10 +38,6 @@ class CategoryGridView extends StatelessWidget {
                 final homeBloc = context.read<HomeBloc>();
                 homeBloc.add(SelectCategory(category.id));
               },
-              onLongPress: () {
-                final homeBloc = context.read<HomeBloc>();
-                homeBloc.add(SelectCategory(category.id));
-              },
               child: BlocBuilder<HomeBloc, HomeState>(
                 builder: (_, state) => CategoryListTile(
                   category: category,

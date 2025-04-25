@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '/ui/game/state/game_bloc.dart';
+import '/ui/game/state/game_state.dart';
 import '/ui/game/widgets/custom_switch.dart';
 
 class GameActionsSwitch extends StatelessWidget {
@@ -13,35 +16,41 @@ class GameActionsSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Positioned(
-      left: 0,
-      right: 0,
-      bottom: 20,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            'Dodir',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w500,
-            ),
+    return BlocBuilder<GameBloc, GameState>(
+      builder: (_, state) {
+        if (state is! NewAssociationGameState) return SizedBox();
+
+        return Positioned(
+          left: 0,
+          right: 0,
+          bottom: 20,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'Dodir',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(width: 8),
+              CustomSwitch(
+                value: value,
+                onChanged: onChanged,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                'Pokret',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 8),
-          CustomSwitch(
-            value: value,
-            onChanged: onChanged,
-          ),
-          const SizedBox(width: 8),
-          Text(
-            'Pokret',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

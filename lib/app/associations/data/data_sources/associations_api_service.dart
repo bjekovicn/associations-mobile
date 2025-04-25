@@ -19,7 +19,6 @@ abstract class AssociationsApiService {
   @GET('/associations/random')
   Future<HttpResponse<List<AssociationModel>>>
       getRandomAssociationsByCategories(
-    @Query('count') int count,
     @Query('categoryId') List<int>? categoryIds,
     @Header('userUuid') String userUuid,
   );

@@ -28,22 +28,22 @@ class CommonBottomSheet extends StatelessWidget {
         horizontal: 20,
         vertical: 32,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
+      child: SingleChildScrollView(
+        child: Column(
+          spacing: 4,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ),
-          const SizedBox(height: 24),
-          Column(
-            spacing: 4,
-            children: children,
-          ),
-        ],
+            const SizedBox(height: 24),
+            ...children,
+          ],
+        ),
       ),
     );
   }
