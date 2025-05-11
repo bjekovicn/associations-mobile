@@ -19,7 +19,7 @@ class GamePrepareScreen extends StatelessWidget {
             textAlign: TextAlign.center,
             style: context.textTheme.headlineSmall!.copyWith(
               fontWeight: FontWeight.bold,
-              letterSpacing: 1.3,
+              letterSpacing: 1.2,
             ),
           ),
           const SizedBox(height: 24),
@@ -49,15 +49,16 @@ class GamePrepareScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     StyledButton(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 30, vertical: 10),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 30,
+                        vertical: 10,
+                      ),
                       child: Text(
                         'Klikni na ZELENO za TAČNO,\n'
                         'ili na CRVENO za NETAČNO.',
                         textAlign: TextAlign.center,
                         style: context.textTheme.headlineSmall!.copyWith(
                           fontWeight: FontWeight.bold,
-                          letterSpacing: 1.3,
                           color: Colors.amber,
                         ),
                       ),

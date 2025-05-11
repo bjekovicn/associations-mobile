@@ -13,36 +13,38 @@ class CommonBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(12),
-          topRight: Radius.circular(12),
+    return SafeArea(
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(12),
+            topRight: Radius.circular(12),
+          ),
+          image: DecorationImage(
+            fit: BoxFit.cover,
+            image: AssetImage(Assets.image.background.path),
+          ),
         ),
-        image: DecorationImage(
-          fit: BoxFit.cover,
-          image: AssetImage(Assets.image.background.path),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 32,
         ),
-      ),
-      padding: const EdgeInsets.symmetric(
-        horizontal: 20,
-        vertical: 32,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          spacing: 4,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
+        child: SingleChildScrollView(
+          child: Column(
+            spacing: 4,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
-            ...children,
-          ],
+              const SizedBox(height: 24),
+              ...children,
+            ],
+          ),
         ),
       ),
     );

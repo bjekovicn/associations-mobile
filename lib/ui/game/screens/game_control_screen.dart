@@ -8,6 +8,7 @@ import 'package:sensors_plus/sensors_plus.dart';
 import '/di.dart';
 import '/core/helpers/debouncer.dart';
 import '/ui/game/state/game_bloc.dart';
+import '/core/audio/audio_module.dart';
 import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -48,6 +49,11 @@ class _GestureScreenState extends State<GameControlScreen> {
     if (_isTiltUsed) {
       _tiltSubscription = accelerometerEventStream().listen(_handleTilt);
     }
+
+    Future.delayed(Duration(seconds: 2), () {
+      gameBloc.add(FetchAssociationsEvent());
+    });
+
     super.initState();
   }
 
@@ -66,26 +72,43 @@ class _GestureScreenState extends State<GameControlScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<GameBloc, GameState>(
-      listener: (_, state) => _tiltSubscription?.cancel(),
-      listenWhen: (_, currentState) => currentState is GameOverState,
-      child: Scaffold(
-        body: Stack(
-          children: [
-            if (!_isTiltUsed) SplitScreenOverlay(),
-            GestureDetector(
-              onTapDown: _handleTap,
-              child: Center(
-                child: widget.child,
+      listener: _handleChanges,
+      child: SafeArea(
+        child: Scaffold(
+          body: Stack(
+            children: [
+              if (!_isTiltUsed) SplitScreenOverlay(),
+              GestureDetector(
+                onTapDown: _handleTap,
+                child: Center(
+                  child: widget.child,
+                ),
               ),
-            ),
-            GameActionsSwitch(
-              onChanged: _handleSwitch,
-              value: _isTiltUsed,
-            ),
-          ],
+              GameActionsSwitch(
+                onChanged: _handleSwitch,
+                value: _isTiltUsed,
+              ),
+            ],
+          ),
         ),
       ),
     );
+  }
+
+  void _handleChanges(_, GameState state) async {
+    switch (state) {
+      case NewAssociationGameState():
+        await getIt<SoundPlayerService>().playSwipe();
+
+      case WrongAnswerGameState():
+        await getIt<SoundPlayerService>().playIncorrect();
+
+      case CorrectAnswerGameState():
+        await getIt<SoundPlayerService>().playCorrect();
+
+      case GameOverState():
+        _tiltSubscription?.cancel();
+    }
   }
 
   void _handleSwitch(bool value) {
@@ -136,7 +159,7 @@ class _GestureScreenState extends State<GameControlScreen> {
     if (!hasAnswered && inNeutralZone) return;
 
     if (hasAnswered && inNeutralZone) {
-      return _tiltDebouncer(() => _showNewAssociation(delayMs: 450));
+      return _tiltDebouncer(() => _showNewAssociation(delayMs: 800));
     }
 
     //INCORRECT ANSWER

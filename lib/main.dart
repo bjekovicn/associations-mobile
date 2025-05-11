@@ -4,17 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '/di.dart';
 import '/ui/home/state/home_bloc.dart';
 import 'ui/home/screens/home_screen.dart';
-import '/core/storage/shared_preferences_module.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies();
-
-  //
-  final prefsService = getIt<SharedPreferencesService>();
-  await prefsService.init();
-  //
 
   runApp(const MyApp());
 }

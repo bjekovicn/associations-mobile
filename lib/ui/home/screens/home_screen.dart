@@ -51,47 +51,50 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            fit: BoxFit.cover,
-            image: AssetImage(Assets.image.background.path),
+    return SafeArea(
+      child: Scaffold(
+        body: Container(
+          height: double.infinity,
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              fit: BoxFit.cover,
+              image: AssetImage(Assets.image.background.path),
+            ),
           ),
-        ),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.max,
-            children: [
-              const SizedBox(height: 50),
-              PlayButton(
-                onTap: () async {
-                  final selectedTime = await _selectTime();
-                  if (selectedTime == null) return;
-                  _startGame(selectedTime);
-                },
-              ),
-              const SizedBox(height: 30),
-              CategoriesInfo(),
-              const SizedBox(height: 10),
-              //
-              BlocBuilder<HomeBloc, HomeState>(
-                builder: (_, state) {
-                  if (state is CategoryLoading) {
-                    return CommonLoading();
-                  }
-                  if (state is CategoryError) {
-                    return CommonError(failure: state.failure);
-                  }
-                  if (state is CategoryLoaded && state.categories.isNotEmpty) {
-                    return CategoryGridView(categories: state.categories);
-                  }
-                  return CommonNoData();
-                },
-              ),
-            ],
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                const SizedBox(height: 20),
+                PlayButton(
+                  onTap: () async {
+                    final selectedTime = await _selectTime();
+                    if (selectedTime == null) return;
+                    _startGame(selectedTime);
+                  },
+                ),
+                const SizedBox(height: 30),
+                CategoriesInfo(),
+                const SizedBox(height: 10),
+                //
+                BlocBuilder<HomeBloc, HomeState>(
+                  builder: (_, state) {
+                    if (state is CategoryLoading) {
+                      return CommonLoading();
+                    }
+                    if (state is CategoryError) {
+                      return CommonError(failure: state.failure);
+                    }
+                    if (state is CategoryLoaded &&
+                        state.categories.isNotEmpty) {
+                      return CategoryGridView(categories: state.categories);
+                    }
+                    return CommonNoData();
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),
