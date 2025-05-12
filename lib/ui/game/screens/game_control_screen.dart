@@ -11,7 +11,9 @@ import '/ui/game/state/game_bloc.dart';
 import '/core/audio/audio_module.dart';
 import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
+import '/core/extensions/extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'game_over_screen.dart';
 import '/ui/game/widgets/game_actions_switch.dart';
 import '/ui/game/widgets/split_screen_overlay.dart';
 import '/core/storage/shared_preferences_module.dart';
@@ -111,6 +113,14 @@ class _GestureScreenState extends State<GameControlScreen> {
 
       case GameOverState():
         _tiltSubscription?.cancel();
+        context.nav.pushReplacement(
+          MaterialPageRoute(
+            builder: (_) => BlocProvider.value(
+              value: gameBloc,
+              child: GameOverScreen(),
+            ),
+          ),
+        );
     }
   }
 

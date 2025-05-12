@@ -112,7 +112,7 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (context) {
         return CommonBottomSheet(
           title: 'Izaberi vreme trajanja igre',
-          children: [60, 90, 120, 180, 240].map((seconds) {
+          children: [5, 60, 90, 120, 180, 240].map((seconds) {
             return StyledButton(
               padding: EdgeInsets.symmetric(vertical: 10),
               child: Text(

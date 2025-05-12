@@ -17,6 +17,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   final List<int> categoriesIdList;
 
   final _answersCollector = AssociationAnswersCollector();
+  AssociationAnswersCollector get answersCollector => _answersCollector;
 
   GameBloc(
     this.seconds,
@@ -59,7 +60,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
     repository.addManyAssociationHistories(
       userUuid,
-      _answersCollector.answers,
+      _answersCollector.answersFormattedMap,
     );
   }
 
@@ -90,7 +91,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
     //RECORD THE CORRECT ANSWER
     final association = state.currentAssociation!;
-    _answersCollector.addCorrect(association.id);
+    _answersCollector.addCorrect(association);
 
     emit(CorrectAnswerGameState(
       entity: state.currentAssociation!,
@@ -107,7 +108,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
     //RECORD THE INCORRECT ANSWER
     final association = state.currentAssociation!;
-    _answersCollector.addIncorrect(association.id);
+    _answersCollector.addIncorrect(association);
 
     emit(WrongAnswerGameState(
       entity: state.currentAssociation!,

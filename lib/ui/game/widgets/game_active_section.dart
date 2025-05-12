@@ -1,3 +1,4 @@
+import 'package:associations/ui/shared/common_chip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -75,29 +76,8 @@ class GameActiveSection extends StatelessWidget {
                         ],
                         const SizedBox(height: 10),
                         if (state.currentAssociation != null)
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 18,
-                              vertical: 10,
-                            ),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: Colors.purple,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.3),
-                                  blurRadius: 6,
-                                  spreadRadius: 2,
-                                  offset: Offset(2, 2),
-                                ),
-                              ],
-                            ),
-                            child: Text(
-                              state.currentAssociation!.categoryName,
-                              textAlign: TextAlign.center,
-                              style: context.textTheme.labelLarge!
-                                  .copyWith(color: Colors.white),
-                            ),
+                          CommonChip(
+                            text: state.currentAssociation!.categoryName,
                           ),
                         const SizedBox(height: 40),
                       ],

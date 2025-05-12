@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '/ui/game/state/game_bloc.dart';
+import '/ui/game/state/game_state.dart';
+import '/ui/game/widgets/game_score.dart';
+import '/core/extensions/extensions.dart';
+import '/ui/game/widgets/history_tile.dart';
+import '/ui/home/widgets/styled_button.dart';
+
+class GameOverScreen extends StatelessWidget {
+  const GameOverScreen({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Scaffold(
+        body: SingleChildScrollView(
+          padding: EdgeInsets.all(10),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const SizedBox(height: 20),
+              BlocBuilder<GameBloc, GameState>(
+                builder: (_, state) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      GameScore.correct(
+                        count: state.correctCount,
+                      ),
+                      GameScore.incorrect(
+                        count: state.incorrectCount,
+                      )
+                    ],
+                  );
+                },
+              ),
+              const SizedBox(height: 20),
+              ...context
+                  .read<GameBloc>()
+                  .answersCollector
+                  .answersMap
+                  .entries
+                  .map((entry) {
+                final association = entry.key;
+                final isCorrect = entry.value;
+
+                return HistoryTile(
+                    association: association, isCorrect: isCorrect);
+              }),
+              const SizedBox(height: 40),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  StyledButton(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 30,
+                      vertical: 8,
+                    ),
+                    onTap: context.nav.pop,
+                    child: Text(
+                      'Nazad',
+                      style: context.textTheme.bodyLarge!.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

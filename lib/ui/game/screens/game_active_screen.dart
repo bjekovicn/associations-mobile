@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '/ui/shared/common_error.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/state/game_state.dart';
-import '/ui/game/widgets/game_over_section.dart';
 import '/ui/game/screens/game_prepare_screen.dart';
 import '/ui/game/widgets/game_active_section.dart';
 
@@ -27,8 +26,6 @@ class GameActiveScreen extends StatelessWidget {
           if (state is InitialGameState) {
             return GamePrepareScreen();
           }
-
-          if (state is GameOverState) return GameOverSection();
 
           return GameActiveSection();
         },

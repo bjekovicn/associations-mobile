@@ -1,11 +1,21 @@
+import '/app/associations/domain/entities/association_entity.dart';
+
 class AssociationAnswersCollector {
-  final Map<int, bool> _answers = {};
+  final Map<AssociationEntity, bool> _answers = {};
 
-  void addCorrect(int associationId) => _answers[associationId] = true;
+  void addCorrect(AssociationEntity association) =>
+      _answers[association] = true;
 
-  void addIncorrect(int associationId) => _answers[associationId] = false;
+  void addIncorrect(AssociationEntity association) =>
+      _answers[association] = false;
 
-  Map<int, bool> get answers => Map.from(_answers);
+  Map<AssociationEntity, bool> get answersMap => _answers;
+
+  Map<int, bool> get answersFormattedMap {
+    return Map.fromEntries(_answers.entries.map((e) {
+      return MapEntry(e.key.id, e.value);
+    }));
+  }
 
   bool isEmpty() => _answers.isEmpty;
 
