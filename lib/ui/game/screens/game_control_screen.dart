@@ -17,6 +17,9 @@ import '/ui/game/widgets/split_screen_overlay.dart';
 import '/core/storage/shared_preferences_module.dart';
 
 const _tiltThreshold = 40;
+const _tapDelayMs = 1100;
+const _tiltDelayMs = 800;
+const _tiltDebouncedMs = 800;
 
 class GameControlScreen extends StatefulWidget {
   final Widget child;
@@ -41,7 +44,7 @@ class _GestureScreenState extends State<GameControlScreen> {
   @override
   void initState() {
     _isTiltUsed = widget.useTilt;
-    _tiltDebouncer = Debouncer(delay: Duration(milliseconds: 450));
+    _tiltDebouncer = Debouncer(delay: Duration(milliseconds: _tiltDebouncedMs));
 
     SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft]);
 
@@ -133,10 +136,10 @@ class _GestureScreenState extends State<GameControlScreen> {
 
     if (tapPosition < screenWidth / 2) {
       gameBloc.add(AnswerCorrectEvent());
-      _showNewAssociation(delayMs: 800);
+      _showNewAssociation(delayMs: _tapDelayMs);
     } else {
       gameBloc.add(AnswerWrongEvent());
-      _showNewAssociation(delayMs: 800);
+      _showNewAssociation(delayMs: _tapDelayMs);
     }
   }
 
@@ -159,7 +162,7 @@ class _GestureScreenState extends State<GameControlScreen> {
     if (!hasAnswered && inNeutralZone) return;
 
     if (hasAnswered && inNeutralZone) {
-      return _tiltDebouncer(() => _showNewAssociation(delayMs: 800));
+      return _tiltDebouncer(() => _showNewAssociation(delayMs: _tiltDelayMs));
     }
 
     //INCORRECT ANSWER
