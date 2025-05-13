@@ -1,4 +1,4 @@
-import 'package:associations/app/associations/data/models/bulk_association_history_request.dart';
+import 'package:associations/app/associations/data/models/association_report_request.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 
@@ -7,6 +7,7 @@ import '/app/associations/data/mappers/associations_mapper.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/data/data_sources/associations_api_service.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
+import '/app/associations/data/models/bulk_association_history_request.dart';
 
 @LazySingleton(as: AssociationsRepository)
 class AssociationsRepositoryRemote implements AssociationsRepository {
@@ -44,6 +45,23 @@ class AssociationsRepositoryRemote implements AssociationsRepository {
           associations: associations,
         ),
       );
+
+      return const Right(null);
+    } catch (exception) {
+      return Left(Failure.handle(exception));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> addAssociationReport(
+    int associationId,
+    String report,
+  ) async {
+    try {
+      await _apiService.reportAssociation(AssociationReportRequest(
+        associationId: associationId,
+        comment: report,
+      ));
 
       return const Right(null);
     } catch (exception) {

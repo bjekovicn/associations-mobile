@@ -10,4 +10,7 @@ abstract class AssociationsRepository {
 
   Future<Either<Failure, void>> addManyAssociationHistories(
       String userUuid, Map<int, bool> associations);
+
+  Future<Either<Failure, void>> addAssociationReport(
+      int associationId, String report);
 }

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '/ui/shared/common_chip.dart';
-import '/ui/game/widgets/report_association_bottom_sheet.dart';
+import '/ui/game/state/game_bloc.dart';
+import 'report_association_dialog.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 
 class HistoryTile extends StatelessWidget {
@@ -85,13 +87,12 @@ class HistoryTile extends StatelessWidget {
   }
 
   void _showReportModal(BuildContext context) {
-    showModalBottomSheet(
+    showDialog(
       context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      builder: (_) => BlocProvider.value(
+        value: context.read<GameBloc>(),
+        child: ReportAssociationDialog(association: association),
       ),
-      builder: (_) => ReportAssociationBottomSheet(),
     );
   }
 }

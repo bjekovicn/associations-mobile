@@ -25,25 +25,31 @@ class CommonBottomSheet extends StatelessWidget {
             image: AssetImage(Assets.image.background.path),
           ),
         ),
-        padding: const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 32,
-        ),
-        child: SingleChildScrollView(
-          child: Column(
-            spacing: 4,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
+        padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: AppBar(
+            elevation: 0,
+            centerTitle: true,
+            scrolledUnderElevation: 0,
+            backgroundColor: Colors.transparent,
+            automaticallyImplyLeading: false,
+            title: Text(
+              title,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
               ),
-              const SizedBox(height: 24),
-              ...children,
-            ],
+            ),
+          ),
+          body: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(vertical: 4),
+            child: Column(
+              spacing: 4,
+              mainAxisSize: MainAxisSize.min,
+              children: children,
+            ),
           ),
         ),
       ),
