@@ -7,9 +7,11 @@ class CommonChip extends StatelessWidget {
     super.key,
     required this.text,
     this.padding,
+    this.color,
   });
   final String text;
   final EdgeInsets? padding;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +23,7 @@ class CommonChip extends StatelessWidget {
           ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: Colors.purple,
+        color: color ?? Colors.purple,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.3),

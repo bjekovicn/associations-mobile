@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '/ui/shared/common_chip.dart';
+import '/ui/game/widgets/report_association_bottom_sheet.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 
 class HistoryTile extends StatelessWidget {
@@ -54,16 +55,43 @@ class HistoryTile extends StatelessWidget {
             ),
           Padding(
             padding: const EdgeInsets.only(top: 8.0),
-            child: CommonChip(
-              text: association.categoryName,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 6,
-              ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CommonChip(
+                  text: association.categoryName,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 6,
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () => _showReportModal(context),
+                  child: CommonChip(
+                    text: 'Prijavi',
+                    color: Colors.red,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 6,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
       ),
+    );
+  }
+
+  void _showReportModal(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (_) => ReportAssociationBottomSheet(),
     );
   }
 }
