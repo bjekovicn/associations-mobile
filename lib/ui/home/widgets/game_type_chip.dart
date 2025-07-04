@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '/core/extensions/extensions.dart';
-
 class GameTypeChip extends StatelessWidget {
   const GameTypeChip({
     super.key,
-    required this.text,
-    required this.primaryColor,
-    required this.secondaryColor,
+    required this.child,
+    required this.color,
   });
-  final String text;
-  final Color primaryColor;
-  final Color secondaryColor;
+  final Widget child;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +21,7 @@ class GameTypeChip extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: primaryColor,
+          color: color,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.3),
@@ -36,12 +32,7 @@ class GameTypeChip extends StatelessWidget {
           ],
         ),
         child: FittedBox(
-          child: Text(
-            text,
-            style: context.textTheme.labelMedium!.copyWith(
-              color: secondaryColor,
-            ),
-          ),
+          child: child,
         ),
       ),
     );

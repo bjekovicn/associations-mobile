@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
 import '/di.dart';
+import 'game_over_screen.dart';
 import '/core/helpers/debouncer.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/core/audio/audio_module.dart';
@@ -13,12 +14,12 @@ import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
 import '/core/extensions/extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'game_over_screen.dart';
 import '/ui/game/widgets/game_actions_switch.dart';
 import '/ui/game/widgets/split_screen_overlay.dart';
 import '/core/storage/shared_preferences_module.dart';
 
-const _tiltThreshold = 40;
+const _tiltThresholdNext = 37;
+const _tiltThresholdAnswer = 42;
 const _tapDelayMs = 1100;
 const _tiltDelayMs = 800;
 const _tiltDebouncedMs = 800;
@@ -103,13 +104,19 @@ class _GestureScreenState extends State<GameControlScreen> {
   void _handleChanges(_, GameState state) async {
     switch (state) {
       case NewAssociationGameState():
-        await getIt<SoundPlayerService>().playSwipe();
+        if (getIt<SharedPreferencesService>().useSound) {
+          await getIt<SoundPlayerService>().playSwipe();
+        }
 
       case WrongAnswerGameState():
-        await getIt<SoundPlayerService>().playIncorrect();
+        if (getIt<SharedPreferencesService>().useSound) {
+          await getIt<SoundPlayerService>().playIncorrect();
+        }
 
       case CorrectAnswerGameState():
-        await getIt<SoundPlayerService>().playCorrect();
+        if (getIt<SharedPreferencesService>().useSound) {
+          await getIt<SoundPlayerService>().playCorrect();
+        }
 
       case GameOverState():
         _tiltSubscription?.cancel();
@@ -165,7 +172,7 @@ class _GestureScreenState extends State<GameControlScreen> {
     final az = event.z;
     final pitch = atan2(az, sqrt(ax * ax + ay * ay)) * (180 / pi);
 
-    final inNeutralZone = pitch.abs() < _tiltThreshold;
+    final inNeutralZone = pitch.abs() < _tiltThresholdNext;
     final hasAnswered = gameBloc.state is CorrectAnswerGameState ||
         gameBloc.state is WrongAnswerGameState;
 
@@ -176,11 +183,11 @@ class _GestureScreenState extends State<GameControlScreen> {
     }
 
     //INCORRECT ANSWER
-    if (pitch > _tiltThreshold) {
+    if (pitch > _tiltThresholdAnswer) {
       gameBloc.add(AnswerWrongEvent());
     }
     //CORRECT ANSWER
-    if (pitch < -_tiltThreshold) {
+    if (pitch < -_tiltThresholdAnswer) {
       gameBloc.add(AnswerCorrectEvent());
     }
   }

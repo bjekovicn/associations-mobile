@@ -14,6 +14,7 @@ class SharedPreferencesService {
 
   late bool _useTilt;
   late String _userUuid;
+  late bool _useSound;
 
   SharedPreferencesService(this._prefs);
 
@@ -25,15 +26,26 @@ class SharedPreferencesService {
       await _prefs.setBool('tilt', true);
     }
 
+    if (!_prefs.containsKey('sound')) {
+      await _prefs.setBool('sound', true);
+    }
+
     _userUuid = _prefs.getString('uuid')!;
     _useTilt = _prefs.getBool('tilt')!;
+    _useSound = _prefs.getBool('sound')!;
   }
 
   String get userUuid => _userUuid;
   bool get useTilt => _useTilt;
+  bool get useSound => _useSound;
 
   Future<void> setTilt(bool value) async {
     _useTilt = value;
     await _prefs.setBool('tilt', value);
+  }
+
+  Future<void> setSound(bool value) async {
+    _useSound = value;
+    await _prefs.setBool('sound', value);
   }
 }

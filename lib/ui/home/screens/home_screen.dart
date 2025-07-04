@@ -15,6 +15,7 @@ import '/core/extensions/extensions.dart';
 import '/ui/home/widgets/play_button.dart';
 import '/ui/home/widgets/styled_button.dart';
 import '/ui/shared/common_bottom_sheet.dart';
+import '/ui/home/screens/settings_screen.dart';
 import '/ui/home/widgets/categories_info.dart';
 import '/ui/home/widgets/category_grid_view.dart';
 import '/ui/game/screens/game_active_screen.dart';
@@ -66,7 +67,16 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.max,
               children: [
-                const SizedBox(height: 20),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: IconButton(
+                    onPressed: () => context.nav.push(
+                      MaterialPageRoute(builder: (_) => SettingsScreen()),
+                    ),
+                    icon: Icon(Icons.settings),
+                  ),
+                ),
+                const SizedBox(height: 10),
                 PlayButton(
                   onTap: () async {
                     final selectedTime = await _selectTime();
@@ -112,7 +122,7 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (context) {
         return CommonBottomSheet(
           title: 'Izaberi vreme trajanja igre',
-          children: [5, 60, 90, 120, 180, 240].map((seconds) {
+          children: [60, 90, 120, 180, 240].map((seconds) {
             return StyledButton(
               padding: EdgeInsets.symmetric(vertical: 10),
               child: Text(

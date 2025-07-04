@@ -47,18 +47,26 @@ class PlayButton extends StatelessWidget {
               if (state is CategoryLoaded &&
                   state.categories.any((e) => e.isSelected)) {
                 return GameTypeChip(
-                  text: 'Prilagođeno',
-                  primaryColor: Colors.amber,
-                  secondaryColor: Color(0xff371F41),
+                  color: Colors.amber,
+                  child: Text(
+                    'Prilagođeno',
+                    style: context.textTheme.labelMedium!.copyWith(
+                      color: Color(0xff371F41),
+                    ),
+                  ),
                 );
               }
               return GameTypeChip(
-                text: 'Nasumično',
-                secondaryColor: Colors.amber,
-                primaryColor: Color(0xff371F41),
+                color: Color(0xff371F41),
+                child: Text(
+                  'Nasumično',
+                  style: context.textTheme.labelMedium!.copyWith(
+                    color: Colors.amber,
+                  ),
+                ),
               );
             },
-          )
+          ),
         ],
       ),
     );

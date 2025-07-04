@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '/ui/shared/common_switch.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/state/game_state.dart';
-import '/ui/game/widgets/custom_switch.dart';
 
 class GameActionsSwitch extends StatelessWidget {
   const GameActionsSwitch({
@@ -35,8 +35,8 @@ class GameActionsSwitch extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              CustomSwitch(
-                value: value,
+              CommonSwitch(
+                initialValue: value,
                 onChanged: onChanged,
               ),
               const SizedBox(width: 8),

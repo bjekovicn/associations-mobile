@@ -1,49 +1,60 @@
 import 'package:flutter/material.dart';
 
-class CustomSwitch extends StatefulWidget {
-  final bool value;
-  final ValueChanged<bool> onChanged;
+class CommonSwitch extends StatefulWidget {
+  final bool initialValue;
+  final ValueChanged<bool>? onChanged;
 
-  const CustomSwitch({
+  const CommonSwitch({
     super.key,
-    required this.value,
-    required this.onChanged,
+    required this.initialValue,
+    this.onChanged,
   });
 
   @override
-  State<CustomSwitch> createState() => _CustomSwitchState();
+  State<CommonSwitch> createState() => _CommonSwitchState();
 }
 
-class _CustomSwitchState extends State<CustomSwitch> {
+class _CommonSwitchState extends State<CommonSwitch> {
+  late bool _currentValue;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentValue = widget.initialValue;
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
-        widget.onChanged(!widget.value);
+        setState(() {
+          _currentValue = !_currentValue;
+        });
+        widget.onChanged?.call(_currentValue);
       },
       child: AnimatedContainer(
-        duration: Duration(milliseconds: 300),
+        duration: const Duration(milliseconds: 300),
         width: 54,
         height: 30,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: widget.value ? Colors.amber : Colors.deepPurple,
+          color: _currentValue ? Colors.amber : Colors.deepPurple,
         ),
         child: Row(
           mainAxisAlignment:
-              widget.value ? MainAxisAlignment.end : MainAxisAlignment.start,
+              _currentValue ? MainAxisAlignment.end : MainAxisAlignment.start,
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 3),
               child: AnimatedContainer(
-                duration: Duration(milliseconds: 300),
+                duration: const Duration(milliseconds: 300),
                 width: 24,
                 height: 24,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
                   color: Colors.white,
-                  boxShadow: [
+                  boxShadow: const [
                     BoxShadow(
                       color: Colors.black26,
                       blurRadius: 3,
