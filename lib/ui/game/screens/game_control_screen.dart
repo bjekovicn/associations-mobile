@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sensors_plus/sensors_plus.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '/di.dart';
 import 'game_over_screen.dart';
@@ -50,6 +51,7 @@ class _GestureScreenState extends State<GameControlScreen> {
     _tiltDebouncer = Debouncer(delay: Duration(milliseconds: _tiltDebouncedMs));
 
     SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft]);
+    WakelockPlus.enable();
 
     gameBloc = context.read<GameBloc>();
     if (_isTiltUsed) {
@@ -66,6 +68,7 @@ class _GestureScreenState extends State<GameControlScreen> {
   @override
   void dispose() {
     _tiltSubscription?.cancel();
+    WakelockPlus.disable();
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,

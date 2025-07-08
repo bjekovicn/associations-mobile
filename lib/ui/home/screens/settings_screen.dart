@@ -36,8 +36,10 @@ class SettingsScreen extends StatelessWidget {
               children: [
                 const SizedBox(height: 50),
                 Text(
-                  'POSTAVKE',
-                  style: context.textTheme.headlineSmall,
+                  'Postavke',
+                  style: context.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 70),
@@ -53,7 +55,8 @@ class SettingsScreen extends StatelessWidget {
                   children: [
                     Text(
                       'Dodir',
-                      style: context.textTheme.bodyMedium,
+                      style: context.textTheme.bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w500),
                     ),
                     const SizedBox(width: 8),
                     CommonSwitch(
@@ -63,7 +66,8 @@ class SettingsScreen extends StatelessWidget {
                     const SizedBox(width: 8),
                     Text(
                       'Pokret',
-                      style: context.textTheme.bodyMedium,
+                      style: context.textTheme.bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w500),
                     ),
                   ],
                 ),
@@ -80,7 +84,8 @@ class SettingsScreen extends StatelessWidget {
                   children: [
                     Text(
                       'Bez zvuka',
-                      style: context.textTheme.bodyMedium,
+                      style: context.textTheme.bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w500),
                     ),
                     const SizedBox(width: 8),
                     CommonSwitch(
@@ -90,7 +95,8 @@ class SettingsScreen extends StatelessWidget {
                     const SizedBox(width: 8),
                     Text(
                       'Sa zvukom',
-                      style: context.textTheme.bodyMedium,
+                      style: context.textTheme.bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w500),
                     ),
                   ],
                 ),
