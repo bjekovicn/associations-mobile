@@ -23,13 +23,13 @@ class HistoryTile extends StatelessWidget {
       margin: EdgeInsets.all(10),
       padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
       decoration: BoxDecoration(
-        color: isCorrect
+        color: !isCorrect
             ? Colors.red.withValues(alpha: 0.6)
             : Colors.green.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           width: 3,
-          color: isCorrect ? Colors.red : Colors.green,
+          color: !isCorrect ? Colors.red : Colors.green,
         ),
       ),
       child: Column(

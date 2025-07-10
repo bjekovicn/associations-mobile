@@ -18,6 +18,7 @@ import '/ui/shared/common_bottom_sheet.dart';
 import '/ui/home/screens/settings_screen.dart';
 import '/ui/home/widgets/categories_info.dart';
 import '/ui/home/widgets/category_grid_view.dart';
+import '/ui/home/screens/information_screen.dart';
 import '/ui/game/screens/game_active_screen.dart';
 import '/ui/game/screens/game_control_screen.dart';
 import '/core/storage/shared_preferences_module.dart';
@@ -67,15 +68,32 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.max,
               children: [
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: IconButton(
-                    onPressed: () => context.nav.push(
-                      MaterialPageRoute(builder: (_) => SettingsScreen()),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    IconButton(
+                      onPressed: () => context.nav.push(
+                        MaterialPageRoute(builder: (_) => InformationScreen()),
+                      ),
+                      icon: Icon(
+                        size: 28,
+                        Icons.info,
+                        color: Color(0xff371F41),
+                      ),
                     ),
-                    icon: Icon(Icons.settings),
-                  ),
+                    IconButton(
+                      onPressed: () => context.nav.push(
+                        MaterialPageRoute(builder: (_) => SettingsScreen()),
+                      ),
+                      icon: Icon(
+                        size: 28,
+                        Icons.settings,
+                        color: Color(0xff371F41),
+                      ),
+                    ),
+                  ],
                 ),
+
                 const SizedBox(height: 10),
                 PlayButton(
                   onTap: () async {
@@ -122,7 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (context) {
         return CommonBottomSheet(
           title: 'Izaberi vreme trajanja igre',
-          children: [60, 90, 120, 180, 240].map((seconds) {
+          children: [60, 90, 120, 180, 240, 320].map((seconds) {
             return StyledButton(
               padding: EdgeInsets.symmetric(vertical: 10),
               child: Text(

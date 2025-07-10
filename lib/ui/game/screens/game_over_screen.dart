@@ -60,7 +60,7 @@ class GameOverScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.all(20.0),
                   child: Text(
-                    "Ako ste primetili grešku u nazivu asocijacije ili kategoriji, prijavite je pritiskom na dugme 'Prijavi'.",
+                    "Ako ste primetili grešku u nazivu asocijacije ili možda neodgovarajuću kategoriju, prijavite je pritiskom na dugme 'Prijavi'.",
                     textAlign: TextAlign.center,
                     style: TextStyle(fontWeight: FontWeight.w500),
                   ),

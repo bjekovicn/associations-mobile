@@ -29,9 +29,9 @@ class CategoryGridHeader extends StatelessWidget {
             if (state is CategoryLoaded &&
                 state.categories.any((e) => e.isSelected))
               StyledButton(
-                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                padding: EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 child: Text(
-                  'Obriši Sve',
+                  'Poništi',
                   style: context.textTheme.labelMedium!
                       .copyWith(color: Colors.white),
                 ),
