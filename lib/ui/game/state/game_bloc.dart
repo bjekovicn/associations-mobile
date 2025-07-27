@@ -18,8 +18,11 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   final AssociationsRepository repository;
   final List<int> categoriesIdList;
 
-  final _answersCollector = AssociationAnswersCollector();
-  AssociationAnswersCollector get answersCollector => _answersCollector;
+  final _temporaryAnswersCollector = AssociationAnswersCollector();
+
+  final _permanentAnswersCollector = AssociationAnswersCollector();
+  AssociationAnswersCollector get permanentAnswersCollector =>
+      _permanentAnswersCollector;
 
   GameBloc(
     this.seconds,
@@ -58,12 +61,13 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     UpdateAssociationsHistoryEvent event,
     Emitter<GameState> emit,
   ) async {
-    if (_answersCollector.isEmpty()) return;
+    if (_temporaryAnswersCollector.isEmpty()) return;
 
-    repository.addManyAssociationHistories(
+    await repository.addManyAssociationHistories(
       userUuid,
-      _answersCollector.answersFormattedMap,
+      _temporaryAnswersCollector.answersFormattedMap,
     );
+    _temporaryAnswersCollector.clear();
   }
 
   void _onShowNewAssociation(
@@ -75,6 +79,11 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     }
 
     if (_associations.isEmpty) {
+      await _onUpdateAssociationsHistory(
+        UpdateAssociationsHistoryEvent(),
+        emit,
+      );
+
       return add(FetchAssociationsEvent());
     }
 
@@ -93,7 +102,8 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
     //RECORD THE CORRECT ANSWER
     final association = state.currentAssociation!;
-    _answersCollector.addCorrect(association);
+    _temporaryAnswersCollector.addCorrect(association);
+    _permanentAnswersCollector.addCorrect(association);
 
     emit(CorrectAnswerGameState(
       entity: state.currentAssociation!,
@@ -110,7 +120,8 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
     //RECORD THE INCORRECT ANSWER
     final association = state.currentAssociation!;
-    _answersCollector.addIncorrect(association);
+    _temporaryAnswersCollector.addIncorrect(association);
+    _permanentAnswersCollector.addIncorrect(association);
 
     emit(WrongAnswerGameState(
       entity: state.currentAssociation!,

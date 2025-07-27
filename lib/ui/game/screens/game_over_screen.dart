@@ -17,7 +17,8 @@ class GameOverScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gameBloc = context.read<GameBloc>();
-    final answers = gameBloc.answersCollector.answersMap.entries.toList();
+    final answers =
+        gameBloc.permanentAnswersCollector.answersMap.entries.toList();
 
     return SafeArea(
       child: Scaffold(
