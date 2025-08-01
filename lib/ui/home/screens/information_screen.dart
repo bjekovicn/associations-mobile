@@ -64,6 +64,7 @@ class _InformationScreenState extends State<InformationScreen> {
           scrolledUnderElevation: 0,
           backgroundColor: Colors.transparent,
         ),
+        backgroundColor: Color(0xffead39d),
         body: Container(
           height: double.infinity,
           width: double.infinity,

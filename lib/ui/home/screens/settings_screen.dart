@@ -20,6 +20,7 @@ class SettingsScreen extends StatelessWidget {
           scrolledUnderElevation: 0,
           backgroundColor: Colors.transparent,
         ),
+        backgroundColor: Color(0xffead39d),
         body: Container(
           height: double.infinity,
           width: double.infinity,

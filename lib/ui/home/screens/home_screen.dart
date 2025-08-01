@@ -8,7 +8,6 @@ import '/ui/shared/common_error.dart';
 import '/ui/home/state/home_bloc.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/shared/common_no_data.dart';
-import '/ui/shared/common_loading.dart';
 import '/ui/home/state/home_state.dart';
 import '/ui/home/state/home_event.dart';
 import '/core/extensions/extensions.dart';
@@ -55,6 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        backgroundColor: Color(0xffead39d),
         body: Container(
           height: double.infinity,
           decoration: BoxDecoration(
@@ -109,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 BlocBuilder<HomeBloc, HomeState>(
                   builder: (_, state) {
                     if (state is CategoryLoading) {
-                      return CommonLoading();
+                      return SizedBox();
                     }
                     if (state is CategoryError) {
                       return CommonError(failure: state.failure);

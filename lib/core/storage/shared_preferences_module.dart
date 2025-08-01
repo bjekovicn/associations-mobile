@@ -15,6 +15,8 @@ class SharedPreferencesService {
   late bool _useTilt;
   late String _userUuid;
   late bool _useSound;
+  late int _gamesPlayed;
+  late bool _gameReviewed;
 
   SharedPreferencesService(this._prefs);
 
@@ -30,14 +32,26 @@ class SharedPreferencesService {
       await _prefs.setBool('sound', true);
     }
 
+    if (!_prefs.containsKey('game_reviewed')) {
+      await _prefs.setBool('game_reviewed', false);
+    }
+
+    if (!_prefs.containsKey('games_played')) {
+      await _prefs.setInt('games_played', 0);
+    }
+
     _userUuid = _prefs.getString('uuid')!;
     _useTilt = _prefs.getBool('tilt')!;
     _useSound = _prefs.getBool('sound')!;
+    _gamesPlayed = _prefs.getInt('games_played')!;
+    _gameReviewed = _prefs.getBool('game_reviewed')!;
   }
 
   String get userUuid => _userUuid;
   bool get useTilt => _useTilt;
   bool get useSound => _useSound;
+  int get gamesPlayed => _gamesPlayed;
+  bool get gameReviewed => _gameReviewed;
 
   Future<void> setTilt(bool value) async {
     _useTilt = value;
@@ -47,5 +61,15 @@ class SharedPreferencesService {
   Future<void> setSound(bool value) async {
     _useSound = value;
     await _prefs.setBool('sound', value);
+  }
+
+  Future<void> setGamesPlayed(int value) async {
+    _gamesPlayed = value;
+    await _prefs.setInt('games_played', value);
+  }
+
+  Future<void> setGameReviewed(bool value) async {
+    _gameReviewed = value;
+    await _prefs.setBool('game_reviewed', value);
   }
 }
