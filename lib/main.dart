@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:upgrader/upgrader.dart';
 
 import '/di.dart';
 import '/ui/home/state/home_bloc.dart';
@@ -26,9 +27,11 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: BlocProvider(
-        create: (_) => getIt<HomeBloc>(),
-        child: HomeScreen(),
+      home: UpgradeAlert(
+        child: BlocProvider(
+          create: (_) => getIt<HomeBloc>(),
+          child: HomeScreen(),
+        ),
       ),
       builder: (_, child) {
         return MediaQuery(
