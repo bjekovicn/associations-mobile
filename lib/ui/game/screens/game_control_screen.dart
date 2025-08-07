@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '/di.dart';
 import 'game_over_screen.dart';
@@ -14,6 +15,7 @@ import '/core/audio/audio_module.dart';
 import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
 import '/core/extensions/extensions.dart';
+import '/core/config/app_config_module.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '/ui/game/widgets/game_actions_switch.dart';
 import '/ui/game/widgets/split_screen_overlay.dart';
@@ -42,8 +44,11 @@ class GameControlScreen extends StatefulWidget {
 class _GestureScreenState extends State<GameControlScreen> {
   late bool _isTiltUsed;
   late final GameBloc gameBloc;
-  StreamSubscription<AccelerometerEvent>? _tiltSubscription;
   late Debouncer _tiltDebouncer;
+  //
+  InterstitialAd? _interstitialAd;
+  BannerAd? _bannerAd;
+  StreamSubscription<AccelerometerEvent>? _tiltSubscription;
 
   @override
   void initState() {
@@ -58,6 +63,40 @@ class _GestureScreenState extends State<GameControlScreen> {
       _tiltSubscription = accelerometerEventStream().listen(_handleTilt);
     }
 
+    final prefsService = getIt<SharedPreferencesService>();
+    prefsService.setGamesPlayed(prefsService.gamesPlayed + 1);
+
+    if (prefsService.gamesPlayed % 2 == 0) {
+      InterstitialAd.load(
+        request: const AdRequest(),
+        adUnitId: getIt<AppConfig>().interstitialId,
+        adLoadCallback: InterstitialAdLoadCallback(
+          onAdFailedToLoad: (_) {},
+          onAdLoaded: (InterstitialAd ad) => _interstitialAd = ad,
+        ),
+      );
+    }
+    BannerAd(
+      size: AdSize(width: 300, height: 50),
+      adUnitId: getIt<AppConfig>().bannerId,
+      request: const AdRequest(),
+      listener: BannerAdListener(
+        onAdLoaded: (ad) {
+          if (!mounted) {
+            ad.dispose();
+            return;
+          }
+          setState(() {
+            _bannerAd = ad as BannerAd;
+          });
+        },
+        onAdFailedToLoad: (ad, error) {
+          debugPrint('BannerAd failed to load: $error');
+          ad.dispose();
+        },
+      ),
+    ).load();
+
     Future.delayed(Duration(seconds: 2), () {
       gameBloc.add(FetchAssociationsEvent());
     });
@@ -67,6 +106,8 @@ class _GestureScreenState extends State<GameControlScreen> {
 
   @override
   void dispose() {
+    _interstitialAd?.dispose();
+    _bannerAd?.dispose();
     _tiltSubscription?.cancel();
     WakelockPlus.disable();
     SystemChrome.setPreferredOrientations([
@@ -97,6 +138,18 @@ class _GestureScreenState extends State<GameControlScreen> {
                 onChanged: _handleSwitch,
                 value: _isTiltUsed,
               ),
+              if (_bannerAd != null)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: SizedBox(
+                    height: 50,
+                    child: AdWidget(
+                      ad: _bannerAd!,
+                    ),
+                  ),
+                )
             ],
           ),
         ),
@@ -127,7 +180,9 @@ class _GestureScreenState extends State<GameControlScreen> {
           MaterialPageRoute(
             builder: (_) => BlocProvider.value(
               value: gameBloc,
-              child: GameOverScreen(),
+              child: GameOverScreen(
+                interstitialAd: _interstitialAd,
+              ),
             ),
           ),
         );

@@ -23,7 +23,7 @@ class GameActionsSwitch extends StatelessWidget {
         return Positioned(
           left: 0,
           right: 0,
-          bottom: 20,
+          bottom: 54,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

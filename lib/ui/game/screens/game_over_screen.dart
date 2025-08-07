@@ -1,7 +1,8 @@
+import 'package:associations/ui/game/widgets/review_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-import '/di.dart';
 import '/gen/assets.gen.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/state/game_state.dart';
@@ -9,42 +10,32 @@ import '/ui/game/widgets/game_score.dart';
 import '/core/extensions/extensions.dart';
 import '/ui/game/widgets/history_tile.dart';
 import '/ui/home/widgets/styled_button.dart';
-import '/ui/game/widgets/rate_game_dialog.dart';
-import '/core/storage/shared_preferences_module.dart';
+import '/app/associations/domain/entities/association_entity.dart';
 
-class GameOverScreen extends StatelessWidget {
-  const GameOverScreen({
-    super.key,
-  });
+class GameOverScreen extends StatefulWidget {
+  const GameOverScreen({super.key, required this.interstitialAd});
+  final InterstitialAd? interstitialAd;
+
+  @override
+  State<GameOverScreen> createState() => _GameOverScreenState();
+}
+
+class _GameOverScreenState extends State<GameOverScreen> {
+  List<MapEntry<AssociationEntity, bool>>? answers;
+
+  @override
+  void initState() {
+    final gameBloc = context.read<GameBloc>();
+    answers = gameBloc.permanentAnswersCollector.answersMap.entries.toList();
+
+    widget.interstitialAd?.show();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final gameBloc = context.read<GameBloc>();
-    final answers =
-        gameBloc.permanentAnswersCollector.answersMap.entries.toList();
-
     return SafeArea(
-      child: PopScope(
-        onPopInvokedWithResult: (didPop, result) async {
-          final prefsService = getIt<SharedPreferencesService>();
-          if (prefsService.gamesPlayed > 8) return;
-
-          prefsService.setGamesPlayed(prefsService.gamesPlayed + 1);
-          if (!prefsService.gameReviewed && prefsService.gamesPlayed % 4 == 0) {
-            Future.microtask(
-              () {
-                if (!context.mounted) return;
-                showDialog(
-                  context: context,
-                  builder: (_) => RateGameDialog(),
-                ).then((result) {
-                  if (result == null || result == false) return;
-                  prefsService.setGameReviewed(true);
-                });
-              },
-            );
-          }
-        },
+      child: ReviewWrapper(
         child: Scaffold(
           extendBodyBehindAppBar: true,
           appBar: AppBar(
@@ -91,15 +82,18 @@ class GameOverScreen extends StatelessWidget {
                       style: TextStyle(fontWeight: FontWeight.w500),
                     ),
                   ),
-                  ...answers.map((entry) {
-                    final association = entry.key;
-                    final isCorrect = entry.value;
+                  //
+                  if (answers != null)
+                    ...answers!.map((entry) {
+                      final association = entry.key;
+                      final isCorrect = entry.value;
 
-                    return HistoryTile(
-                      association: association,
-                      isCorrect: isCorrect,
-                    );
-                  }),
+                      return HistoryTile(
+                        association: association,
+                        isCorrect: isCorrect,
+                      );
+                    }),
+                  //
                   const SizedBox(height: 20),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,

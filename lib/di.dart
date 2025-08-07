@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '/di.config.dart';
 import '/core/storage/shared_preferences_module.dart';
@@ -15,6 +16,8 @@ final getIt = GetIt.instance;
 Future<void> configureDependencies() async {
   await dotenv.load();
   await getIt.init();
+
+  MobileAds.instance.initialize();
 
   final prefsService = getIt<SharedPreferencesService>();
   await prefsService.init();

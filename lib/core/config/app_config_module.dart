@@ -5,17 +5,36 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 class AppConfig {
   final String baseUrl;
   final String googlePlayUrl;
+  final String interstitialId;
+  final String bannerId;
 
   AppConfig({
     required this.baseUrl,
     required this.googlePlayUrl,
+    required this.interstitialId,
+    required this.bannerId,
   });
 
   @factoryMethod
   factory AppConfig.fromEnv() {
+    const requiredKeys = [
+      'BASE_URL',
+      'GOOGLE_PLAY_URL',
+      'INTERSTITIAL_ID',
+      'BANNER_ID'
+    ];
+
+    for (var key in requiredKeys) {
+      if (!dotenv.env.containsKey(key)) {
+        throw StateError('Missing required environment variable: $key');
+      }
+    }
+
     return AppConfig(
-      baseUrl: dotenv.env['BASE_URL'] ?? '',
-      googlePlayUrl: dotenv.env['GOOGLE_PLAY_URL'] ?? '',
+      baseUrl: dotenv.env['BASE_URL']!,
+      googlePlayUrl: dotenv.env['GOOGLE_PLAY_URL']!,
+      interstitialId: dotenv.env['INTERSTITIAL_ID']!,
+      bannerId: dotenv.env['BANNER_ID']!,
     );
   }
 }
