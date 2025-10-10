@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '/gen/assets.gen.dart';
+import '/core/gen/assets.gen.dart';
 
 class CommonDialog extends StatelessWidget {
   const CommonDialog({

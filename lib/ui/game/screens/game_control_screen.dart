@@ -7,25 +7,20 @@ import 'package:sensors_plus/sensors_plus.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-import '/di.dart';
+import '/core/config/dependencies_config.dart';
 import 'game_over_screen.dart';
 import '/core/helpers/debouncer.dart';
+import '/core/config/app_config.dart';
+import '/core/config/game_config.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/core/audio/audio_module.dart';
 import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
 import '/core/extensions/extensions.dart';
-import '/core/config/app_config_module.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '/ui/game/widgets/game_actions_switch.dart';
 import '/ui/game/widgets/split_screen_overlay.dart';
 import '/core/storage/shared_preferences_module.dart';
-
-const _tiltThresholdNext = 37;
-const _tiltThresholdAnswer = 42;
-const _tapDelayMs = 1100;
-const _tiltDelayMs = 800;
-const _tiltDebouncedMs = 800;
 
 class GameControlScreen extends StatefulWidget {
   final Widget child;
@@ -46,14 +41,16 @@ class _GestureScreenState extends State<GameControlScreen> {
   late final GameBloc gameBloc;
   late Debouncer _tiltDebouncer;
   //
-  InterstitialAd? _interstitialAd;
-  BannerAd? _bannerAd;
   StreamSubscription<AccelerometerEvent>? _tiltSubscription;
 
   @override
   void initState() {
+    super.initState();
+
     _isTiltUsed = widget.useTilt;
-    _tiltDebouncer = Debouncer(delay: Duration(milliseconds: _tiltDebouncedMs));
+    _tiltDebouncer = Debouncer(
+      delay: Duration(milliseconds: GameConfig.tiltDebouncedMs),
+    );
 
     SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft]);
     WakelockPlus.enable();
@@ -66,48 +63,35 @@ class _GestureScreenState extends State<GameControlScreen> {
     final prefsService = getIt<SharedPreferencesService>();
     prefsService.setGamesPlayed(prefsService.gamesPlayed + 1);
 
-    if (prefsService.gamesPlayed % 2 == 0) {
-      InterstitialAd.load(
-        request: const AdRequest(),
-        adUnitId: getIt<AppConfig>().interstitialId,
-        adLoadCallback: InterstitialAdLoadCallback(
-          onAdFailedToLoad: (_) {},
-          onAdLoaded: (InterstitialAd ad) => _interstitialAd = ad,
-        ),
-      );
+    if (prefsService.gamesPlayed % GameConfig.gamesBeforeAd != 0) {
+      return gameBloc.add(FetchAssociationsEvent());
     }
-    BannerAd(
-      size: AdSize(width: 300, height: 50),
-      adUnitId: getIt<AppConfig>().bannerId,
+
+    InterstitialAd.load(
+      adUnitId: getIt<AppConfig>().interstitialId,
       request: const AdRequest(),
-      listener: BannerAdListener(
-        onAdLoaded: (ad) {
-          if (!mounted) {
-            ad.dispose();
-            return;
-          }
-          setState(() {
-            _bannerAd = ad as BannerAd;
-          });
-        },
-        onAdFailedToLoad: (ad, error) {
-          debugPrint('BannerAd failed to load: $error');
-          ad.dispose();
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdFailedToLoad: (_) => gameBloc.add(FetchAssociationsEvent()),
+        onAdLoaded: (InterstitialAd ad) {
+          ad.fullScreenContentCallback = FullScreenContentCallback(
+            onAdDismissedFullScreenContent: (ad) {
+              ad.dispose();
+              gameBloc.add(FetchAssociationsEvent());
+            },
+            onAdFailedToShowFullScreenContent: (ad, error) {
+              ad.dispose();
+              gameBloc.add(FetchAssociationsEvent());
+            },
+          );
+
+          ad.show();
         },
       ),
-    ).load();
-
-    Future.delayed(Duration(seconds: 2), () {
-      gameBloc.add(FetchAssociationsEvent());
-    });
-
-    super.initState();
+    );
   }
 
   @override
   void dispose() {
-    _interstitialAd?.dispose();
-    _bannerAd?.dispose();
     _tiltSubscription?.cancel();
     WakelockPlus.disable();
     SystemChrome.setPreferredOrientations([
@@ -138,18 +122,6 @@ class _GestureScreenState extends State<GameControlScreen> {
                 onChanged: _handleSwitch,
                 value: _isTiltUsed,
               ),
-              if (_bannerAd != null)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: SizedBox(
-                    height: 50,
-                    child: AdWidget(
-                      ad: _bannerAd!,
-                    ),
-                  ),
-                )
             ],
           ),
         ),
@@ -180,9 +152,7 @@ class _GestureScreenState extends State<GameControlScreen> {
           MaterialPageRoute(
             builder: (_) => BlocProvider.value(
               value: gameBloc,
-              child: GameOverScreen(
-                interstitialAd: _interstitialAd,
-              ),
+              child: GameOverScreen(),
             ),
           ),
         );
@@ -211,10 +181,10 @@ class _GestureScreenState extends State<GameControlScreen> {
 
     if (tapPosition < screenWidth / 2) {
       gameBloc.add(AnswerCorrectEvent());
-      _showNewAssociation(delayMs: _tapDelayMs);
+      _showNewAssociation(delayMs: GameConfig.tapDelayMs);
     } else {
       gameBloc.add(AnswerWrongEvent());
-      _showNewAssociation(delayMs: _tapDelayMs);
+      _showNewAssociation(delayMs: GameConfig.tapDelayMs);
     }
   }
 
@@ -230,22 +200,23 @@ class _GestureScreenState extends State<GameControlScreen> {
     final az = event.z;
     final pitch = atan2(az, sqrt(ax * ax + ay * ay)) * (180 / pi);
 
-    final inNeutralZone = pitch.abs() < _tiltThresholdNext;
+    final inNeutralZone = pitch.abs() < GameConfig.tiltThresholdNext;
     final hasAnswered = gameBloc.state is CorrectAnswerGameState ||
         gameBloc.state is WrongAnswerGameState;
 
     if (!hasAnswered && inNeutralZone) return;
 
     if (hasAnswered && inNeutralZone) {
-      return _tiltDebouncer(() => _showNewAssociation(delayMs: _tiltDelayMs));
+      return _tiltDebouncer(
+          () => _showNewAssociation(delayMs: GameConfig.tiltDelayMs));
     }
 
     //INCORRECT ANSWER
-    if (pitch > _tiltThresholdAnswer) {
+    if (pitch > GameConfig.tiltThresholdAnswer) {
       gameBloc.add(AnswerWrongEvent());
     }
     //CORRECT ANSWER
-    if (pitch < -_tiltThresholdAnswer) {
+    if (pitch < -GameConfig.tiltThresholdAnswer) {
       gameBloc.add(AnswerCorrectEvent());
     }
   }

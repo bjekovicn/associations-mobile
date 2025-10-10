@@ -1,20 +1,18 @@
-import 'package:associations/ui/game/widgets/review_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-import '/gen/assets.gen.dart';
+import '/core/gen/assets.gen.dart';
 import '/ui/game/state/game_bloc.dart';
+import '/ui/shared/common_button.dart';
 import '/ui/game/state/game_state.dart';
 import '/ui/game/widgets/game_score.dart';
 import '/core/extensions/extensions.dart';
 import '/ui/game/widgets/history_tile.dart';
-import '/ui/home/widgets/styled_button.dart';
+import '/ui/game/widgets/review_wrapper.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 
 class GameOverScreen extends StatefulWidget {
-  const GameOverScreen({super.key, required this.interstitialAd});
-  final InterstitialAd? interstitialAd;
+  const GameOverScreen({super.key});
 
   @override
   State<GameOverScreen> createState() => _GameOverScreenState();
@@ -28,7 +26,6 @@ class _GameOverScreenState extends State<GameOverScreen> {
     final gameBloc = context.read<GameBloc>();
     answers = gameBloc.permanentAnswersCollector.answersMap.entries.toList();
 
-    widget.interstitialAd?.show();
     super.initState();
   }
 
@@ -98,19 +95,9 @@ class _GameOverScreenState extends State<GameOverScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      StyledButton(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 30,
-                          vertical: 8,
-                        ),
-                        onTap: context.nav.pop,
-                        child: Text(
-                          'Nazad',
-                          style: context.textTheme.bodyLarge!.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                      CommonButton(
+                        onPressed: context.nav.pop,
+                        text: 'Nazad',
                       ),
                     ],
                   ),

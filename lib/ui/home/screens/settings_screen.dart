@@ -1,10 +1,10 @@
-import '/gen/assets.gen.dart';
-
-import '/di.dart';
-import '/ui/shared/common_switch.dart';
+import 'package:associations/ui/shared/common_button.dart';
 import 'package:flutter/material.dart';
+
+import '/core/gen/assets.gen.dart';
+import '/ui/shared/common_switch.dart';
 import '/core/extensions/extensions.dart';
-import '/ui/home/widgets/styled_button.dart';
+import '/core/config/dependencies_config.dart';
 import '/core/storage/shared_preferences_module.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -105,19 +105,9 @@ class SettingsScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    StyledButton(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 30,
-                        vertical: 8,
-                      ),
-                      onTap: context.nav.pop,
-                      child: Text(
-                        'Nazad',
-                        style: context.textTheme.bodyLarge!.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                    CommonButton(
+                      onPressed: context.nav.pop,
+                      text: 'Nazad',
                     ),
                   ],
                 ),

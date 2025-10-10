@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-import '/di.dart';
+import '/ui/shared/common_button.dart';
 import '/ui/shared/common_dialog.dart';
+import '/ui/shared/common_wrapper.dart';
 import '/core/extensions/extensions.dart';
-import '/ui/home/widgets/styled_button.dart';
-import '/core/config/app_config_module.dart';
 
 class RateGameDialog extends StatefulWidget {
   const RateGameDialog({super.key});
@@ -36,7 +34,7 @@ class _RateGameDialogState extends State<RateGameDialog> {
           style: context.textTheme.labelLarge,
         ),
         const SizedBox(height: 24),
-        StyledButton(
+        CommonWrapper(
           child: FittedBox(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -56,26 +54,20 @@ class _RateGameDialogState extends State<RateGameDialog> {
           ),
         ),
         const SizedBox(height: 30),
-        StyledButton(
-          disabled: _selectedStars == 0,
-          padding: EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-          child: const Text(
-            'Pošalji',
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w500,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            CommonButton(
+              text: 'Odustani',
+              type: ButtonType.secondary,
+              onPressed: () => context.nav.pop(_selectedStars >= 4),
             ),
-          ),
-          onTap: () {
-            if (_selectedStars >= 4) {
-              launchUrl(
-                Uri.parse(getIt<AppConfig>().googlePlayUrl),
-                mode: LaunchMode.externalApplication,
-              );
-              return context.nav.pop(true);
-            }
-            return context.nav.pop(false);
-          },
+            CommonButton(
+              disabled: _selectedStars == 0,
+              text: 'Nastavi',
+              onPressed: () => context.nav.pop(_selectedStars >= 4),
+            ),
+          ],
         ),
       ],
     );

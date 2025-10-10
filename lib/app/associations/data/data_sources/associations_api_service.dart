@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 
 import '/app/associations/data/models/association_model.dart';
@@ -9,10 +8,12 @@ import '/app/associations/data/models/bulk_association_history_request.dart';
 part 'associations_api_service.g.dart';
 
 @RestApi()
-@lazySingleton
 abstract class AssociationsApiService {
-  @factoryMethod
-  factory AssociationsApiService(Dio dio) = _AssociationsApiService;
+  factory AssociationsApiService(
+    Dio dio, {
+    String? baseUrl,
+    ParseErrorLogger? errorLogger,
+  }) = _AssociationsApiService;
 
   @GET('/associations/random')
   Future<HttpResponse<List<AssociationModel>>> getRandomAssociations();

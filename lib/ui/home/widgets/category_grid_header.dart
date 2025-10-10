@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import '/core/extensions/extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '/ui/shared/common_button.dart';
 import '/ui/home/state/home_bloc.dart';
 import '/ui/home/state/home_event.dart';
 import '/ui/home/state/home_state.dart';
-import '/ui/home/widgets/styled_button.dart';
 
 class CategoryGridHeader extends StatelessWidget {
   const CategoryGridHeader({
@@ -28,14 +28,10 @@ class CategoryGridHeader extends StatelessWidget {
             ),
             if (state is CategoryLoaded &&
                 state.categories.any((e) => e.isSelected))
-              StyledButton(
-                padding: EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                child: Text(
-                  'Poništi',
-                  style: context.textTheme.labelMedium!
-                      .copyWith(color: Colors.white),
-                ),
-                onTap: () {
+              CommonButton(
+                text: 'Poništi',
+                size: ButtonSize.small,
+                onPressed: () {
                   final homeBloc = context.read<HomeBloc>();
                   homeBloc.add(ClearSelectedCategories());
                 },

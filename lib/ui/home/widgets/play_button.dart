@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'styled_button.dart';
 import '/ui/home/state/home_bloc.dart';
+import '/ui/shared/common_wrapper.dart';
 import '/ui/home/state/home_state.dart';
 import '/core/extensions/extensions.dart';
 import '/ui/home/widgets/game_type_chip.dart';
@@ -21,7 +21,7 @@ class PlayButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
       child: Stack(
         children: [
-          StyledButton(
+          CommonWrapper(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:upgrader/upgrader.dart';
 
-import '/di.dart';
+import 'core/config/dependencies_config.dart';
 import '/ui/home/state/home_bloc.dart';
 import 'ui/home/screens/home_screen.dart';
 

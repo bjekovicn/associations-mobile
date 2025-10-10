@@ -1,10 +1,12 @@
 import 'dart:developer';
 
 import 'package:dio/dio.dart';
-import 'package:associations/di.dart';
 import 'package:injectable/injectable.dart';
 
-import '/core/config/app_config_module.dart';
+import '/core/config/app_config.dart';
+import '/core/config/dependencies_config.dart';
+import '/app/categories/data/data_sources/categories_api_service.dart';
+import '/app/associations/data/data_sources/associations_api_service.dart';
 
 @module
 abstract class DioNetworkModule {
@@ -21,6 +23,24 @@ abstract class DioNetworkModule {
     dio.interceptors.add(LogInterceptor(responseBody: true));
     dio.interceptors.add(DioHttpInterceptors());
     return dio;
+  }
+
+  @lazySingleton
+  CategoriesApiService provideCategoriesApi(Dio dio) {
+    return CategoriesApiService(
+      dio,
+      errorLogger: null,
+      baseUrl: dio.options.baseUrl,
+    );
+  }
+
+  @lazySingleton
+  AssociationsApiService provideAssociationsApi(Dio dio) {
+    return AssociationsApiService(
+      dio,
+      errorLogger: null,
+      baseUrl: dio.options.baseUrl,
+    );
   }
 }
 
@@ -47,7 +67,6 @@ class DioHttpInterceptors extends Interceptor {
     ErrorInterceptorHandler handler,
   ) async {
     if (err.response?.statusCode != 401) return super.onError(err, handler);
-    //
     super.onError(err, handler);
   }
 }
@@ -59,11 +78,6 @@ class DioLoggingInterceptors extends Interceptor {
     log(
       "\x1B[33m-> [REQ ${options.method.toUpperCase()}]\x1B[0m -> ${options.path}",
     );
-
-    // if (options.headers.isNotEmpty) {
-    //   log("-> [HEADERS]");
-    //   options.headers.forEach((k, v) => log('   $k: $v'));
-    // }
 
     if (options.queryParameters.isNotEmpty) {
       log("\x1B[33m-> [REQ QUERY]");

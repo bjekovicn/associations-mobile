@@ -2,18 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '/di.dart';
-import '/gen/assets.gen.dart';
+import '/core/gen/assets.gen.dart';
 import '/ui/shared/common_error.dart';
+import '/ui/shared/common_button.dart';
 import '/ui/home/state/home_bloc.dart';
 import '/ui/game/state/game_bloc.dart';
+import '/core/config/game_config.dart';
 import '/ui/shared/common_no_data.dart';
 import '/ui/home/state/home_state.dart';
 import '/ui/home/state/home_event.dart';
 import '/core/extensions/extensions.dart';
 import '/ui/home/widgets/play_button.dart';
-import '/ui/home/widgets/styled_button.dart';
 import '/ui/shared/common_bottom_sheet.dart';
+import '/core/config/dependencies_config.dart';
 import '/ui/home/screens/settings_screen.dart';
 import '/ui/home/widgets/categories_info.dart';
 import '/ui/home/widgets/category_grid_view.dart';
@@ -137,21 +138,16 @@ class _HomeScreenState extends State<HomeScreen> {
           top: Radius.circular(16),
         ),
       ),
-      builder: (context) {
+      builder: (_) {
         return CommonBottomSheet(
           title: 'Izaberi vreme trajanja igre',
-          children: [60, 90, 120, 180, 240, 320].map((seconds) {
-            return StyledButton(
-              padding: EdgeInsets.symmetric(vertical: 10),
-              child: Text(
-                '${seconds}s',
-                style: TextStyle(
-                  fontSize: 18,
-                  color: Colors.amber,
-                  fontWeight: FontWeight.w600,
-                ),
+          children: GameConfig.gameTimes.map((seconds) {
+            return SizedBox(
+              width: double.infinity,
+              child: CommonButton(
+                text: '${seconds}s',
+                onPressed: () => Navigator.pop(context, seconds),
               ),
-              onTap: () => Navigator.pop(context, seconds),
             );
           }).toList(),
         );

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '/di.dart';
+import '/ui/shared/common_button.dart';
 import '/core/extensions/extensions.dart';
-import '/ui/home/widgets/styled_button.dart';
+import '/core/config/dependencies_config.dart';
 import '/core/storage/shared_preferences_module.dart';
 
 class GamePrepareScreen extends StatelessWidget {
@@ -27,41 +27,18 @@ class GamePrepareScreen extends StatelessWidget {
               ? Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    StyledButton(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 30,
-                        vertical: 10,
-                      ),
-                      child: Text(
-                        'Nagni NAPRED za TAČNO,\n'
-                        'ili NAZAD za NETAČNO.',
-                        textAlign: TextAlign.center,
-                        style: context.textTheme.headlineSmall!.copyWith(
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 1.3,
-                          color: Colors.amber,
-                        ),
-                      ),
+                    CommonButton(
+                      text: 'Nagni NAPRED za TAČNO,\n'
+                          'ili NAZAD za NETAČNO.',
                     ),
                   ],
                 )
               : Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    StyledButton(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 30,
-                        vertical: 10,
-                      ),
-                      child: Text(
-                        'Klikni na ZELENO za TAČNO,\n'
-                        'ili na CRVENO za NETAČNO.',
-                        textAlign: TextAlign.center,
-                        style: context.textTheme.headlineSmall!.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.amber,
-                        ),
-                      ),
+                    CommonButton(
+                      text: 'Klikni na ZELENO za TAČNO,\n'
+                          'ili na CRVENO za NETAČNO.',
                     ),
                   ],
                 ),

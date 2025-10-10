@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '/di.dart';
-import '/gen/assets.gen.dart';
+import '/core/gen/assets.gen.dart';
+import '/ui/shared/common_button.dart';
 import '/core/extensions/extensions.dart';
-import '/ui/home/widgets/styled_button.dart';
+import '/core/config/dependencies_config.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
 
 class InformationScreen extends StatefulWidget {
@@ -138,17 +138,11 @@ class _InformationScreenState extends State<InformationScreen> {
                   valueListenable: _controller,
                   builder: (context, value, _) {
                     final isEmpty = value.text.isEmpty;
-                    return StyledButton(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      onTap: isEmpty ? null : _submit,
+                    return CommonButton(
+                      onPressed: _submit,
                       disabled: isEmpty,
-                      child: Text(
-                        'Pošalji predlog',
-                        style: context.textTheme.titleMedium!.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                      type: ButtonType.secondary,
+                      text: 'Pošalji predlog',
                     );
                   },
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:in_app_review/in_app_review.dart';
 
-import '/di.dart';
+import '/core/config/dependencies_config.dart';
 import '/ui/game/widgets/rate_game_dialog.dart';
 import '/core/storage/shared_preferences_module.dart';
 
@@ -9,6 +10,7 @@ class ReviewWrapper extends StatelessWidget {
     super.key,
     required this.child,
   });
+
   final Widget child;
 
   @override
@@ -16,23 +18,33 @@ class ReviewWrapper extends StatelessWidget {
     return PopScope(
       onPopInvokedWithResult: (_, __) async {
         final prefsService = getIt<SharedPreferencesService>();
+        final isAlreadyReviewed = prefsService.gameReviewed;
+        final isEverySecondGame = prefsService.gamesPlayed % 2 == 0;
 
-        if (prefsService.gameReviewed) return;
+        if (isAlreadyReviewed || !isEverySecondGame) return;
 
-        if (prefsService.gamesPlayed == 5 || prefsService.gamesPlayed == 10) {
-          Future.microtask(
-            () async {
-              if (!context.mounted) return;
-              final result = await showDialog(
-                context: context,
-                builder: (_) => RateGameDialog(),
-              );
+        Future.microtask(() async {
+          if (!context.mounted) return;
 
-              if (result == null || result == false) return;
-              prefsService.setGameReviewed(true);
-            },
+          final result = await showDialog<bool>(
+            context: context,
+            builder: (_) => const RateGameDialog(),
           );
-        }
+
+          if (result == false) return;
+
+          final inAppReview = InAppReview.instance;
+
+          try {
+            if (await inAppReview.isAvailable()) {
+              await inAppReview.requestReview();
+            }
+
+            prefsService.setGameReviewed(true);
+          } catch (e) {
+            debugPrint('In-app review failed: $e');
+          }
+        });
       },
       child: child,
     );

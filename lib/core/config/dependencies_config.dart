@@ -3,7 +3,7 @@ import 'package:injectable/injectable.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-import '/di.config.dart';
+import 'dependencies_config.config.dart';
 import '/core/storage/shared_preferences_module.dart';
 
 final getIt = GetIt.instance;

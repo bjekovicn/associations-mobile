@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '/ui/shared/common_button.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/shared/common_dialog.dart';
 import '/core/extensions/extensions.dart';
-import '/ui/home/widgets/styled_button.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 
 class ReportAssociationDialog extends StatefulWidget {
@@ -65,17 +65,10 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
           valueListenable: _controller,
           builder: (context, value, _) {
             final isEmpty = value.text.isEmpty;
-            return StyledButton(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              onTap: isEmpty ? null : _submit,
+            return CommonButton(
+              onPressed: isEmpty ? null : _submit,
               disabled: isEmpty,
-              child: const Text(
-                'Pošalji',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+              text: 'Pošalji',
             );
           },
         ),

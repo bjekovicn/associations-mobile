@@ -1,7 +1,7 @@
-import 'package:associations/ui/home/widgets/styled_button.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
+import '/ui/shared/common_wrapper.dart';
 import '/core/extensions/extensions.dart';
 import '/app/categories/domain/entities/category_entity.dart';
 
@@ -18,7 +18,7 @@ class CategoryListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        StyledButton(
+        CommonWrapper(
           child: Container(
             width: double.infinity,
             decoration: BoxDecoration(
