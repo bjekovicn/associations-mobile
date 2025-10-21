@@ -1,9 +1,9 @@
 import 'package:json_annotation/json_annotation.dart';
 
-part 'bulk_association_history_request.g.dart';
+part 'association_history_remote_model.g.dart';
 
 @JsonSerializable()
-class BulkAssociationHistoryRequest {
+class AssociationHistoryRemoteModel {
   final String userUuid;
 
   @JsonKey(
@@ -12,15 +12,15 @@ class BulkAssociationHistoryRequest {
   )
   final Map<int, bool> associations;
 
-  BulkAssociationHistoryRequest({
+  AssociationHistoryRemoteModel({
     required this.userUuid,
     required this.associations,
   });
 
-  factory BulkAssociationHistoryRequest.fromJson(Map<String, dynamic> json) =>
-      _$BulkAssociationHistoryRequestFromJson(json);
+  factory AssociationHistoryRemoteModel.fromJson(Map<String, dynamic> json) =>
+      _$AssociationHistoryRemoteModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$BulkAssociationHistoryRequestToJson(this);
+  Map<String, dynamic> toJson() => _$AssociationHistoryRemoteModelToJson(this);
 }
 
 Map<int, bool> _mapFromJson(Map<String, dynamic> json) =>

@@ -1,7 +1,7 @@
-import '/app/associations/data/models/association_model.dart';
+import '../models/remote/association_remote_model.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 
-extension AssociationModelMapper on AssociationModel {
+extension AssociationModelMapper on AssociationRemoteModel {
   AssociationEntity toEntity() {
     return AssociationEntity(
       id: id,
@@ -13,8 +13,8 @@ extension AssociationModelMapper on AssociationModel {
 }
 
 extension AssociationEntityMapper on AssociationEntity {
-  AssociationModel toModel() {
-    return AssociationModel(
+  AssociationRemoteModel toModel() {
+    return AssociationRemoteModel(
       id: id,
       name: name,
       categoryName: categoryName,

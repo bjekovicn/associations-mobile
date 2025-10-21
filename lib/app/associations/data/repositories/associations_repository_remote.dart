@@ -1,17 +1,17 @@
-import 'package:associations/app/associations/data/models/association_report_request.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 
 import '/core/error_handling/failure.dart';
 import '/app/associations/data/mappers/associations_mapper.dart';
 import '/app/associations/domain/entities/association_entity.dart';
-import '/app/associations/data/data_sources/associations_api_service.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
-import '/app/associations/data/models/bulk_association_history_request.dart';
+import '/app/associations/data/models/remote/association_report_remote_model.dart';
+import '/app/associations/data/models/remote/association_history_remote_model.dart';
+import '/app/associations/data/data_sources/remote/associations_remote_service.dart';
 
 @LazySingleton(as: AssociationsRepository)
 class AssociationsRepositoryRemote implements AssociationsRepository {
-  final AssociationsApiService _apiService;
+  final AssociationsRemoteService _apiService;
 
   AssociationsRepositoryRemote(this._apiService);
 
@@ -40,7 +40,7 @@ class AssociationsRepositoryRemote implements AssociationsRepository {
       String userUuid, Map<int, bool> associations) async {
     try {
       await _apiService.addManyAssociationHistories(
-        BulkAssociationHistoryRequest(
+        AssociationHistoryRemoteModel(
           userUuid: userUuid,
           associations: associations,
         ),
@@ -58,7 +58,7 @@ class AssociationsRepositoryRemote implements AssociationsRepository {
     String report,
   ) async {
     try {
-      await _apiService.reportAssociation(AssociationReportRequest(
+      await _apiService.reportAssociation(AssociationReportRemoteModel(
         associationId: associationId,
         comment: report,
       ));
