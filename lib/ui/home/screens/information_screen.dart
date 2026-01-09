@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '/core/gen/assets.gen.dart';
 import '/ui/shared/common_button.dart';
 import '/core/extensions/extensions.dart';
+import '/ui/shared/common_text_field.dart';
 import '/core/config/dependencies_config.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
 
@@ -116,22 +117,10 @@ class _InformationScreenState extends State<InformationScreen> {
                   style: context.textTheme.bodyMedium!,
                 ),
                 const SizedBox(height: 30),
-                TextField(
-                  maxLines: 6,
+                CommonTextField(
                   controller: _controller,
-                  maxLength: 500,
-                  decoration: const InputDecoration(
-                    hintText:
-                        'Opiši svoj predlog, problem ili možda uputi konstruktivnu kritiku - na primer: "Dodajte novu kategoriju Poznaze ličnosti..."',
-                    hintStyle: TextStyle(
-                      fontSize: 12,
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(12)),
-                    ),
-                    fillColor: Colors.white,
-                    filled: true,
-                  ),
+                  hintText:
+                      'Opiši svoj predlog, problem ili možda uputi konstruktivnu kritiku - na primer: "Dodajte novu kategoriju Poznate ličnosti..."',
                 ),
                 const SizedBox(height: 20),
                 ValueListenableBuilder<TextEditingValue>(
