@@ -98,7 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 10),
                 PlayButton(
                   onTap: () async {
-                    final selectedTime = await _selectTime();
+                    final selectedTime = await _showTimeSelectionSheet();
                     if (selectedTime == null) return;
                     _startGame(selectedTime);
                   },
@@ -130,7 +130,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Future<int?> _selectTime() async {
+  Future<int?> _showTimeSelectionSheet() async {
     return await showModalBottomSheet<int>(
       context: context,
       shape: RoundedRectangleBorder(
@@ -141,6 +141,7 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (_) {
         return CommonBottomSheet(
           title: 'Izaberi vreme trajanja igre',
+          // bottom: AdBannerWidget(),
           children: GameConfig.gameTimes.map((seconds) {
             return SizedBox(
               width: double.infinity,

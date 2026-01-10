@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class SplitScreenOverlay extends StatelessWidget {
-  const SplitScreenOverlay({super.key});
+class SplitGameScreenOverlay extends StatelessWidget {
+  const SplitGameScreenOverlay({super.key});
 
   @override
   Widget build(BuildContext context) {

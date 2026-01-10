@@ -19,8 +19,9 @@ import '/ui/game/state/game_state.dart';
 import '/core/extensions/extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '/ui/game/widgets/game_actions_switch.dart';
-import '/ui/game/widgets/split_screen_overlay.dart';
+import '../widgets/split_game_screen_overlay.dart';
 import '/core/storage/shared_preferences_module.dart';
+import '/ui/game/widgets/full_game_screen_overlay.dart';
 
 class GameControlScreen extends StatefulWidget {
   final Widget child;
@@ -111,7 +112,11 @@ class _GestureScreenState extends State<GameControlScreen> {
         child: Scaffold(
           body: Stack(
             children: [
-              if (!_isTiltUsed) SplitScreenOverlay(),
+              if (_isTiltUsed)
+                FullGameScreenOverlay()
+              else
+                SplitGameScreenOverlay(),
+              //
               GestureDetector(
                 onTapDown: _handleTap,
                 child: Center(

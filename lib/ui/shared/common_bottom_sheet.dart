@@ -7,9 +7,11 @@ class CommonBottomSheet extends StatelessWidget {
     super.key,
     required this.title,
     required this.children,
+    this.bottom,
   });
   final String title;
   final List<Widget> children;
+  final Widget? bottom;
 
   @override
   Widget build(BuildContext context) {
@@ -43,13 +45,24 @@ class CommonBottomSheet extends StatelessWidget {
               ),
             ),
           ),
-          body: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(vertical: 4),
-            child: Column(
-              spacing: 4,
-              mainAxisSize: MainAxisSize.min,
-              children: children,
-            ),
+          body: Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(vertical: 4),
+                  child: Column(
+                    spacing: 4,
+                    mainAxisSize: MainAxisSize.min,
+                    children: children,
+                  ),
+                ),
+              ),
+              if (bottom != null)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4.0),
+                  child: bottom!,
+                )
+            ],
           ),
         ),
       ),
