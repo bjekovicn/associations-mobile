@@ -3,6 +3,9 @@ import 'package:objectbox/objectbox.dart';
 @Entity()
 class AssociationLocalModel {
   @Id()
+  int objectBoxId = 0;
+
+  @Index()
   int id;
 
   String name;
@@ -14,7 +17,7 @@ class AssociationLocalModel {
   String categoryName;
 
   AssociationLocalModel({
-    this.id = 0,
+    required this.id,
     required this.name,
     this.description,
     required this.categoryId,

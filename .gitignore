@@ -69,3 +69,4 @@ app.*.map.json
 **/linux/flutter/generated_plugin_registrant.h
 **/linux/flutter/generated_plugins.cmake
 
+assets/data/associations_seed.json

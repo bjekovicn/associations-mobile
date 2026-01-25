@@ -83,8 +83,10 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/icon/
-    - assets/image/
+    - assets/images/
+    - assets/images/categories/
     - assets/sounds/
+    - assets/data/
     - .env
 
 flutter_gen:

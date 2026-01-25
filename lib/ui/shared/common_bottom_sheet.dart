@@ -24,7 +24,7 @@ class CommonBottomSheet extends StatelessWidget {
           ),
           image: DecorationImage(
             fit: BoxFit.cover,
-            image: AssetImage(Assets.image.background.path),
+            image: AssetImage(Assets.images.background.path),
           ),
         ),
         padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),

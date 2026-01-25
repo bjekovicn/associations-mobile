@@ -50,7 +50,7 @@ class AssociationsLocalService {
       final toReuse = filtered.take(remainingCount).toList();
 
       if (toReuse.isNotEmpty) {
-        _answeredBox.removeMany(toReuse.map((e) => e.id).toList());
+        _answeredBox.removeMany(toReuse.map((e) => e.associationId).toList());
         result.addAll(toReuse
             .map((answered) => _associationBox.get(answered.associationId))
             .whereType<AssociationLocalModel>());
@@ -61,9 +61,9 @@ class AssociationsLocalService {
   }
 
   Future<void> addAnsweredAssociations(List<int> associationIds) async {
-    final answered = associationIds
-        .map((id) => AnsweredAssociationLocalModel(associationId: id))
-        .toList();
+    final answered = associationIds.map((objectBoxId) {
+      return AnsweredAssociationLocalModel(associationId: objectBoxId);
+    }).toList();
     _answeredBox.putMany(answered);
   }
 

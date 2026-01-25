@@ -61,7 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
           decoration: BoxDecoration(
             image: DecorationImage(
               fit: BoxFit.cover,
-              image: AssetImage(Assets.image.background.path),
+              image: AssetImage(Assets.images.background.path),
             ),
           ),
           child: SingleChildScrollView(

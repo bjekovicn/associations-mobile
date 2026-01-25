@@ -1,9 +1,12 @@
+import 'dart:developer';
+
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'dependencies_config.config.dart';
+import '/core/storage/seed_service.dart';
 import '/core/storage/shared_preferences_module.dart';
 
 final getIt = GetIt.instance;
@@ -14,11 +17,23 @@ final getIt = GetIt.instance;
   asExtension: true,
 )
 Future<void> configureDependencies() async {
+  log('[CONFIG] Starting configuration');
+
   await dotenv.load();
-  await getIt.init(environment: 'remote');
+  log('[CONFIG] .env loaded');
+
+  await getIt.init(environment: 'local');
+  log('[CONFIG] GetIt initialized');
 
   MobileAds.instance.initialize();
+  log('[CONFIG] AdMob initialized');
 
   final prefsService = getIt<SharedPreferencesService>();
   await prefsService.init();
+  log('[CONFIG] SharedPreferences initialized');
+
+  final seedService = getIt<SeedService>();
+  await seedService.initializeDatabase();
+
+  log('[CONFIG] Configuration completed');
 }

@@ -21,7 +21,7 @@ class CommonDialog extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           image: DecorationImage(
             fit: BoxFit.cover,
-            image: AssetImage(Assets.image.background.path),
+            image: AssetImage(Assets.images.background.path),
           ),
         ),
         child: SingleChildScrollView(

@@ -3,13 +3,13 @@ import 'package:objectbox/objectbox.dart';
 @Entity()
 class AnsweredAssociationLocalModel {
   @Id()
-  int id;
+  int objectBoxId;
 
   int associationId;
   DateTime answeredAt;
 
   AnsweredAssociationLocalModel({
-    this.id = 0,
+    this.objectBoxId = 0,
     required this.associationId,
     DateTime? answeredAt,
   }) : answeredAt = answeredAt ?? DateTime.now();
