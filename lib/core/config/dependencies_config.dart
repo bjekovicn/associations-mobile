@@ -15,7 +15,7 @@ final getIt = GetIt.instance;
 )
 Future<void> configureDependencies() async {
   await dotenv.load();
-  await getIt.init();
+  await getIt.init(environment: 'remote');
 
   MobileAds.instance.initialize();
 

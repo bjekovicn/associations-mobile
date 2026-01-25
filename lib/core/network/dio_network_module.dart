@@ -1,12 +1,12 @@
 import 'dart:developer';
 
-import 'package:associations/app/associations/data/data_sources/remote/associations_remote_service.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
 import '/core/config/app_config.dart';
 import '/core/config/dependencies_config.dart';
-import '/app/categories/data/data_sources/categories_api_service.dart';
+import '/app/categories/data/remote/sources/categories_remote_service.dart';
+import '../../app/associations/data/remote/sources/associations_remote_service.dart';
 
 @module
 abstract class DioNetworkModule {
@@ -26,8 +26,8 @@ abstract class DioNetworkModule {
   }
 
   @lazySingleton
-  CategoriesApiService provideCategoriesApi(Dio dio) {
-    return CategoriesApiService(
+  CategoriesRemoteService provideCategoriesApi(Dio dio) {
+    return CategoriesRemoteService(
       dio,
       errorLogger: null,
       baseUrl: dio.options.baseUrl,

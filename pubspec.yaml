@@ -39,7 +39,7 @@ dependencies:
   dio: ^5.8.0+1
   json_annotation: ^4.9.0
   retrofit: ^4.4.2
-  retrofit_generator: ^9.1.9
+  retrofit_generator: ^10.0.2
   equatable: ^2.0.7
   flutter_bloc: ^9.0.0
   shared_preferences: ^2.5.3
@@ -56,14 +56,19 @@ dependencies:
   url_launcher: ^6.3.2
   google_mobile_ads: ^6.0.0
   in_app_review: ^2.0.11
+  objectbox: ^5.0.0
+  path: ^1.9.1
+  objectbox_flutter_libs: ^5.0.0
+  path_provider: ^2.1.5
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
-  build_runner: ^2.4.14
   json_serializable: ^6.9.3
-  injectable_generator: ^2.7.0
+  injectable_generator: ^2.6.0
+  objectbox_generator: ^5.0.0
+  build_runner: ^2.4.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

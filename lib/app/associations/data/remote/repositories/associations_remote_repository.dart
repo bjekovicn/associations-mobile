@@ -2,18 +2,18 @@ import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 
 import '/core/error_handling/failure.dart';
-import '/app/associations/data/mappers/associations_mapper.dart';
+import '../mappers/associations_remote_mapper.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
-import '/app/associations/data/models/remote/association_report_remote_model.dart';
-import '/app/associations/data/models/remote/association_history_remote_model.dart';
-import '/app/associations/data/data_sources/remote/associations_remote_service.dart';
+import '../models/association_report_remote_model.dart';
+import '../models/association_history_remote_model.dart';
+import '../sources/associations_remote_service.dart';
 
-@LazySingleton(as: AssociationsRepository)
-class AssociationsRepositoryRemote implements AssociationsRepository {
+@LazySingleton(as: AssociationsRepository, env: ['remote'])
+class AssociationsRemoteRepository implements AssociationsRepository {
   final AssociationsRemoteService _apiService;
 
-  AssociationsRepositoryRemote(this._apiService);
+  AssociationsRemoteRepository(this._apiService);
 
   @override
   Future<Either<Failure, List<AssociationEntity>>>

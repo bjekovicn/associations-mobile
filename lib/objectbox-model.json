@@ -1,0 +1,102 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:1532827568559532892",
+      "lastPropertyId": "3:6145409207434146880",
+      "name": "AnsweredAssociationLocalModel",
+      "properties": [
+        {
+          "id": "1:7435615879510893225",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:7659310167934133676",
+          "name": "associationId",
+          "type": 6
+        },
+        {
+          "id": "3:6145409207434146880",
+          "name": "answeredAt",
+          "type": 10
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "2:6355230011342579470",
+      "lastPropertyId": "5:3449380995005134708",
+      "name": "AssociationLocalModel",
+      "properties": [
+        {
+          "id": "1:640981005734927171",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:6157917484647789223",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "3:8519281975960872638",
+          "name": "description",
+          "type": 9
+        },
+        {
+          "id": "4:5102047157183210068",
+          "name": "categoryId",
+          "indexId": "1:9133940758265966604",
+          "type": 6,
+          "flags": 8
+        },
+        {
+          "id": "5:3449380995005134708",
+          "name": "categoryName",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "3:6582188085537876079",
+      "lastPropertyId": "3:486426463671151767",
+      "name": "CategoryLocalModel",
+      "properties": [
+        {
+          "id": "1:4341591507242666812",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:2916508163661439986",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "3:486426463671151767",
+          "name": "photo",
+          "type": 9
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "3:6582188085537876079",
+  "lastIndexId": "1:9133940758265966604",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [],
+  "retiredRelationUids": [],
+  "version": 1
+}

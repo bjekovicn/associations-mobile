@@ -1,7 +1,7 @@
-import '../models/remote/association_remote_model.dart';
+import '../models/associations_local_model.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 
-extension AssociationModelMapper on AssociationRemoteModel {
+extension AssociationLocalModelMapper on AssociationLocalModel {
   AssociationEntity toEntity() {
     return AssociationEntity(
       id: id,
@@ -12,11 +12,12 @@ extension AssociationModelMapper on AssociationRemoteModel {
   }
 }
 
-extension AssociationEntityMapper on AssociationEntity {
-  AssociationRemoteModel toModel() {
-    return AssociationRemoteModel(
+extension AssociationEntityToLocalMapper on AssociationEntity {
+  AssociationLocalModel toLocalModel({required int categoryId}) {
+    return AssociationLocalModel(
       id: id,
       name: name,
+      categoryId: categoryId,
       categoryName: categoryName,
       description: description,
     );

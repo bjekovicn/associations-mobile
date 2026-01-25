@@ -1,7 +1,7 @@
-import '/app/categories/data/models/category_model.dart';
 import '/app/categories/domain/entities/category_entity.dart';
+import '../models/category_remote_model.dart';
 
-extension CategoryModelMapper on CategoryModel {
+extension CategoryRemoteModelMapper on CategoryRemoteModel {
   CategoryEntity toEntity() {
     return CategoryEntity(
       id: id,
@@ -11,9 +11,9 @@ extension CategoryModelMapper on CategoryModel {
   }
 }
 
-extension CategoryEntityMapper on CategoryEntity {
-  CategoryModel toModel() {
-    return CategoryModel(
+extension CategoryRemoteEntityMapper on CategoryEntity {
+  CategoryRemoteModel toModel() {
+    return CategoryRemoteModel(
       id: id,
       name: name,
       photo: photo,
