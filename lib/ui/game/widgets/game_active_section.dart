@@ -1,7 +1,7 @@
-import 'package:associations/ui/shared/common_chip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '/ui/shared/common_chip.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/state/game_state.dart';
 import '/ui/game/state/game_event.dart';
@@ -77,7 +77,7 @@ class GameActiveSection extends StatelessWidget {
                         const SizedBox(height: 10),
                         if (state.currentAssociation != null)
                           CommonChip(
-                            text: state.currentAssociation!.categoryName,
+                            text: state.currentAssociation!.category.name,
                           ),
                         const SizedBox(height: 40),
                       ],

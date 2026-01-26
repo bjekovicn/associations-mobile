@@ -1,5 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import '/app/categories/data/remote/models/category_remote_model.dart';
+
 part 'association_remote_model.g.dart';
 
 @JsonSerializable()
@@ -7,13 +9,13 @@ class AssociationRemoteModel {
   final int id;
   final String name;
   final String? description;
-  final String categoryName;
+  final CategoryRemoteModel category;
 
   AssociationRemoteModel({
     required this.id,
     required this.name,
     this.description,
-    required this.categoryName,
+    required this.category,
   });
 
   factory AssociationRemoteModel.fromJson(Map<String, dynamic> json) =>

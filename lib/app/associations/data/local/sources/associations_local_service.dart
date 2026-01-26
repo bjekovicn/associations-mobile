@@ -20,13 +20,20 @@ class AssociationsLocalService {
     int limit = 30,
     List<int>? categoryIds,
   }) async {
-    final answeredIds = _answeredBox.getAll().map((e) {
-      return e.associationId;
-    }).toSet();
+    final allAssociations = _associationBox.getAll();
 
-    var unanswered = _associationBox.getAll().where((a) {
-      return !answeredIds.contains(a.id);
-    });
+    final associationsByBusinessId = {
+      for (final a in allAssociations) a.businessId: a,
+    };
+
+    final answered = _answeredBox.getAll();
+    final answeredBusinessIds =
+        answered.map((e) => e.associationBusinessId).toSet();
+
+    // -------- UNANSWERED --------
+    var unanswered = allAssociations.where(
+      (a) => !answeredBusinessIds.contains(a.businessId),
+    );
 
     if (categoryIds != null && categoryIds.isNotEmpty) {
       unanswered = unanswered.where((a) => categoryIds.contains(a.categoryId));
@@ -34,41 +41,44 @@ class AssociationsLocalService {
 
     final result = unanswered.toList()..shuffle(_random);
 
-    if (result.length < limit && answeredIds.isNotEmpty) {
-      final remainingCount = limit - result.length;
-      final allAnswered = _answeredBox.getAll()
-        ..sort((a, b) => a.answeredAt.compareTo(b.answeredAt));
+    // -------- REUSE ANSWERED --------
+    if (result.length < limit && answered.isNotEmpty) {
+      final remaining = limit - result.length;
 
-      final filtered = categoryIds == null || categoryIds.isEmpty
-          ? allAnswered
-          : allAnswered.where((answered) {
-              final association = _associationBox.get(answered.associationId);
-              return association != null &&
-                  categoryIds.contains(association.categoryId);
-            }).toList();
+      answered.sort((a, b) => a.answeredAt.compareTo(b.answeredAt));
 
-      final toReuse = filtered.take(remainingCount).toList();
+      final reusable = answered.where((answeredItem) {
+        final assoc =
+            associationsByBusinessId[answeredItem.associationBusinessId];
+        if (assoc == null) return false;
 
-      if (toReuse.isNotEmpty) {
-        _answeredBox.removeMany(toReuse.map((e) => e.associationId).toList());
-        result.addAll(toReuse
-            .map((answered) => _associationBox.get(answered.associationId))
-            .whereType<AssociationLocalModel>());
+        return categoryIds == null ||
+            categoryIds.isEmpty ||
+            categoryIds.contains(assoc.categoryId);
+      }).take(remaining);
+
+      for (final answeredItem in reusable) {
+        final assoc =
+            associationsByBusinessId[answeredItem.associationBusinessId];
+        if (assoc == null) continue;
+
+        result.add(assoc);
+        _answeredBox.remove(answeredItem.objectBoxId);
       }
     }
 
     return result.take(limit).toList();
   }
 
-  Future<void> addAnsweredAssociations(List<int> associationIds) async {
-    final answered = associationIds.map((objectBoxId) {
-      return AnsweredAssociationLocalModel(associationId: objectBoxId);
-    }).toList();
-    _answeredBox.putMany(answered);
-  }
+  Future<void> addAnsweredAssociations(
+    List<int> associationBusinessIds,
+  ) async {
+    final answered = associationBusinessIds
+        .map(
+          (id) => AnsweredAssociationLocalModel(associationBusinessId: id),
+        )
+        .toList();
 
-  Future<void> saveAssociations(
-      List<AssociationLocalModel> associations) async {
-    _associationBox.putMany(associations);
+    _answeredBox.putMany(answered);
   }
 }

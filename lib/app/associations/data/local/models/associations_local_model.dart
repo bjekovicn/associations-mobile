@@ -6,7 +6,7 @@ class AssociationLocalModel {
   int objectBoxId = 0;
 
   @Index()
-  int id;
+  int businessId;
 
   String name;
   String? description;
@@ -14,13 +14,10 @@ class AssociationLocalModel {
   @Index()
   int categoryId;
 
-  String categoryName;
-
   AssociationLocalModel({
-    required this.id,
+    required this.businessId,
     required this.name,
     this.description,
     required this.categoryId,
-    required this.categoryName,
   });
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:associations/app/categories/domain/entities/category_entity.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -143,10 +144,15 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   }
 
   Future<Either<Failure, void>> addAssociationReport(
-    int associationId,
+    AssociationEntity association,
+    CategoryEntity category,
     String report,
   ) async {
-    final result = await repository.addAssociationReport(associationId, report);
+    final result = await repository.addAssociationReport(
+      association,
+      category,
+      report,
+    );
     return result;
   }
 }

@@ -61,7 +61,7 @@ class HistoryTile extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 CommonChip(
-                  text: association.categoryName,
+                  text: association.category.name,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 14,
                     vertical: 6,

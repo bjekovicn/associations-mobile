@@ -4,8 +4,8 @@ import '/core/gen/assets.gen.dart';
 import '/ui/shared/common_button.dart';
 import '/core/extensions/extensions.dart';
 import '/ui/shared/common_text_field.dart';
+import '/core/firebase/firebase_service.dart';
 import '/core/config/dependencies_config.dart';
-import '/app/associations/domain/repositories/associations_repository.dart';
 
 class InformationScreen extends StatefulWidget {
   const InformationScreen({super.key});
@@ -23,36 +23,37 @@ class _InformationScreenState extends State<InformationScreen> {
     super.dispose();
   }
 
-  void _submit() async {
+  Future<void> _submit() async {
     if (_controller.text.isEmpty) return;
 
-    final repository = getIt<AssociationsRepository>();
-    final result = await repository.addAssociationReport(
-      2001,
-      _controller.text,
-    );
+    final service = getIt<FirebaseReportService>();
 
-    result.fold(
-      (failure) {
-        Navigator.of(context).pop();
-        context.sm.showSnackBar(
-          const SnackBar(
-            content: Text('Došlo je do greške pri slanju prijave'),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      },
-      (success) {
-        _controller.clear();
-        context.sm.showSnackBar(
-          const SnackBar(
-            content: Text('Uspešno poslato.'),
-            backgroundColor: Colors.green,
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      },
-    );
+    try {
+      await service.sendGeneralFeedback(
+        comment: _controller.text,
+      );
+
+      if (!mounted) return;
+
+      _controller.clear();
+      context.sm.showSnackBar(
+        const SnackBar(
+          content: Text('Uspešno poslato.'),
+          backgroundColor: Colors.green,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      context.nav.pop();
+    } catch (_) {
+      if (!mounted) return;
+
+      context.sm.showSnackBar(
+        const SnackBar(
+          content: Text('Došlo je do greške pri slanju prijave'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 
   @override

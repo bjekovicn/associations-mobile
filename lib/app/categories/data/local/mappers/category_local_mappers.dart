@@ -4,7 +4,7 @@ import '../models/category_local_model.dart';
 extension CategoryLocalModelMapper on CategoryLocalModel {
   CategoryEntity toEntity() {
     return CategoryEntity(
-      id: id,
+      id: businessId,
       name: name,
       photo: photo,
     );
@@ -14,7 +14,7 @@ extension CategoryLocalModelMapper on CategoryLocalModel {
 extension CategoryLocalEntityMapper on CategoryEntity {
   CategoryLocalModel toLocalModel() {
     return CategoryLocalModel(
-      id: id,
+      businessId: id,
       name: name,
       photo: photo,
     );

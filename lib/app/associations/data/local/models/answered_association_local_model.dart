@@ -5,12 +5,14 @@ class AnsweredAssociationLocalModel {
   @Id()
   int objectBoxId;
 
-  int associationId;
+  @Unique()
+  int associationBusinessId;
+
   DateTime answeredAt;
 
   AnsweredAssociationLocalModel({
     this.objectBoxId = 0,
-    required this.associationId,
+    required this.associationBusinessId,
     DateTime? answeredAt,
   }) : answeredAt = answeredAt ?? DateTime.now();
 }

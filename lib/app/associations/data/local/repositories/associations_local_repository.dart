@@ -1,7 +1,10 @@
+import 'package:associations/app/categories/domain/entities/category_entity.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
+import 'package:objectbox/objectbox.dart';
 
 import '/core/error_handling/failure.dart';
+import '/core/firebase/firebase_service.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
 import '/app/associations/data/local/mappers/associations_local_mapper.dart';
@@ -10,8 +13,14 @@ import '/app/associations/data/local/sources/associations_local_service.dart';
 @LazySingleton(as: AssociationsRepository, env: ['local'])
 class AssociationsLocalRepository implements AssociationsRepository {
   final AssociationsLocalService _localService;
+  final FirebaseReportService _firebaseService;
+  final Store _store;
 
-  AssociationsLocalRepository(this._localService);
+  AssociationsLocalRepository(
+    this._localService,
+    this._firebaseService,
+    this._store,
+  );
 
   @override
   Future<Either<Failure, List<AssociationEntity>>>
@@ -25,7 +34,7 @@ class AssociationsLocalRepository implements AssociationsRepository {
         categoryIds: categoriesIdList,
       );
 
-      final entities = models.map((model) => model.toEntity()).toList();
+      final entities = models.map((model) => model.toEntity(_store)).toList();
 
       return Right(entities);
     } catch (exception) {
@@ -51,9 +60,20 @@ class AssociationsLocalRepository implements AssociationsRepository {
 
   @override
   Future<Either<Failure, void>> addAssociationReport(
-    int associationId,
+    AssociationEntity association,
+    CategoryEntity category,
     String report,
   ) async {
-    return const Right(null);
+    try {
+      await _firebaseService.reportAssociation(
+        association: association.name,
+        category: category.name,
+        report: report,
+      );
+
+      return const Right(null);
+    } catch (exception) {
+      return Left(Failure.handle(exception));
+    }
   }
 }

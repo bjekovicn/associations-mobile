@@ -1,3 +1,4 @@
+import 'package:associations/app/categories/domain/entities/category_entity.dart';
 import 'package:fpdart/fpdart.dart';
 
 import '/core/error_handling/failure.dart';
@@ -12,5 +13,5 @@ abstract class AssociationsRepository {
       String userUuid, Map<int, bool> associations);
 
   Future<Either<Failure, void>> addAssociationReport(
-      int associationId, String report);
+      AssociationEntity association, CategoryEntity category, String report);
 }

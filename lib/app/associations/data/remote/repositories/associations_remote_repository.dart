@@ -1,3 +1,4 @@
+import 'package:associations/app/categories/domain/entities/category_entity.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 
@@ -54,12 +55,13 @@ class AssociationsRemoteRepository implements AssociationsRepository {
 
   @override
   Future<Either<Failure, void>> addAssociationReport(
-    int associationId,
+    AssociationEntity association,
+    CategoryEntity category,
     String report,
   ) async {
     try {
       await _apiService.reportAssociation(AssociationReportRemoteModel(
-        associationId: associationId,
+        associationId: association.id,
         comment: report,
       ));
 

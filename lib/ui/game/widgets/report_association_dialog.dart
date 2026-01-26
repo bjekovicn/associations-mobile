@@ -81,7 +81,8 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
 
     final bloc = context.read<GameBloc>();
     final result = await bloc.addAssociationReport(
-      widget.association.id,
+      widget.association,
+      widget.association.category,
       _controller.text,
     );
 

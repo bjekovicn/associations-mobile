@@ -6,13 +6,13 @@ class CategoryLocalModel {
   int objectBoxId = 0;
 
   @Index()
-  int id;
+  int businessId;
 
   String name;
   String? photo;
 
   CategoryLocalModel({
-    required this.id,
+    required this.businessId,
     required this.name,
     this.photo,
   });

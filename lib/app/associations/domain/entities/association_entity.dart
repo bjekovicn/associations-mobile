@@ -1,13 +1,15 @@
+import 'package:associations/app/categories/domain/entities/category_entity.dart';
+
 class AssociationEntity {
   final int id;
   final String name;
-  final String categoryName;
+  final CategoryEntity category;
   final String? description;
 
   AssociationEntity({
     required this.id,
     required this.name,
-    required this.categoryName,
+    required this.category,
     this.description,
   });
 

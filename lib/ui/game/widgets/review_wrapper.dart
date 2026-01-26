@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:in_app_review/in_app_review.dart';
 
+import '/core/firebase/firebase_service.dart';
 import '/core/config/dependencies_config.dart';
 import '/ui/game/widgets/rate_game_dialog.dart';
 import '/core/storage/shared_preferences_module.dart';
-import '/app/associations/domain/repositories/associations_repository.dart';
 
 class ReviewWrapper extends StatelessWidget {
   const ReviewWrapper({
@@ -35,11 +35,10 @@ class ReviewWrapper extends StatelessWidget {
           if (result == null) return;
 
           if (result.isNegative) {
-            final repository = getIt<AssociationsRepository>();
+            final service = getIt<FirebaseReportService>();
 
-            await repository.addAssociationReport(
-              2001,
-              'Rating: ${result.rating} - Komentar: ${result.comment}',
+            await service.sendGeneralFeedback(
+              comment: 'Rating: ${result.rating} - Komentar: ${result.comment}',
             );
           } else {
             final inAppReview = InAppReview.instance;

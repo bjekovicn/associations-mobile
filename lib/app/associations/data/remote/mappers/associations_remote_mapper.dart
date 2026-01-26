@@ -1,3 +1,5 @@
+import 'package:associations/app/categories/data/remote/mappers/category_remote_mappers.dart';
+
 import '../models/association_remote_model.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 
@@ -6,7 +8,7 @@ extension AssociationRemoteModelMapper on AssociationRemoteModel {
     return AssociationEntity(
       id: id,
       name: name,
-      categoryName: categoryName,
+      category: category.toEntity(),
       description: description,
     );
   }
@@ -17,7 +19,7 @@ extension AssociationRemoteEntityMapper on AssociationEntity {
     return AssociationRemoteModel(
       id: id,
       name: name,
-      categoryName: categoryName,
+      category: category.toModel(),
       description: description,
     );
   }

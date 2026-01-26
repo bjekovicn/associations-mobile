@@ -65,71 +65,95 @@ class SeedService {
   }
 
   Future<void> _performDataUpdate(int fromVersion) async {
-    log('[DATA UPDATE] Updating from version $fromVersion');
+    log('[DATA UPDATE] Updating from v$fromVersion to v${DatabaseVersionManager.CURRENT_DATA_VERSION}');
+    final answeredMap = {
+      for (final a in _answeredBox.getAll()) a.associationBusinessId: a,
+    };
 
-    final answeredAssociations = _answeredBox.getAll();
-    log('[DATA UPDATE] Preserving ${answeredAssociations.length} answered associations');
+    log('[DATA UPDATE] Preserving ${answeredMap.length} answered associations');
 
     _categoryBox.removeAll();
     _associationBox.removeAll();
+    _answeredBox.removeAll();
 
     await _loadAndSeedData();
 
-    _answeredBox.putMany(answeredAssociations);
-    log('[DATA UPDATE] Restored ${_answeredBox.count()} answered associations');
+    final associationsByBusinessId = {
+      for (final a in _associationBox.getAll()) a.businessId: a,
+    };
 
-    await _versionManager.setCurrentVersion(
-      DatabaseVersionManager.CURRENT_DATA_VERSION,
-    );
+    final restoredAnswered = <AnsweredAssociationLocalModel>[];
 
-    log('[DATA UPDATE] Completed');
+    for (final entry in answeredMap.entries) {
+      final businessId = entry.key;
+      final old = entry.value;
+
+      if (associationsByBusinessId.containsKey(businessId)) {
+        restoredAnswered.add(
+          AnsweredAssociationLocalModel(
+            associationBusinessId: businessId,
+            answeredAt: old.answeredAt,
+          ),
+        );
+      } else {
+        log('[DATA UPDATE] Association with business ID $businessId no longer exists');
+      }
+    }
+
+    _answeredBox.putMany(restoredAnswered);
+
+    log('[DATA UPDATE] Update completed successfully');
   }
 
   Future<void> _loadAndSeedData() async {
-    log('[SEED] Loading JSON data');
+    log('[SEED] Loading JSON');
 
-    final jsonString = await rootBundle.loadString(
-      'assets/data/associations_seed.json',
-    );
-    final Map<String, dynamic> data = json.decode(jsonString);
+    final jsonString =
+        await rootBundle.loadString('assets/data/associations_seed.json');
+    final data = json.decode(jsonString);
 
-    final categoriesList = data['categories'] as List;
-    log('[SEED] Loading ${categoriesList.length} categories');
+    // ---------------- CATEGORIES ----------------
+    final existingCategories = {
+      for (final c in _categoryBox.getAll()) c.businessId: c,
+    };
 
-    final categories = categoriesList.map((cat) {
-      return CategoryLocalModel(
-        id: cat['id'],
+    for (final cat in data['categories']) {
+      final model = CategoryLocalModel(
+        businessId: cat['id'],
         name: cat['name'],
         photo: cat['photo'],
       );
-    }).toList();
 
-    _categoryBox.putMany(categories);
-    log('[SEED] Categories loaded: ${_categoryBox.count()}');
+      final existing = existingCategories[model.businessId];
+      if (existing != null) {
+        model.objectBoxId = existing.objectBoxId;
+      }
 
-    final associationsList = data['associations'] as List;
-    log('[SEED] Loading ${associationsList.length} associations');
-
-    final categoryMap = <int, String>{};
-    for (var cat in categories) {
-      categoryMap[cat.id] = cat.name;
+      _categoryBox.put(model);
     }
 
-    final associations = associationsList.map((assoc) {
-      final categoryId = assoc['categoryId'] as int;
-      final categoryName = categoryMap[categoryId] ?? 'Unknown';
+    // ---------------- ASSOCIATIONS ----------------
+    final existingAssociations = {
+      for (final a in _associationBox.getAll()) a.businessId: a,
+    };
 
-      return AssociationLocalModel(
-        id: assoc['id'],
+    for (final assoc in data['associations']) {
+      final model = AssociationLocalModel(
+        businessId: assoc['id'],
         name: assoc['name'],
         description: assoc['description'],
-        categoryId: categoryId,
-        categoryName: categoryName,
+        categoryId: assoc['categoryId'],
       );
-    }).toList();
 
-    _associationBox.putMany(associations);
-    log('[SEED] Associations loaded: ${_associationBox.count()}');
+      final existing = existingAssociations[model.businessId];
+      if (existing != null) {
+        model.objectBoxId = existing.objectBoxId;
+      }
+
+      _associationBox.put(model);
+    }
+
+    log('[SEED] Done');
   }
 
   Future<void> resetDatabase() async {

@@ -5,14 +5,9 @@
   "entities": [
     {
       "id": "1:1532827568559532892",
-      "lastPropertyId": "4:414116128915584466",
+      "lastPropertyId": "5:2159242944116707499",
       "name": "AnsweredAssociationLocalModel",
       "properties": [
-        {
-          "id": "2:7659310167934133676",
-          "name": "associationId",
-          "type": 6
-        },
         {
           "id": "3:6145409207434146880",
           "name": "answeredAt",
@@ -23,22 +18,22 @@
           "name": "objectBoxId",
           "type": 6,
           "flags": 1
+        },
+        {
+          "id": "5:2159242944116707499",
+          "name": "associationBusinessId",
+          "indexId": "10:4313466438072317193",
+          "type": 6,
+          "flags": 40
         }
       ],
       "relations": []
     },
     {
       "id": "2:6355230011342579470",
-      "lastPropertyId": "9:4689628769231695733",
+      "lastPropertyId": "10:5948490237214465234",
       "name": "AssociationLocalModel",
       "properties": [
-        {
-          "id": "1:640981005734927171",
-          "name": "id",
-          "indexId": "5:328367439361099556",
-          "type": 6,
-          "flags": 8
-        },
         {
           "id": "2:6157917484647789223",
           "name": "name",
@@ -47,11 +42,6 @@
         {
           "id": "3:8519281975960872638",
           "name": "description",
-          "type": 9
-        },
-        {
-          "id": "5:3449380995005134708",
-          "name": "categoryName",
           "type": 9
         },
         {
@@ -66,22 +56,22 @@
           "indexId": "6:687991003388341731",
           "type": 6,
           "flags": 8
+        },
+        {
+          "id": "10:5948490237214465234",
+          "name": "businessId",
+          "indexId": "8:4589996917142672790",
+          "type": 6,
+          "flags": 8
         }
       ],
       "relations": []
     },
     {
       "id": "3:6582188085537876079",
-      "lastPropertyId": "5:5739845152218065909",
+      "lastPropertyId": "6:4525830793169917647",
       "name": "CategoryLocalModel",
       "properties": [
-        {
-          "id": "1:4341591507242666812",
-          "name": "id",
-          "indexId": "7:4806363931140624538",
-          "type": 6,
-          "flags": 8
-        },
         {
           "id": "2:2916508163661439986",
           "name": "name",
@@ -97,13 +87,20 @@
           "name": "objectBoxId",
           "type": 6,
           "flags": 1
+        },
+        {
+          "id": "6:4525830793169917647",
+          "name": "businessId",
+          "indexId": "9:5744459695409836767",
+          "type": 6,
+          "flags": 8
         }
       ],
       "relations": []
     }
   ],
   "lastEntityId": "3:6582188085537876079",
-  "lastIndexId": "7:4806363931140624538",
+  "lastIndexId": "10:4313466438072317193",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
   "modelVersion": 5,
@@ -113,14 +110,20 @@
     9133940758265966604,
     3191169692294638597,
     4091755782017299346,
-    297139230741164451
+    297139230741164451,
+    328367439361099556,
+    4806363931140624538
   ],
   "retiredPropertyUids": [
     5102047157183210068,
     7435615879510893225,
     6641984207983088869,
     8367263034640952743,
-    8134392541879717169
+    8134392541879717169,
+    3449380995005134708,
+    7659310167934133676,
+    640981005734927171,
+    4341591507242666812
   ],
   "retiredRelationUids": [],
   "version": 1
