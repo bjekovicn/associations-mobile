@@ -72,9 +72,9 @@ class _GameOverScreenState extends State<GameOverScreen> {
                   ),
                   const SizedBox(height: 6),
                   Padding(
-                    padding: const EdgeInsets.all(20.0),
+                    padding: EdgeInsets.all(20.0),
                     child: Text(
-                      "Ako ste primetili grešku u nazivu asocijacije ili možda neodgovarajuću kategoriju, prijavite je pritiskom na dugme 'Prijavi'.",
+                      context.l10n.errorInAssociation,
                       textAlign: TextAlign.center,
                       style: TextStyle(fontWeight: FontWeight.w500),
                     ),
@@ -97,7 +97,7 @@ class _GameOverScreenState extends State<GameOverScreen> {
                     children: [
                       CommonButton(
                         onPressed: context.nav.pop,
-                        text: 'Nazad',
+                        text: context.l10n.back,
                       ),
                     ],
                   ),

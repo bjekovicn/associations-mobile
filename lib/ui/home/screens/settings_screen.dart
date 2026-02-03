@@ -1,8 +1,10 @@
-import 'package:associations/ui/shared/common_button.dart';
+import 'package:associations/core/storage/seed_service.dart';
+import 'package:associations/ui/shared/common_dropdown.dart';
 import 'package:flutter/material.dart';
 
 import '/core/gen/assets.gen.dart';
 import '/ui/shared/common_switch.dart';
+import '/ui/shared/common_button.dart';
 import '/core/extensions/extensions.dart';
 import '/core/config/dependencies_config.dart';
 import '/core/storage/shared_preferences_module.dart';
@@ -21,7 +23,36 @@ class SettingsScreen extends StatelessWidget {
           backgroundColor: Colors.transparent,
         ),
         backgroundColor: Color(0xffead39d),
-        body: Container(
+        body: _SettingsBody(),
+      ),
+    );
+  }
+}
+
+class _SettingsBody extends StatefulWidget {
+  @override
+  State<_SettingsBody> createState() => _SettingsBodyState();
+}
+
+class _SettingsBodyState extends State<_SettingsBody> {
+  bool _isLoading = false;
+
+  Future<void> _onLanguageChanged(String? value) async {
+    if (value == null) return;
+    setState(() => _isLoading = true);
+    await getIt<SharedPreferencesService>().setLanguage(value);
+    // Učitaj podatke iz odgovarajućeg fajla i zameni u bazi
+    await getIt<SeedService>().resetAssociations();
+    await getIt<SeedService>().resetCategories();
+    await getIt<SeedService>().initializeDatabase();
+    setState(() => _isLoading = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Container(
           height: double.infinity,
           width: double.infinity,
           decoration: BoxDecoration(
@@ -37,16 +68,16 @@ class SettingsScreen extends StatelessWidget {
               children: [
                 const SizedBox(height: 50),
                 Text(
-                  'Postavke',
+                  context.l10n.settings,
                   style: context.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 70),
-                //
+                // ...existing code...
                 Text(
-                  'Izaberi kontrole koje ćeš koristiti tokom igre',
+                  context.l10n.selectControlsForGame,
                   style: context.textTheme.labelLarge,
                   textAlign: TextAlign.center,
                 ),
@@ -55,7 +86,7 @@ class SettingsScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'Dodir',
+                      context.l10n.touchControl,
                       style: context.textTheme.bodyMedium
                           ?.copyWith(fontWeight: FontWeight.w500),
                     ),
@@ -66,16 +97,16 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      'Pokret',
+                      context.l10n.motionControl,
                       style: context.textTheme.bodyMedium
                           ?.copyWith(fontWeight: FontWeight.w500),
                     ),
                   ],
                 ),
                 const SizedBox(height: 40),
-                //
+                // ...existing code...
                 Text(
-                  'Omogući zvučni efekat prilikom svakog odgovora',
+                  context.l10n.enableSoundEffect,
                   style: context.textTheme.labelLarge,
                   textAlign: TextAlign.center,
                 ),
@@ -84,7 +115,7 @@ class SettingsScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'Bez zvuka',
+                      context.l10n.noSound,
                       style: context.textTheme.bodyMedium
                           ?.copyWith(fontWeight: FontWeight.w500),
                     ),
@@ -95,11 +126,30 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      'Sa zvukom',
+                      context.l10n.withSound,
                       style: context.textTheme.bodyMedium
                           ?.copyWith(fontWeight: FontWeight.w500),
                     ),
                   ],
+                ),
+                const SizedBox(height: 40),
+                // ...existing code...
+                Text(
+                  context.l10n.selectLanguage,
+                  style: context.textTheme.labelLarge,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                CommonDropdown<String>(
+                  value: getIt<SharedPreferencesService>().language,
+                  items: const [
+                    DropdownMenuItem(value: 'sr', child: Text('Srpski')),
+                    DropdownMenuItem(value: 'en', child: Text('English')),
+                    DropdownMenuItem(value: 'de', child: Text('Deutsch')),
+                  ],
+                  onChanged: _onLanguageChanged,
+                  type: DropdownType.primary,
+                  size: DropdownSize.small,
                 ),
                 const SizedBox(height: 70),
                 Row(
@@ -107,7 +157,7 @@ class SettingsScreen extends StatelessWidget {
                   children: [
                     CommonButton(
                       onPressed: context.nav.pop,
-                      text: 'Nazad',
+                      text: context.l10n.back,
                     ),
                   ],
                 ),
@@ -116,7 +166,14 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
         ),
-      ),
+        if (_isLoading)
+          Container(
+            color: Colors.black.withOpacity(0.3),
+            child: Center(
+              child: CircularProgressIndicator(),
+            ),
+          ),
+      ],
     );
   }
 }

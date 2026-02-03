@@ -43,10 +43,10 @@ class _RateGameDialogState extends State<RateGameDialog> {
   Widget build(BuildContext context) {
     return CommonDialog(
       children: [
-        const Text(
-          'Oceni našu igru',
+        Text(
+          context.l10n.rateOurGame,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 20),
         CommonWrapper(
@@ -75,8 +75,7 @@ class _RateGameDialogState extends State<RateGameDialog> {
           const SizedBox(height: 20),
           CommonTextField(
             controller: _commentController,
-            hintText:
-                'Reci nam šta nije u redu i pomozi nam da to rešimo zajedničkim snagama.\nPotrudi se da nam pošalješ konstruktivnu kritiku ili predlog da bismo mogli unaprediti dosadašnje rešenje.',
+            hintText: context.l10n.rateGameHint,
           ),
         ],
         const SizedBox(height: 30),
@@ -84,13 +83,15 @@ class _RateGameDialogState extends State<RateGameDialog> {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             CommonButton(
-              text: 'Odustani',
+              text: context.l10n.cancelAction,
               type: ButtonType.secondary,
               onPressed: context.nav.pop,
             ),
             CommonButton(
               disabled: _selectedStars == 0 && _commentController.text.isEmpty,
-              text: _showCommentInput ? 'Pošalji' : 'Nastavi',
+              text: _showCommentInput
+                  ? context.l10n.submit
+                  : context.l10n.continueAction,
               onPressed: _onContinue,
             ),
           ],

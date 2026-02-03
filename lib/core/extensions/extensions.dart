@@ -1,3 +1,4 @@
+import 'package:associations/core/gen/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 extension BuildContextExtension on BuildContext {
@@ -14,4 +15,6 @@ extension BuildContextExtension on BuildContext {
   ScaffoldMessengerState get sm => ScaffoldMessenger.of(this);
 
   ModalRoute<Object?>? get route => ModalRoute.of(this);
+
+  AppLocalizations get l10n => AppLocalizations.of(this);
 }

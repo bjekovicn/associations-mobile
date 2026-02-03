@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'package:associations/core/gen/assets.gen.dart';
 import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
 import 'package:objectbox/objectbox.dart';
@@ -8,6 +9,7 @@ import '/app/associations/data/local/models/associations_local_model.dart';
 import '/app/associations/data/local/models/answered_association_local_model.dart';
 import '/app/categories/data/local/models/category_local_model.dart';
 import '/core/storage/database_version_manager.dart';
+import '/core/storage/shared_preferences_module.dart';
 
 @lazySingleton
 class SeedService {
@@ -15,10 +17,12 @@ class SeedService {
   final Box<AssociationLocalModel> _associationBox;
   final Box<AnsweredAssociationLocalModel> _answeredBox;
   final DatabaseVersionManager _versionManager;
+  final SharedPreferencesService _prefsService;
 
   SeedService(
     Store store,
     this._versionManager,
+    this._prefsService,
   )   : _categoryBox = store.box<CategoryLocalModel>(),
         _associationBox = store.box<AssociationLocalModel>(),
         _answeredBox = store.box<AnsweredAssociationLocalModel>();
@@ -108,8 +112,12 @@ class SeedService {
   Future<void> _loadAndSeedData() async {
     log('[SEED] Loading JSON');
 
-    final jsonString =
-        await rootBundle.loadString('assets/data/associations_seed.json');
+    final language = _prefsService.language;
+    final jsonPath = _getJsonPathForLanguage(language);
+
+    log('[SEED] Using language: $language, path: $jsonPath');
+
+    final jsonString = await rootBundle.loadString(jsonPath);
     final data = json.decode(jsonString);
 
     // ---------------- CATEGORIES ----------------
@@ -156,11 +164,37 @@ class SeedService {
     log('[SEED] Done');
   }
 
+  String _getJsonPathForLanguage(String language) {
+    switch (language) {
+      case 'de':
+        return Assets.data.associationsSeedDe;
+      case 'en':
+        return Assets.data.associationsSeedEn;
+      case 'sr':
+      default:
+        return Assets.data.associationsSeedSr;
+    }
+  }
+
   Future<void> resetDatabase() async {
     log('[RESET] Resetting database');
     _categoryBox.removeAll();
     _associationBox.removeAll();
     _answeredBox.removeAll();
+    await _versionManager.resetAllFlags();
+    log('[RESET] Complete');
+  }
+
+  Future<void> resetCategories() async {
+    log('[RESET] Resetting category box');
+    _categoryBox.removeAll();
+    await _versionManager.resetAllFlags();
+    log('[RESET] Complete');
+  }
+
+  Future<void> resetAssociations() async {
+    log('[RESET] Resetting association box');
+    _associationBox.removeAll();
     await _versionManager.resetAllFlags();
     log('[RESET] Complete');
   }

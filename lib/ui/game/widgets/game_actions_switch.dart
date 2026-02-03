@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '/ui/shared/common_switch.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/state/game_state.dart';
+import '/core/extensions/extensions.dart';
 
 class GameActionsSwitch extends StatelessWidget {
   const GameActionsSwitch({
@@ -28,7 +29,7 @@ class GameActionsSwitch extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'Dodir',
+                context.l10n.touchControl,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w500,
@@ -41,7 +42,7 @@ class GameActionsSwitch extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                'Pokret',
+                context.l10n.motionControl,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w500,

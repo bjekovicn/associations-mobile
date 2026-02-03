@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '/core/extensions/extensions.dart';
 
 class CommonNoData extends StatelessWidget {
   const CommonNoData({
@@ -19,7 +20,7 @@ class CommonNoData extends StatelessWidget {
             const Icon(Icons.info_outline, size: 40),
             const SizedBox(height: 12),
             Text(
-              message ?? 'No data found...',
+              message ?? context.l10n.noDataFound,
               textAlign: TextAlign.center,
             ),
           ],

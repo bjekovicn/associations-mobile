@@ -15,7 +15,7 @@ class GamePrepareScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            'Igra uskoro počinje\nDrži telefon u visini čela',
+            context.l10n.gameStartsSoon,
             textAlign: TextAlign.center,
             style: context.textTheme.headlineSmall!.copyWith(
               fontWeight: FontWeight.bold,
@@ -28,8 +28,7 @@ class GamePrepareScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CommonButton(
-                      text: 'Nagni NAPRED za TAČNO,\n'
-                          'ili NAZAD za NETAČNO.',
+                      text: context.l10n.tiltInstructions,
                     ),
                   ],
                 )
@@ -37,8 +36,7 @@ class GamePrepareScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CommonButton(
-                      text: 'Klikni na ZELENO za TAČNO,\n'
-                          'ili na CRVENO za NETAČNO.',
+                      text: context.l10n.touchInstructions,
                     ),
                   ],
                 ),

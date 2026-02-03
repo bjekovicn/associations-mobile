@@ -37,8 +37,8 @@ class _InformationScreenState extends State<InformationScreen> {
 
       _controller.clear();
       context.sm.showSnackBar(
-        const SnackBar(
-          content: Text('Uspešno poslato.'),
+        SnackBar(
+          content: Text(context.l10n.successfullySent),
           backgroundColor: Colors.green,
           behavior: SnackBarBehavior.floating,
         ),
@@ -48,8 +48,8 @@ class _InformationScreenState extends State<InformationScreen> {
       if (!mounted) return;
 
       context.sm.showSnackBar(
-        const SnackBar(
-          content: Text('Došlo je do greške pri slanju prijave'),
+        SnackBar(
+          content: Text(context.l10n.errorSendingFeedback),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -83,7 +83,7 @@ class _InformationScreenState extends State<InformationScreen> {
               children: [
                 const SizedBox(height: 40),
                 Text(
-                  'Podeli sa nama svoje mišljenje o Asocijacijama!',
+                  context.l10n.shareYourOpinion,
                   textAlign: TextAlign.center,
                   style: context.textTheme.headlineSmall!.copyWith(
                     fontWeight: FontWeight.bold,
@@ -91,7 +91,7 @@ class _InformationScreenState extends State<InformationScreen> {
                 ),
                 const SizedBox(height: 30),
                 Text(
-                  'Tvoj glas je veoma bitan za nas!',
+                  context.l10n.yourVoiceMatters,
                   textAlign: TextAlign.start,
                   style: context.textTheme.titleMedium!.copyWith(
                     fontWeight: FontWeight.bold,
@@ -99,13 +99,13 @@ class _InformationScreenState extends State<InformationScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Želimo da igranje Asocijacija bude najbolje moguće iskustvo za tebe i tvoje društvo. Zato nam je tvoje iskreno mišljenje izuzetno važno!',
+                  context.l10n.bestExperience,
                   textAlign: TextAlign.center,
                   style: context.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'Šta sve možeš da nam predložiš?',
+                  context.l10n.whatCanYouSuggest,
                   textAlign: TextAlign.center,
                   style: context.textTheme.titleMedium!.copyWith(
                     fontWeight: FontWeight.bold,
@@ -113,15 +113,14 @@ class _InformationScreenState extends State<InformationScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Bilo da je reč o dodavanju novih kategorija, poboljšanju postojećih pojmova iz kategorija, ispravkama, ili idejama za skroz nove funkcije – pažljivo te slušamo!',
+                  context.l10n.suggestionsExamples,
                   textAlign: TextAlign.center,
                   style: context.textTheme.bodyMedium!,
                 ),
                 const SizedBox(height: 30),
                 CommonTextField(
                   controller: _controller,
-                  hintText:
-                      'Opiši svoj predlog, problem ili možda uputi konstruktivnu kritiku - na primer: "Dodajte novu kategoriju Poznate ličnosti..."',
+                  hintText: context.l10n.feedbackHint,
                 ),
                 const SizedBox(height: 20),
                 ValueListenableBuilder<TextEditingValue>(
@@ -132,7 +131,7 @@ class _InformationScreenState extends State<InformationScreen> {
                       onPressed: _submit,
                       disabled: isEmpty,
                       type: ButtonType.secondary,
-                      text: 'Pošalji predlog',
+                      text: context.l10n.sendSuggestion,
                     );
                   },
                 ),

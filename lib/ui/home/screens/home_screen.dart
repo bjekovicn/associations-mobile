@@ -140,7 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       builder: (_) {
         return CommonBottomSheet(
-          title: 'Izaberi vreme trajanja igre',
+          title: context.l10n.selectGameTime,
           // bottom: AdBannerWidget(),
           children: GameConfig.gameTimes.map((seconds) {
             return SizedBox(

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,6 +18,8 @@ class SharedPreferencesService {
   late bool _useSound;
   late int _gamesPlayed;
   late bool _gameReviewed;
+  late String _language;
+  late ValueNotifier<String> _languageNotifier;
 
   SharedPreferencesService(this._prefs);
 
@@ -40,11 +43,17 @@ class SharedPreferencesService {
       await _prefs.setInt('games_played', 0);
     }
 
+    if (!_prefs.containsKey('language')) {
+      await _prefs.setString('language', 'sr');
+    }
+
     _userUuid = _prefs.getString('uuid')!;
     _useTilt = _prefs.getBool('tilt')!;
     _useSound = _prefs.getBool('sound')!;
     _gamesPlayed = _prefs.getInt('games_played')!;
     _gameReviewed = _prefs.getBool('game_reviewed')!;
+    _language = _prefs.getString('language')!;
+    _languageNotifier = ValueNotifier<String>(_language);
   }
 
   String get userUuid => _userUuid;
@@ -52,6 +61,8 @@ class SharedPreferencesService {
   bool get useSound => _useSound;
   int get gamesPlayed => _gamesPlayed;
   bool get gameReviewed => _gameReviewed;
+  String get language => _language;
+  ValueNotifier<String> get languageNotifier => _languageNotifier;
 
   Future<void> setTilt(bool value) async {
     _useTilt = value;
@@ -71,5 +82,11 @@ class SharedPreferencesService {
   Future<void> setGameReviewed(bool value) async {
     _gameReviewed = value;
     await _prefs.setBool('game_reviewed', value);
+  }
+
+  Future<void> setLanguage(String value) async {
+    _language = value;
+    _languageNotifier.value = value;
+    await _prefs.setString('language', value);
   }
 }

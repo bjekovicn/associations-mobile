@@ -35,7 +35,7 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
     return CommonDialog(
       children: [
         Text(
-          'Prijavi grešku u asocijaciji:\n${widget.association.name}',
+          '${context.l10n.reportAssociationError}\n${widget.association.name}',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 20,
@@ -47,9 +47,8 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
           maxLines: 4,
           controller: _controller,
           maxLength: _maxLength,
-          decoration: const InputDecoration(
-            hintText:
-                'Opišite u čemu je problem – na primer: netačan naziv, pogrešna kategorija, greška u kucanju...',
+          decoration: InputDecoration(
+            hintText: context.l10n.reportErrorHint,
             hintStyle: TextStyle(
               fontSize: 12,
             ),
@@ -68,7 +67,7 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
             return CommonButton(
               onPressed: isEmpty ? null : _submit,
               disabled: isEmpty,
-              text: 'Pošalji',
+              text: context.l10n.send,
             );
           },
         ),
@@ -90,8 +89,8 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
       (failure) {
         Navigator.of(context).pop();
         context.sm.showSnackBar(
-          const SnackBar(
-            content: Text('Došlo je do greške pri slanju prijave'),
+          SnackBar(
+            content: Text(context.l10n.errorReportFailed),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -99,8 +98,8 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
       (success) {
         Navigator.of(context).pop();
         context.sm.showSnackBar(
-          const SnackBar(
-            content: Text('Uspešno prijavljena greška u asocijaciji'),
+          SnackBar(
+            content: Text(context.l10n.errorReportSuccess),
             backgroundColor: Colors.green,
             behavior: SnackBarBehavior.floating,
           ),

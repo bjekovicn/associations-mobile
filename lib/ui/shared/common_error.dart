@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'common_error_icon.dart';
 import '/core/error_handling/failure.dart';
+import '/core/extensions/extensions.dart';
 
 class CommonError extends StatelessWidget {
   const CommonError({
@@ -20,7 +21,7 @@ class CommonError extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              failure?.message ?? 'Error Occurred!',
+              failure?.message ?? context.l10n.errorOccurred,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 12),

@@ -31,7 +31,7 @@ class PlayButton extends StatelessWidget {
                   color: Colors.amber,
                 ),
                 Text(
-                  'Počni Igru',
+                  context.l10n.startGame,
                   textAlign: TextAlign.center,
                   style: context.textTheme.titleLarge!.copyWith(
                     color: Colors.amber,
@@ -49,7 +49,7 @@ class PlayButton extends StatelessWidget {
                 return GameTypeChip(
                   color: Colors.amber,
                   child: Text(
-                    'Prilagođeno',
+                    context.l10n.customGame,
                     style: context.textTheme.labelMedium!.copyWith(
                       color: Color(0xff371F41),
                     ),
@@ -59,7 +59,7 @@ class PlayButton extends StatelessWidget {
               return GameTypeChip(
                 color: Color(0xff371F41),
                 child: Text(
-                  'Nasumično',
+                  context.l10n.randomGame,
                   style: context.textTheme.labelMedium!.copyWith(
                     color: Colors.amber,
                   ),

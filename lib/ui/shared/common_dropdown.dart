@@ -1,0 +1,105 @@
+import 'package:flutter/material.dart';
+
+enum DropdownType { primary, secondary, tertiary }
+
+enum DropdownSize { small, medium, large }
+
+class CommonDropdown<T> extends StatelessWidget {
+  const CommonDropdown({
+    super.key,
+    required this.value,
+    required this.items,
+    this.onChanged,
+    this.type = DropdownType.primary,
+    this.size = DropdownSize.medium,
+    this.disabled = false,
+    this.width = 220,
+    this.hint,
+  });
+
+  final T? value;
+  final List<DropdownMenuItem<T>> items;
+  final void Function(T?)? onChanged;
+  final DropdownType type;
+  final DropdownSize size;
+  final bool disabled;
+  final double width;
+  final String? hint;
+
+  @override
+  Widget build(BuildContext context) {
+    final themeColor = const Color(0xff371F41);
+    final isEnabled = !disabled && onChanged != null;
+
+    return Opacity(
+      opacity: isEnabled ? 1.0 : 0.5,
+      child: SizedBox(
+        width: width,
+        child: DropdownButtonHideUnderline(
+          child: DropdownButtonFormField<T>(
+            initialValue: value,
+            hint: hint != null ? Text(hint!) : null,
+            isExpanded: true,
+            icon: Icon(Icons.keyboard_arrow_down_rounded, color: themeColor),
+            decoration: InputDecoration(
+              contentPadding: _padding(),
+              filled: true,
+              fillColor: Colors.transparent,
+              enabledBorder: _border(themeColor),
+              focusedBorder: _border(themeColor, width: 2.5),
+              disabledBorder: _border(Colors.grey.shade300),
+            ),
+            style: TextStyle(
+              fontSize: _fontSize(),
+              fontWeight: FontWeight.w600,
+              color: themeColor,
+            ),
+            dropdownColor: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            menuMaxHeight: 300,
+            items: items.map((item) {
+              return DropdownMenuItem<T>(
+                value: item.value,
+                enabled: item.enabled,
+                child: DefaultTextStyle(
+                  style: TextStyle(
+                    fontSize: _fontSize(),
+                    fontWeight: FontWeight.w500,
+                    color: themeColor,
+                  ),
+                  child: item.child,
+                ),
+              );
+            }).toList(),
+            onChanged: isEnabled ? onChanged : null,
+          ),
+        ),
+      ),
+    );
+  }
+
+  OutlineInputBorder _border(Color color, {double width = 1.5}) {
+    if (type == DropdownType.tertiary) {
+      return const OutlineInputBorder(borderSide: BorderSide.none);
+    }
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: color, width: width),
+    );
+  }
+
+  EdgeInsets _padding() => switch (size) {
+        DropdownSize.small =>
+          const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+        DropdownSize.medium =>
+          const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+        DropdownSize.large =>
+          const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+      };
+
+  double _fontSize() => switch (size) {
+        DropdownSize.small => 13,
+        DropdownSize.medium => 15,
+        DropdownSize.large => 17,
+      };
+}

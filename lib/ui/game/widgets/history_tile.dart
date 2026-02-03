@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '/ui/shared/common_chip.dart';
 import '/ui/game/state/game_bloc.dart';
 import 'report_association_dialog.dart';
+import '/core/extensions/extensions.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 
 class HistoryTile extends StatelessWidget {
@@ -70,7 +71,7 @@ class HistoryTile extends StatelessWidget {
                 GestureDetector(
                   onTap: () => _showReportModal(context),
                   child: CommonChip(
-                    text: 'Prijavi',
+                    text: context.l10n.report,
                     color: Colors.red,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 14,

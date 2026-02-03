@@ -35,7 +35,7 @@ class GameScore extends StatelessWidget {
       ),
       child: FittedBox(
         child: Text(
-          '${isCorrect ? "Tačno" : "Netačno"}: $count',
+          '${isCorrect ? context.l10n.correct : context.l10n.incorrect}: $count',
           style: context.textTheme.headlineSmall!.copyWith(
             color: Colors.white,
             fontWeight: FontWeight.w500,
