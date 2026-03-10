@@ -109,7 +109,7 @@ class _SettingsBodyState extends State<_SettingsBody> {
                   ],
                 ),
                 const SizedBox(height: 40),
-                // ...existing code...
+
                 Text(
                   context.l10n.enableSoundEffect,
                   style: context.textTheme.labelLarge,
@@ -138,7 +138,36 @@ class _SettingsBodyState extends State<_SettingsBody> {
                   ],
                 ),
                 const SizedBox(height: 40),
-                // ...existing code...
+                Text(
+                  context.l10n.enableDescription,
+                  style: context.textTheme.labelLarge,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      context.l10n.off,
+                      style: context.textTheme.bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w500),
+                    ),
+                    const SizedBox(width: 8),
+                    CommonSwitch(
+                      initialValue:
+                          getIt<SharedPreferencesService>().showDescription,
+                      onChanged:
+                          getIt<SharedPreferencesService>().setShowDescription,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      context.l10n.on,
+                      style: context.textTheme.bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w500),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 40),
                 Text(
                   context.l10n.selectLanguage,
                   style: context.textTheme.labelLarge,

@@ -56,6 +56,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enableSoundEffect => 'Enable sound effect on each answer';
 
   @override
+  String get enableDescription => 'Show helpful descriptions during the game';
+
+  @override
+  String get off => 'Off';
+
+  @override
+  String get on => 'On';
+
+  @override
   String get back => 'Back';
 
   @override

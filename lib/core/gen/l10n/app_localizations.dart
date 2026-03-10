@@ -190,6 +190,24 @@ abstract class AppLocalizations {
   /// **'Enable sound effect on each answer'**
   String get enableSoundEffect;
 
+  /// No description provided for @enableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Show helpful descriptions during the game'**
+  String get enableDescription;
+
+  /// No description provided for @off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get off;
+
+  /// No description provided for @on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get on;
+
   /// No description provided for @back.
   ///
   /// In en, this message translates to:

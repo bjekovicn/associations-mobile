@@ -57,6 +57,15 @@ class AppLocalizationsSr extends AppLocalizations {
       'Omogući zvučni efekat prilikom svakog odgovora';
 
   @override
+  String get enableDescription => 'Prikaži korisne opise tokom igre';
+
+  @override
+  String get off => 'Isključeno';
+
+  @override
+  String get on => 'Uključeno';
+
+  @override
   String get back => 'Nazad';
 
   @override

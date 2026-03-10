@@ -57,6 +57,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aktivieren Sie Soundeffekte für jede Antwort';
 
   @override
+  String get enableDescription => 'Hilfreiche Beschreibungen im Spiel anzeigen';
+
+  @override
+  String get off => 'Aus';
+
+  @override
+  String get on => 'An';
+
+  @override
   String get back => 'Zurück';
 
   @override

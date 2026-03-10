@@ -13,6 +13,7 @@ abstract class SharedPreferencesModule {
 class SharedPreferencesService {
   static const Set<String> _supportedLanguages = {'sr', 'en', 'de'};
   static const String _languageKey = 'language';
+  static const String _showDescriptionKey = 'show_description';
   static const String _languageManuallySelectedKey =
       'language_manually_selected';
 
@@ -21,6 +22,7 @@ class SharedPreferencesService {
   late bool _useTilt;
   late String _userUuid;
   late bool _useSound;
+  late bool _showDescription;
   late int _gamesPlayed;
   late bool _gameReviewed;
   late String _language;
@@ -38,6 +40,10 @@ class SharedPreferencesService {
 
     if (!_prefs.containsKey('sound')) {
       await _prefs.setBool('sound', true);
+    }
+
+    if (!_prefs.containsKey(_showDescriptionKey)) {
+      await _prefs.setBool(_showDescriptionKey, true);
     }
 
     if (!_prefs.containsKey('game_reviewed')) {
@@ -59,6 +65,7 @@ class SharedPreferencesService {
     _userUuid = _prefs.getString('uuid')!;
     _useTilt = _prefs.getBool('tilt')!;
     _useSound = _prefs.getBool('sound')!;
+    _showDescription = _prefs.getBool(_showDescriptionKey)!;
     _gamesPlayed = _prefs.getInt('games_played')!;
     _gameReviewed = _prefs.getBool('game_reviewed')!;
     final isLanguageManuallySelected =
@@ -79,6 +86,7 @@ class SharedPreferencesService {
   String get userUuid => _userUuid;
   bool get useTilt => _useTilt;
   bool get useSound => _useSound;
+  bool get showDescription => _showDescription;
   int get gamesPlayed => _gamesPlayed;
   bool get gameReviewed => _gameReviewed;
   String get language => _language;
@@ -92,6 +100,11 @@ class SharedPreferencesService {
   Future<void> setSound(bool value) async {
     _useSound = value;
     await _prefs.setBool('sound', value);
+  }
+
+  Future<void> setShowDescription(bool value) async {
+    _showDescription = value;
+    await _prefs.setBool(_showDescriptionKey, value);
   }
 
   Future<void> setGamesPlayed(int value) async {
