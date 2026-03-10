@@ -16,6 +16,8 @@ class SharedPreferencesService {
   static const String _showDescriptionKey = 'show_description';
   static const String _languageManuallySelectedKey =
       'language_manually_selected';
+  static const String _databaseSeededKey = 'database_seeded';
+  static const String _seededLanguageKey = 'seeded_language';
 
   final SharedPreferences _prefs;
 
@@ -54,12 +56,16 @@ class SharedPreferencesService {
       await _prefs.setInt('games_played', 0);
     }
 
-    if (!_prefs.containsKey(_languageKey)) {
-      await _prefs.setString(_languageKey, _getInitialLanguage());
+    final hadStoredLanguage = _prefs.containsKey(_languageKey);
+    if (!hadStoredLanguage) {
+      await _prefs.setString(_languageKey, _getDefaultStoredLanguage());
     }
 
     if (!_prefs.containsKey(_languageManuallySelectedKey)) {
-      await _prefs.setBool(_languageManuallySelectedKey, false);
+      await _prefs.setBool(
+        _languageManuallySelectedKey,
+        _shouldLockLegacyLanguageSelection(hadStoredLanguage),
+      );
     }
 
     _userUuid = _prefs.getString('uuid')!;
@@ -68,18 +74,7 @@ class SharedPreferencesService {
     _showDescription = _prefs.getBool(_showDescriptionKey)!;
     _gamesPlayed = _prefs.getInt('games_played')!;
     _gameReviewed = _prefs.getBool('game_reviewed')!;
-    final isLanguageManuallySelected =
-        _prefs.getBool(_languageManuallySelectedKey) ?? false;
-    final resolvedLanguage =
-        isLanguageManuallySelected
-            ? _normalizeLanguage(_prefs.getString(_languageKey))
-            : _getInitialLanguage();
-
-    if (_prefs.getString(_languageKey) != resolvedLanguage) {
-      await _prefs.setString(_languageKey, resolvedLanguage);
-    }
-
-    _language = resolvedLanguage;
+    _language = _normalizeLanguage(_prefs.getString(_languageKey));
     _languageNotifier = ValueNotifier<String>(_language);
   }
 
@@ -137,5 +132,27 @@ class SharedPreferencesService {
   String _normalizeLanguage(String? language) {
     if (language == null) return 'en';
     return _supportedLanguages.contains(language) ? language : 'en';
+  }
+
+  String _getDefaultStoredLanguage() {
+    final seededLanguage = _prefs.getString(_seededLanguageKey);
+    if (seededLanguage != null) {
+      return _normalizeLanguage(seededLanguage);
+    }
+
+    final isLegacySeededInstall = _prefs.getBool(_databaseSeededKey) ?? false;
+    if (isLegacySeededInstall) {
+      return 'sr';
+    }
+
+    return _getInitialLanguage();
+  }
+
+  bool _shouldLockLegacyLanguageSelection(bool hadStoredLanguage) {
+    if (hadStoredLanguage) {
+      return _prefs.getBool(_languageManuallySelectedKey) ?? false;
+    }
+
+    return _prefs.getBool(_databaseSeededKey) ?? false;
   }
 }

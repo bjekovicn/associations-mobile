@@ -5,14 +5,24 @@ class AnsweredAssociationLocalModel {
   @Id()
   int objectBoxId;
 
-  @Unique()
+  @Index()
   int associationBusinessId;
+
+  @Index()
+  String languageCode;
 
   DateTime answeredAt;
 
   AnsweredAssociationLocalModel({
     this.objectBoxId = 0,
     required this.associationBusinessId,
+    required this.languageCode,
     DateTime? answeredAt,
   }) : answeredAt = answeredAt ?? DateTime.now();
+
+  String get progressKey => buildProgressKey(languageCode, associationBusinessId);
+
+  static String buildProgressKey(String languageCode, int associationBusinessId) {
+    return '$languageCode:$associationBusinessId';
+  }
 }

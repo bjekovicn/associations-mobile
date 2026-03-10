@@ -4,15 +4,17 @@ import 'package:injectable/injectable.dart';
 import 'package:objectbox/objectbox.dart';
 
 import '/app/associations/data/local/models/associations_local_model.dart';
+import '/core/storage/shared_preferences_module.dart';
 import '../models/answered_association_local_model.dart';
 
 @lazySingleton
 class AssociationsLocalService {
   final Box<AssociationLocalModel> _associationBox;
   final Box<AnsweredAssociationLocalModel> _answeredBox;
+  final SharedPreferencesService _prefsService;
   final Random _random = Random();
 
-  AssociationsLocalService(Store store)
+  AssociationsLocalService(Store store, this._prefsService)
       : _associationBox = store.box<AssociationLocalModel>(),
         _answeredBox = store.box<AnsweredAssociationLocalModel>();
 
@@ -20,13 +22,16 @@ class AssociationsLocalService {
     int limit = 30,
     List<int>? categoryIds,
   }) async {
+    final currentLanguage = _prefsService.language;
     final allAssociations = _associationBox.getAll();
 
     final associationsByBusinessId = {
       for (final a in allAssociations) a.businessId: a,
     };
 
-    final answered = _answeredBox.getAll();
+    final answered = _answeredBox.getAll().where(
+      (item) => item.languageCode == currentLanguage,
+    ).toList();
     final answeredBusinessIds =
         answered.map((e) => e.associationBusinessId).toSet();
 
@@ -73,11 +78,28 @@ class AssociationsLocalService {
   Future<void> addAnsweredAssociations(
     List<int> associationBusinessIds,
   ) async {
+    final currentLanguage = _prefsService.language;
+    final existingKeys = _answeredBox
+        .getAll()
+        .map((item) => item.progressKey)
+        .toSet();
     final answered = associationBusinessIds
+        .where(
+          (id) => !existingKeys.contains(
+            AnsweredAssociationLocalModel.buildProgressKey(currentLanguage, id),
+          ),
+        )
         .map(
-          (id) => AnsweredAssociationLocalModel(associationBusinessId: id),
+          (id) => AnsweredAssociationLocalModel(
+            associationBusinessId: id,
+            languageCode: currentLanguage,
+          ),
         )
         .toList();
+
+    if (answered.isEmpty) {
+      return;
+    }
 
     _answeredBox.putMany(answered);
   }

@@ -1,30 +1,82 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:associations/app/associations/data/local/models/answered_association_local_model.dart';
+import 'package:associations/core/storage/answered_progress_migration.dart';
+import 'package:associations/core/storage/shared_preferences_module.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:associations/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const InitialApp());
+  TestWidgetsFlutterBinding.ensureInitialized();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('legacy Serbian history is backfilled into the Serbian namespace', () {
+    final migrated = AnsweredProgressMigration.backfillLanguage([
+      AnsweredAssociationLocalModel(
+        objectBoxId: 1,
+        associationBusinessId: 2000,
+        languageCode: '',
+      ),
+      AnsweredAssociationLocalModel(
+        objectBoxId: 2,
+        associationBusinessId: 2000,
+        languageCode: 'sr',
+      ),
+    ], 'sr');
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(migrated, hasLength(1));
+    expect(migrated.single.languageCode, 'sr');
+    expect(migrated.single.associationBusinessId, 2000);
+    expect(migrated.single.progressKey, 'sr:2000');
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('same numeric IDs in different languages stay isolated', () {
+    final upgraded = AnsweredProgressMigration.backfillLanguage([
+      AnsweredAssociationLocalModel(
+        associationBusinessId: 2000,
+        languageCode: '',
+      ),
+    ], 'sr');
+
+    final switched = [
+      ...upgraded,
+      AnsweredAssociationLocalModel(
+        associationBusinessId: 1,
+        languageCode: 'en',
+      ),
+      AnsweredAssociationLocalModel(
+        associationBusinessId: 1,
+        languageCode: 'de',
+      ),
+    ];
+
+    expect(switched.map((item) => item.progressKey).toSet(), {
+      'sr:2000',
+      'en:1',
+      'de:1',
+    });
+
+    final prunedEnglish = AnsweredProgressMigration.pruneForLanguage(
+      switched,
+      language: 'en',
+      validAssociationIds: {1, 2, 3},
+    );
+    expect(prunedEnglish, hasLength(3));
+
+    final prunedGerman = AnsweredProgressMigration.pruneForLanguage(
+      prunedEnglish,
+      language: 'de',
+      validAssociationIds: {1, 2, 3},
+    );
+    expect(prunedGerman, hasLength(3));
+  });
+
+  test('stored language is preserved even when not manually selected', () async {
+    SharedPreferences.setMockInitialValues({
+      'language': 'sr',
+      'language_manually_selected': false,
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final prefsService = SharedPreferencesService(prefs);
+    await prefsService.init();
+
+    expect(prefsService.language, 'sr');
   });
 }

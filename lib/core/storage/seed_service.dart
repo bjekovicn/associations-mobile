@@ -8,6 +8,7 @@ import 'package:objectbox/objectbox.dart';
 import '/app/associations/data/local/models/associations_local_model.dart';
 import '/app/associations/data/local/models/answered_association_local_model.dart';
 import '/app/categories/data/local/models/category_local_model.dart';
+import '/core/storage/answered_progress_migration.dart';
 import '/core/storage/database_version_manager.dart';
 import '/core/storage/shared_preferences_module.dart';
 
@@ -34,10 +35,16 @@ class SeedService {
 
     try {
       final isSeeded = _versionManager.isDatabaseSeeded();
+      if (isSeeded) {
+        await _migrateLegacyProgressIfNeeded();
+      }
+
       final needsUpdate = _versionManager.needsDataUpdate();
       final currentVersion = _versionManager.getCurrentVersion();
       final currentLanguage = _prefsService.language;
-      final needsLanguageReseed = _versionManager.needsLanguageReseed(currentLanguage);
+      final needsLanguageReseed = _versionManager.needsLanguageReseed(
+        currentLanguage,
+      );
 
       log('[DB INIT] Seeded: $isSeeded, Version: $currentVersion, '
           'Needs update: $needsUpdate, Needs language reseed: $needsLanguageReseed');
@@ -64,7 +71,7 @@ class SeedService {
 
     final seedData = await _loadSeedData();
 
-    _replaceSeedData(seedData, clearAnswered: false);
+    _replaceSeedData(seedData);
 
     await _versionManager.markDatabaseSeeded();
     await _versionManager.setCurrentVersion(
@@ -76,44 +83,21 @@ class SeedService {
   }
 
   Future<void> _performDataUpdate(int fromVersion) async {
-    log('[DATA UPDATE] Updating from v$fromVersion to v${DatabaseVersionManager.CURRENT_DATA_VERSION}');
-    final answeredMap = {
-      for (final a in _answeredBox.getAll()) a.associationBusinessId: a,
-    };
+    log(
+      '[DATA UPDATE] Updating from v$fromVersion to '
+      'v${DatabaseVersionManager.CURRENT_DATA_VERSION}',
+    );
     final seedData = await _loadSeedData();
-
-    log('[DATA UPDATE] Preserving ${answeredMap.length} answered associations');
 
     _store.runInTransaction(TxMode.write, () {
       _categoryBox.removeAll();
       _associationBox.removeAll();
-      _answeredBox.removeAll();
 
       _upsertSeedData(seedData);
-
-      final associationsByBusinessId = {
-        for (final a in _associationBox.getAll()) a.businessId: a,
-      };
-
-      final restoredAnswered = <AnsweredAssociationLocalModel>[];
-
-      for (final entry in answeredMap.entries) {
-        final businessId = entry.key;
-        final old = entry.value;
-
-        if (associationsByBusinessId.containsKey(businessId)) {
-          restoredAnswered.add(
-            AnsweredAssociationLocalModel(
-              associationBusinessId: businessId,
-              answeredAt: old.answeredAt,
-            ),
-          );
-        } else {
-          log('[DATA UPDATE] Association with business ID $businessId no longer exists');
-        }
-      }
-
-      _answeredBox.putMany(restoredAnswered);
+      _pruneAnsweredProgressForLanguage(
+        _prefsService.language,
+        seedData.associations.map((association) => association.businessId),
+      );
     });
 
     await _versionManager.setCurrentVersion(
@@ -203,9 +187,11 @@ class SeedService {
 
     final seedData = await _loadSeedData(nextLanguage);
 
-    // Language seed files do not share stable business IDs, so replace
-    // the localized content completely to avoid stale or duplicate rows.
-    _replaceSeedData(seedData, clearAnswered: true);
+    _replaceSeedData(seedData);
+    _pruneAnsweredProgressForLanguage(
+      nextLanguage,
+      seedData.associations.map((association) => association.businessId),
+    );
 
     if (_prefsService.language != nextLanguage) {
       await _prefsService.setLanguage(nextLanguage);
@@ -229,14 +215,64 @@ class SeedService {
     log('[RESET] Complete');
   }
 
-  void _replaceSeedData(_SeedData seedData, {required bool clearAnswered}) {
+  Future<void> _migrateLegacyProgressIfNeeded() async {
+    final seededLanguage =
+        _versionManager.getSeededLanguage() ?? _inferLegacySeededLanguage();
+    final existingAnswered = _answeredBox.getAll();
+    final existingProgressKeys =
+        existingAnswered.map((item) => item.progressKey).toSet();
+    final didMigrate =
+        existingAnswered.any((item) => item.languageCode.isEmpty) ||
+        existingProgressKeys.length != existingAnswered.length;
+
+    if (didMigrate) {
+      final migratedAnswered = AnsweredProgressMigration.backfillLanguage(
+        existingAnswered,
+        seededLanguage,
+      );
+      _store.runInTransaction(TxMode.write, () {
+        _answeredBox.removeAll();
+        _answeredBox.putMany(migratedAnswered);
+      });
+    }
+
+    if (_versionManager.getSeededLanguage() == null) {
+      await _versionManager.setSeededLanguage(seededLanguage);
+    }
+  }
+
+  String _inferLegacySeededLanguage() {
+    return 'sr';
+  }
+
+  void _pruneAnsweredProgressForLanguage(
+    String language,
+    Iterable<int> validAssociationIds,
+  ) {
+    final existingAnswered = _answeredBox.getAll();
+    final keptAnswered = AnsweredProgressMigration.pruneForLanguage(
+      existingAnswered,
+      language: language,
+      validAssociationIds: validAssociationIds.toSet(),
+    );
+    final removedCount = existingAnswered.length - keptAnswered.length;
+
+    if (removedCount > 0) {
+      _store.runInTransaction(TxMode.write, () {
+        _answeredBox.removeAll();
+        _answeredBox.putMany(keptAnswered);
+      });
+      log(
+        '[SEED] Pruned $removedCount stale answered associations '
+        'for language $language',
+      );
+    }
+  }
+
+  void _replaceSeedData(_SeedData seedData) {
     _store.runInTransaction(TxMode.write, () {
       _categoryBox.removeAll();
       _associationBox.removeAll();
-
-      if (clearAnswered) {
-        _answeredBox.removeAll();
-      }
 
       _categoryBox.putMany(seedData.categories);
       _associationBox.putMany(seedData.associations);

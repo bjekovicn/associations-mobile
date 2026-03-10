@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:1532827568559532892",
-      "lastPropertyId": "5:2159242944116707499",
+      "lastPropertyId": "6:2060515754059956407",
       "name": "AnsweredAssociationLocalModel",
       "properties": [
         {
@@ -24,7 +24,14 @@
           "name": "associationBusinessId",
           "indexId": "10:4313466438072317193",
           "type": 6,
-          "flags": 40
+          "flags": 8
+        },
+        {
+          "id": "6:2060515754059956407",
+          "name": "languageCode",
+          "indexId": "11:2582423445016818349",
+          "type": 9,
+          "flags": 2048
         }
       ],
       "relations": []
@@ -100,7 +107,7 @@
     }
   ],
   "lastEntityId": "3:6582188085537876079",
-  "lastIndexId": "10:4313466438072317193",
+  "lastIndexId": "11:2582423445016818349",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
   "modelVersion": 5,
