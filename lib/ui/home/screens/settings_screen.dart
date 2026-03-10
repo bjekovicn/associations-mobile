@@ -148,9 +148,9 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 CommonDropdown<String>(
                   value: getIt<SharedPreferencesService>().language,
                   items: const [
-                    DropdownMenuItem(value: 'sr', child: Text('Srpski')),
-                    DropdownMenuItem(value: 'en', child: Text('English')),
-                    DropdownMenuItem(value: 'de', child: Text('Deutsch')),
+                    DropdownMenuItem(value: 'sr', child: Text('🇷🇸 Srpski')),
+                    DropdownMenuItem(value: 'en', child: Text('🇬🇧 English')),
+                    DropdownMenuItem(value: 'de', child: Text('🇩🇪 Deutsch')),
                   ],
                   onChanged: _onLanguageChanged,
                   type: DropdownType.primary,
