@@ -8,23 +8,41 @@ import 'ui/home/screens/home_screen.dart';
 import 'core/config/dependencies_config.dart';
 import '/core/gen/l10n/app_localizations.dart';
 import '/core/storage/shared_preferences_module.dart';
+import '/ui/shared/data_loading_screen.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies();
 
-  runApp(const MyApp());
+  runApp(const InitialApp());
 }
 
-class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+/// Root app that shows loading screen until database is ready.
+class InitialApp extends StatefulWidget {
+  const InitialApp({super.key});
 
   @override
-  State<MyApp> createState() => _MyAppState();
+  State<InitialApp> createState() => _InitialAppState();
 }
 
-class _MyAppState extends State<MyApp> {
+class _InitialAppState extends State<InitialApp> {
+  bool _isDataReady = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadDatabase();
+  }
+
+  Future<void> _loadDatabase() async {
+    await initializeDatabase();
+    if (mounted) {
+      setState(() => _isDataReady = true);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<String>(
@@ -46,12 +64,14 @@ class _MyAppState extends State<MyApp> {
             colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
             useMaterial3: true,
           ),
-          home: UpgradeAlert(
-            child: BlocProvider(
-              create: (_) => getIt<HomeBloc>(),
-              child: HomeScreen(),
-            ),
-          ),
+          home: _isDataReady
+              ? UpgradeAlert(
+                  child: BlocProvider(
+                    create: (_) => getIt<HomeBloc>(),
+                    child: HomeScreen(),
+                  ),
+                )
+              : const DataLoadingScreen(),
           builder: (_, child) {
             return MediaQuery(
               data: MediaQuery.of(context).copyWith(

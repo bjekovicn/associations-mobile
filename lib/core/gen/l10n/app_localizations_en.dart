@@ -153,4 +153,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noDataFound => 'No data found...';
+
+  @override
+  String get loadingDataTitle => 'Please wait';
+
+  @override
+  String get loadingDataMessage =>
+      'We are loading all associations and categories. Please be patient.';
+
+  @override
+  String get loadingDataDuration => 'This may take up to a minute.';
 }

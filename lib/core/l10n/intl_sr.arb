@@ -44,5 +44,8 @@
   "errorOccurred": "Došlo je do greške!",
   "selectGameTime": "Izaberi vreme trajanja igre",
   "errorInAssociation": "Ako ste primetili grešku u nazivu asocijacije ili možda neodgovarajuću kategoriju, prijavite je pritiskom na dugme 'Prijavi'.",
-  "noDataFound": "Nema pronađenih podataka..."
+  "noDataFound": "Nema pronađenih podataka...",
+  "loadingDataTitle": "Molimo sačekajte",
+  "loadingDataMessage": "Učitavamo sve asocijacije i kategorije. Budite strpljivi.",
+  "loadingDataDuration": "Ovo može potrajati i do jednog minuta."
 }

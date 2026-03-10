@@ -155,4 +155,14 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get noDataFound => 'Nema pronađenih podataka...';
+
+  @override
+  String get loadingDataTitle => 'Molimo sačekajte';
+
+  @override
+  String get loadingDataMessage =>
+      'Učitavamo sve asocijacije i kategorije. Budite strpljivi.';
+
+  @override
+  String get loadingDataDuration => 'Ovo može potrajati i do jednog minuta.';
 }

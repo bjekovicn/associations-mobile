@@ -11,6 +11,11 @@ abstract class SharedPreferencesModule {
 
 @lazySingleton
 class SharedPreferencesService {
+  static const Set<String> _supportedLanguages = {'sr', 'en', 'de'};
+  static const String _languageKey = 'language';
+  static const String _languageManuallySelectedKey =
+      'language_manually_selected';
+
   final SharedPreferences _prefs;
 
   late bool _useTilt;
@@ -43,8 +48,12 @@ class SharedPreferencesService {
       await _prefs.setInt('games_played', 0);
     }
 
-    if (!_prefs.containsKey('language')) {
-      await _prefs.setString('language', 'sr');
+    if (!_prefs.containsKey(_languageKey)) {
+      await _prefs.setString(_languageKey, _getInitialLanguage());
+    }
+
+    if (!_prefs.containsKey(_languageManuallySelectedKey)) {
+      await _prefs.setBool(_languageManuallySelectedKey, false);
     }
 
     _userUuid = _prefs.getString('uuid')!;
@@ -52,7 +61,18 @@ class SharedPreferencesService {
     _useSound = _prefs.getBool('sound')!;
     _gamesPlayed = _prefs.getInt('games_played')!;
     _gameReviewed = _prefs.getBool('game_reviewed')!;
-    _language = _prefs.getString('language')!;
+    final isLanguageManuallySelected =
+        _prefs.getBool(_languageManuallySelectedKey) ?? false;
+    final resolvedLanguage =
+        isLanguageManuallySelected
+            ? _normalizeLanguage(_prefs.getString(_languageKey))
+            : _getInitialLanguage();
+
+    if (_prefs.getString(_languageKey) != resolvedLanguage) {
+      await _prefs.setString(_languageKey, resolvedLanguage);
+    }
+
+    _language = resolvedLanguage;
     _languageNotifier = ValueNotifier<String>(_language);
   }
 
@@ -85,8 +105,24 @@ class SharedPreferencesService {
   }
 
   Future<void> setLanguage(String value) async {
-    _language = value;
-    _languageNotifier.value = value;
-    await _prefs.setString('language', value);
+    final normalizedLanguage = _normalizeLanguage(value);
+    _language = normalizedLanguage;
+    _languageNotifier.value = normalizedLanguage;
+    await _prefs.setString(_languageKey, normalizedLanguage);
+    await _prefs.setBool(_languageManuallySelectedKey, true);
+  }
+
+  String _getInitialLanguage() {
+    final deviceLanguage =
+        PlatformDispatcher.instance.locales.isNotEmpty
+            ? PlatformDispatcher.instance.locales.first.languageCode
+            : PlatformDispatcher.instance.locale.languageCode;
+
+    return _normalizeLanguage(deviceLanguage);
+  }
+
+  String _normalizeLanguage(String? language) {
+    if (language == null) return 'en';
+    return _supportedLanguages.contains(language) ? language : 'en';
   }
 }

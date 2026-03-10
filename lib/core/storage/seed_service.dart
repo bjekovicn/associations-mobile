@@ -13,6 +13,7 @@ import '/core/storage/shared_preferences_module.dart';
 
 @lazySingleton
 class SeedService {
+  final Store _store;
   final Box<CategoryLocalModel> _categoryBox;
   final Box<AssociationLocalModel> _associationBox;
   final Box<AnsweredAssociationLocalModel> _answeredBox;
@@ -23,7 +24,8 @@ class SeedService {
     Store store,
     this._versionManager,
     this._prefsService,
-  )   : _categoryBox = store.box<CategoryLocalModel>(),
+  )   : _store = store,
+        _categoryBox = store.box<CategoryLocalModel>(),
         _associationBox = store.box<AssociationLocalModel>(),
         _answeredBox = store.box<AnsweredAssociationLocalModel>();
 
@@ -34,11 +36,16 @@ class SeedService {
       final isSeeded = _versionManager.isDatabaseSeeded();
       final needsUpdate = _versionManager.needsDataUpdate();
       final currentVersion = _versionManager.getCurrentVersion();
+      final currentLanguage = _prefsService.language;
+      final needsLanguageReseed = _versionManager.needsLanguageReseed(currentLanguage);
 
-      log('[DB INIT] Seeded: $isSeeded, Version: $currentVersion, Needs update: $needsUpdate');
+      log('[DB INIT] Seeded: $isSeeded, Version: $currentVersion, '
+          'Needs update: $needsUpdate, Needs language reseed: $needsLanguageReseed');
 
       if (!isSeeded) {
         await _performInitialSeed();
+      } else if (needsLanguageReseed) {
+        await reseedForLanguageChange();
       } else if (needsUpdate) {
         await _performDataUpdate(currentVersion);
       } else {
@@ -55,15 +62,15 @@ class SeedService {
   Future<void> _performInitialSeed() async {
     log('[INITIAL SEED] Starting first-time seed');
 
-    _categoryBox.removeAll();
-    _associationBox.removeAll();
+    final seedData = await _loadSeedData();
 
-    await _loadAndSeedData();
+    _replaceSeedData(seedData, clearAnswered: false);
 
     await _versionManager.markDatabaseSeeded();
     await _versionManager.setCurrentVersion(
       DatabaseVersionManager.CURRENT_DATA_VERSION,
     );
+    await _versionManager.setSeededLanguage(_prefsService.language);
 
     log('[INITIAL SEED] Completed');
   }
@@ -73,46 +80,54 @@ class SeedService {
     final answeredMap = {
       for (final a in _answeredBox.getAll()) a.associationBusinessId: a,
     };
+    final seedData = await _loadSeedData();
 
     log('[DATA UPDATE] Preserving ${answeredMap.length} answered associations');
 
-    _categoryBox.removeAll();
-    _associationBox.removeAll();
-    _answeredBox.removeAll();
+    _store.runInTransaction(TxMode.write, () {
+      _categoryBox.removeAll();
+      _associationBox.removeAll();
+      _answeredBox.removeAll();
 
-    await _loadAndSeedData();
+      _upsertSeedData(seedData);
 
-    final associationsByBusinessId = {
-      for (final a in _associationBox.getAll()) a.businessId: a,
-    };
+      final associationsByBusinessId = {
+        for (final a in _associationBox.getAll()) a.businessId: a,
+      };
 
-    final restoredAnswered = <AnsweredAssociationLocalModel>[];
+      final restoredAnswered = <AnsweredAssociationLocalModel>[];
 
-    for (final entry in answeredMap.entries) {
-      final businessId = entry.key;
-      final old = entry.value;
+      for (final entry in answeredMap.entries) {
+        final businessId = entry.key;
+        final old = entry.value;
 
-      if (associationsByBusinessId.containsKey(businessId)) {
-        restoredAnswered.add(
-          AnsweredAssociationLocalModel(
-            associationBusinessId: businessId,
-            answeredAt: old.answeredAt,
-          ),
-        );
-      } else {
-        log('[DATA UPDATE] Association with business ID $businessId no longer exists');
+        if (associationsByBusinessId.containsKey(businessId)) {
+          restoredAnswered.add(
+            AnsweredAssociationLocalModel(
+              associationBusinessId: businessId,
+              answeredAt: old.answeredAt,
+            ),
+          );
+        } else {
+          log('[DATA UPDATE] Association with business ID $businessId no longer exists');
+        }
       }
-    }
 
-    _answeredBox.putMany(restoredAnswered);
+      _answeredBox.putMany(restoredAnswered);
+    });
+
+    await _versionManager.setCurrentVersion(
+      DatabaseVersionManager.CURRENT_DATA_VERSION,
+    );
+    await _versionManager.setSeededLanguage(_prefsService.language);
 
     log('[DATA UPDATE] Update completed successfully');
   }
 
-  Future<void> _loadAndSeedData() async {
+  Future<_SeedData> _loadSeedData([String? languageOverride]) async {
     log('[SEED] Loading JSON');
 
-    final language = _prefsService.language;
+    final language = languageOverride ?? _prefsService.language;
     final jsonPath = _getJsonPathForLanguage(language);
 
     log('[SEED] Using language: $language, path: $jsonPath');
@@ -120,48 +135,53 @@ class SeedService {
     final jsonString = await rootBundle.loadString(jsonPath);
     final data = json.decode(jsonString);
 
-    // ---------------- CATEGORIES ----------------
+    return _SeedData(
+      categories: (data['categories'] as List<dynamic>)
+          .map(
+            (cat) => CategoryLocalModel(
+              businessId: cat['id'] as int,
+              name: cat['name'] as String,
+              photo: cat['photo'] as String?,
+            ),
+          )
+          .toList(),
+      associations: (data['associations'] as List<dynamic>)
+          .map(
+            (assoc) => AssociationLocalModel(
+              businessId: assoc['id'] as int,
+              name: assoc['name'] as String,
+              description: assoc['description'] as String?,
+              categoryId: assoc['categoryId'] as int,
+            ),
+          )
+          .toList(),
+    );
+  }
+
+  void _upsertSeedData(_SeedData seedData) {
     final existingCategories = {
-      for (final c in _categoryBox.getAll()) c.businessId: c,
+      for (final c in _categoryBox.getAll()) c.businessId: c.objectBoxId,
     };
-
-    for (final cat in data['categories']) {
-      final model = CategoryLocalModel(
-        businessId: cat['id'],
-        name: cat['name'],
-        photo: cat['photo'],
-      );
-
-      final existing = existingCategories[model.businessId];
-      if (existing != null) {
-        model.objectBoxId = existing.objectBoxId;
-      }
-
-      _categoryBox.put(model);
-    }
-
-    // ---------------- ASSOCIATIONS ----------------
     final existingAssociations = {
-      for (final a in _associationBox.getAll()) a.businessId: a,
+      for (final a in _associationBox.getAll()) a.businessId: a.objectBoxId,
     };
 
-    for (final assoc in data['associations']) {
-      final model = AssociationLocalModel(
-        businessId: assoc['id'],
-        name: assoc['name'],
-        description: assoc['description'],
-        categoryId: assoc['categoryId'],
-      );
-
-      final existing = existingAssociations[model.businessId];
-      if (existing != null) {
-        model.objectBoxId = existing.objectBoxId;
-      }
-
-      _associationBox.put(model);
+    for (final category in seedData.categories) {
+      category.objectBoxId = existingCategories[category.businessId] ?? 0;
     }
 
-    log('[SEED] Done');
+    for (final association in seedData.associations) {
+      association.objectBoxId =
+          existingAssociations[association.businessId] ?? 0;
+    }
+
+    _categoryBox.putMany(seedData.categories);
+    _associationBox.putMany(seedData.associations);
+
+    log(
+      '[SEED] Upserted ${seedData.categories.length} categories and '
+      '${seedData.associations.length} associations',
+    );
   }
 
   String _getJsonPathForLanguage(String language) {
@@ -171,9 +191,33 @@ class SeedService {
       case 'en':
         return Assets.data.associationsSeedEn;
       case 'sr':
-      default:
         return Assets.data.associationsSeedSr;
+      default:
+        return Assets.data.associationsSeedEn;
     }
+  }
+
+  Future<void> reseedForLanguageChange({String? language}) async {
+    final nextLanguage = language ?? _prefsService.language;
+    log('[LANGUAGE CHANGE] Reseeding database for language: $nextLanguage');
+
+    final seedData = await _loadSeedData(nextLanguage);
+
+    // Language seed files do not share stable business IDs, so replace
+    // the localized content completely to avoid stale or duplicate rows.
+    _replaceSeedData(seedData, clearAnswered: true);
+
+    if (_prefsService.language != nextLanguage) {
+      await _prefsService.setLanguage(nextLanguage);
+    }
+
+    await _versionManager.setSeededLanguage(nextLanguage);
+    await _versionManager.setCurrentVersion(
+      DatabaseVersionManager.CURRENT_DATA_VERSION,
+    );
+    await _versionManager.markDatabaseSeeded();
+
+    log('[LANGUAGE CHANGE] Reseed completed');
   }
 
   Future<void> resetDatabase() async {
@@ -185,17 +229,32 @@ class SeedService {
     log('[RESET] Complete');
   }
 
-  Future<void> resetCategories() async {
-    log('[RESET] Resetting category box');
-    _categoryBox.removeAll();
-    await _versionManager.resetAllFlags();
-    log('[RESET] Complete');
-  }
+  void _replaceSeedData(_SeedData seedData, {required bool clearAnswered}) {
+    _store.runInTransaction(TxMode.write, () {
+      _categoryBox.removeAll();
+      _associationBox.removeAll();
 
-  Future<void> resetAssociations() async {
-    log('[RESET] Resetting association box');
-    _associationBox.removeAll();
-    await _versionManager.resetAllFlags();
-    log('[RESET] Complete');
+      if (clearAnswered) {
+        _answeredBox.removeAll();
+      }
+
+      _categoryBox.putMany(seedData.categories);
+      _associationBox.putMany(seedData.associations);
+    });
+
+    log(
+      '[SEED] Replaced data with ${seedData.categories.length} categories and '
+      '${seedData.associations.length} associations',
+    );
   }
+}
+
+class _SeedData {
+  final List<CategoryLocalModel> categories;
+  final List<AssociationLocalModel> associations;
+
+  const _SeedData({
+    required this.categories,
+    required this.associations,
+  });
 }

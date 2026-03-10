@@ -70,3 +70,5 @@ app.*.map.json
 **/linux/flutter/generated_plugins.cmake
 
 assets/data/*
+!assets/data/.gitkeep
+!assets/data/*.json

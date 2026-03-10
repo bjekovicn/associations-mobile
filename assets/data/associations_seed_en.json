@@ -1,0 +1,1241 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "History",
+      "photo": "assets/images/categories/istorija.png"
+    },
+    {
+      "id": 2,
+      "name": "Objects",
+      "photo": "assets/images/categories/predmeti.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Geography",
+      "photo": "assets/images/categories/geografija.jpg"
+    },
+    {
+      "id": 4,
+      "name": "Food and Drinks",
+      "photo": "assets/images/categories/hrana.jpg"
+    },
+    {
+      "id": 5,
+      "name": "Motors and Automobiles",
+      "photo": "assets/images/categories/automoto.png"
+    },
+    {
+      "id": 6,
+      "name": "Football",
+      "photo": "assets/images/categories/fudbal.jpg"
+    },
+    {
+      "id": 7,
+      "name": "Plants",
+      "photo": "assets/images/categories/biljke.jpg"
+    },
+    {
+      "id": 8,
+      "name": "Animals",
+      "photo": "assets/images/categories/zivotinje.jpg"
+    },
+    {
+      "id": 9,
+      "name": "Music",
+      "photo": "assets/images/categories/instrumenti.jpg"
+    },
+    {
+      "id": 10,
+      "name": "Basketball",
+      "photo": "assets/images/categories/kosarka.png"
+    },
+    {
+      "id": 11,
+      "name": "Tennis",
+      "photo": "assets/images/categories/tenis.png"
+    },
+    {
+      "id": 12,
+      "name": "Medicine and Pharmacy",
+      "photo": "assets/images/categories/farmacija.png"
+    },
+    {
+      "id": 13,
+      "name": "Professions",
+      "photo": "assets/images/categories/zanimanja.png"
+    },
+    {
+      "id": 14,
+      "name": "Literature",
+      "photo": "assets/images/categories/knjizevnost.jpg"
+    },
+    {
+      "id": 15,
+      "name": "Martial Arts",
+      "photo": "assets/images/categories/borilacki.png"
+    },
+    {
+      "id": 16,
+      "name": "Brands and Companies",
+      "photo": "assets/images/categories/brands.png"
+    },
+    {
+      "id": 17,
+      "name": "Motorsport",
+      "photo": "assets/images/categories/moto.png"
+    },
+    {
+      "id": 18,
+      "name": "IT",
+      "photo": "assets/images/categories/it.png"
+    },
+    {
+      "id": 19,
+      "name": "Landmarks",
+      "photo": "assets/images/categories/gradjevine.png"
+    }
+  ],
+  "associations": [
+    {
+      "id": 1,
+      "name": "World War II",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 2,
+      "name": "Roman Empire",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 3,
+      "name": "Renaissance",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 4,
+      "name": "French Revolution",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 5,
+      "name": "Ancient Egypt",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 6,
+      "name": "Industrial Revolution",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 7,
+      "name": "Cold War",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 8,
+      "name": "Viking Age",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 9,
+      "name": "American Revolution",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 10,
+      "name": "Medieval Period",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 11,
+      "name": "Chair",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 12,
+      "name": "Table",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 13,
+      "name": "Lamp",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 14,
+      "name": "Mirror",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 15,
+      "name": "Key",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 16,
+      "name": "Umbrella",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 17,
+      "name": "Clock",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 18,
+      "name": "Pencil",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 19,
+      "name": "Scissors",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 20,
+      "name": "Hammer",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 21,
+      "name": "Himalayas",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 22,
+      "name": "Amazon River",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 23,
+      "name": "Sahara Desert",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 24,
+      "name": "Pacific Ocean",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 25,
+      "name": "Mount Everest",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 26,
+      "name": "Great Barrier Reef",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 27,
+      "name": "Nile River",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 28,
+      "name": "Antarctica",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 29,
+      "name": "Mediterranean Sea",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 30,
+      "name": "Grand Canyon",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 31,
+      "name": "Pizza",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 32,
+      "name": "Coffee",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 33,
+      "name": "Chocolate",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 34,
+      "name": "Sushi",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 35,
+      "name": "Pasta",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 36,
+      "name": "Croissant",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 37,
+      "name": "Tacos",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 38,
+      "name": "Ice Cream",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 39,
+      "name": "Green Tea",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 40,
+      "name": "Hamburger",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 41,
+      "name": "Mercedes-Benz",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 42,
+      "name": "Ferrari",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 43,
+      "name": "Porsche",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 44,
+      "name": "BMW",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 45,
+      "name": "Volkswagen",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 46,
+      "name": "Tesla",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 47,
+      "name": "Toyota",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 48,
+      "name": "Lamborghini",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 49,
+      "name": "Audi",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 50,
+      "name": "Ford Mustang",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 51,
+      "name": "World Cup",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 52,
+      "name": "Lionel Messi",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 53,
+      "name": "Cristiano Ronaldo",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 54,
+      "name": "Champions League",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 55,
+      "name": "Manchester United",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 56,
+      "name": "Barcelona",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 57,
+      "name": "Premier League",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 58,
+      "name": "Pele",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 59,
+      "name": "Diego Maradona",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 60,
+      "name": "Real Madrid",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 61,
+      "name": "Rose",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 62,
+      "name": "Oak",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 63,
+      "name": "Cactus",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 64,
+      "name": "Tulip",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 65,
+      "name": "Sunflower",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 66,
+      "name": "Bamboo",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 67,
+      "name": "Orchid",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 68,
+      "name": "Maple",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 69,
+      "name": "Lavender",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 70,
+      "name": "Pine",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 71,
+      "name": "Lion",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 72,
+      "name": "Elephant",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 73,
+      "name": "Dolphin",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 74,
+      "name": "Eagle",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 75,
+      "name": "Penguin",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 76,
+      "name": "Whale",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 77,
+      "name": "Tiger",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 78,
+      "name": "Panda",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 79,
+      "name": "Wolf",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 80,
+      "name": "Cheetah",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 81,
+      "name": "Beethoven",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 82,
+      "name": "Mozart",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 83,
+      "name": "Piano",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 84,
+      "name": "Guitar",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 85,
+      "name": "Jazz",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 86,
+      "name": "Rock and Roll",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 87,
+      "name": "Violin",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 88,
+      "name": "Opera",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 89,
+      "name": "Symphony",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 90,
+      "name": "Drums",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 91,
+      "name": "Michael Jordan",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 92,
+      "name": "NBA",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 93,
+      "name": "LeBron James",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 94,
+      "name": "Slam Dunk",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 95,
+      "name": "Chicago Bulls",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 96,
+      "name": "Kobe Bryant",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 97,
+      "name": "Stephen Curry",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 98,
+      "name": "Los Angeles Lakers",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 99,
+      "name": "Three-pointer",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 100,
+      "name": "March Madness",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 101,
+      "name": "Roger Federer",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 102,
+      "name": "Wimbledon",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 103,
+      "name": "Rafael Nadal",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 104,
+      "name": "Novak Djokovic",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 105,
+      "name": "Grand Slam",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 106,
+      "name": "Roland Garros",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 107,
+      "name": "Serena Williams",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 108,
+      "name": "Australian Open",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 109,
+      "name": "US Open",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 110,
+      "name": "Ace",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 111,
+      "name": "Antibiotics",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 112,
+      "name": "Aspirin",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 113,
+      "name": "Vaccine",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 114,
+      "name": "Stethoscope",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 115,
+      "name": "X-ray",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 116,
+      "name": "Surgery",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 117,
+      "name": "Penicillin",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 118,
+      "name": "Blood Pressure",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 119,
+      "name": "Insulin",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 120,
+      "name": "MRI",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 121,
+      "name": "Doctor",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 122,
+      "name": "Teacher",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 123,
+      "name": "Engineer",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 124,
+      "name": "Chef",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 125,
+      "name": "Pilot",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 126,
+      "name": "Firefighter",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 127,
+      "name": "Architect",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 128,
+      "name": "Journalist",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 129,
+      "name": "Scientist",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 130,
+      "name": "Lawyer",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 131,
+      "name": "Shakespeare",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 132,
+      "name": "Hamlet",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 133,
+      "name": "Harry Potter",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 134,
+      "name": "Lord of the Rings",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 135,
+      "name": "Romeo and Juliet",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 136,
+      "name": "Don Quixote",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 137,
+      "name": "Charles Dickens",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 138,
+      "name": "Mark Twain",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 139,
+      "name": "Edgar Allan Poe",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 140,
+      "name": "Jane Austen",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 141,
+      "name": "Karate",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 142,
+      "name": "Judo",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 143,
+      "name": "Boxing",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 144,
+      "name": "Taekwondo",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 145,
+      "name": "MMA",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 146,
+      "name": "Kung Fu",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 147,
+      "name": "Brazilian Jiu-Jitsu",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 148,
+      "name": "Muay Thai",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 149,
+      "name": "Wrestling",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 150,
+      "name": "Aikido",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 151,
+      "name": "Apple",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 152,
+      "name": "Coca-Cola",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 153,
+      "name": "Nike",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 154,
+      "name": "Samsung",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 155,
+      "name": "McDonald's",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 156,
+      "name": "Google",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 157,
+      "name": "Amazon",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 158,
+      "name": "Microsoft",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 159,
+      "name": "Adidas",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 160,
+      "name": "Netflix",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 161,
+      "name": "Formula 1",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 162,
+      "name": "MotoGP",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 163,
+      "name": "Lewis Hamilton",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 164,
+      "name": "NASCAR",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 165,
+      "name": "Monaco Grand Prix",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 166,
+      "name": "Valentino Rossi",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 167,
+      "name": "Le Mans",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 168,
+      "name": "Max Verstappen",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 169,
+      "name": "Ayrton Senna",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 170,
+      "name": "Indianapolis 500",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 171,
+      "name": "Artificial Intelligence",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 172,
+      "name": "Python",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 173,
+      "name": "Java",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 174,
+      "name": "Cloud Computing",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 175,
+      "name": "Cybersecurity",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 176,
+      "name": "Machine Learning",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 177,
+      "name": "Blockchain",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 178,
+      "name": "Internet of Things",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 179,
+      "name": "Virtual Reality",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 180,
+      "name": "Software Engineering",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 181,
+      "name": "Eiffel Tower",
+      "description": null,
+      "categoryId": 19
+    },
+    {
+      "id": 182,
+      "name": "Colosseum",
+      "description": null,
+      "categoryId": 19
+    },
+    {
+      "id": 183,
+      "name": "Statue of Liberty",
+      "description": null,
+      "categoryId": 19
+    },
+    {
+      "id": 184,
+      "name": "Great Wall of China",
+      "description": null,
+      "categoryId": 19
+    },
+    {
+      "id": 185,
+      "name": "Taj Mahal",
+      "description": null,
+      "categoryId": 19
+    },
+    {
+      "id": 186,
+      "name": "Big Ben",
+      "description": null,
+      "categoryId": 19
+    },
+    {
+      "id": 187,
+      "name": "Machu Picchu",
+      "description": null,
+      "categoryId": 19
+    },
+    {
+      "id": 188,
+      "name": "Sydney Opera House",
+      "description": null,
+      "categoryId": 19
+    },
+    {
+      "id": 189,
+      "name": "Pyramids of Giza",
+      "description": null,
+      "categoryId": 19
+    },
+    {
+      "id": 190,
+      "name": "Stonehenge",
+      "description": null,
+      "categoryId": 19
+    }
+  ]
+}

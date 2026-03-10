@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '/core/gen/assets.gen.dart';
 import '/ui/shared/common_switch.dart';
+import '/ui/shared/data_loading_screen.dart';
 import '/ui/shared/common_button.dart';
 import '/core/extensions/extensions.dart';
 import '/core/config/dependencies_config.dart';
@@ -39,13 +40,17 @@ class _SettingsBodyState extends State<_SettingsBody> {
 
   Future<void> _onLanguageChanged(String? value) async {
     if (value == null) return;
+    if (value == getIt<SharedPreferencesService>().language) return;
+
     setState(() => _isLoading = true);
-    await getIt<SharedPreferencesService>().setLanguage(value);
-    // Učitaj podatke iz odgovarajućeg fajla i zameni u bazi
-    await getIt<SeedService>().resetAssociations();
-    await getIt<SeedService>().resetCategories();
-    await getIt<SeedService>().initializeDatabase();
-    setState(() => _isLoading = false);
+
+    try {
+      await getIt<SeedService>().reseedForLanguageChange(language: value);
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
   }
 
   @override
@@ -167,11 +172,8 @@ class _SettingsBodyState extends State<_SettingsBody> {
           ),
         ),
         if (_isLoading)
-          Container(
-            color: Colors.black.withOpacity(0.3),
-            child: Center(
-              child: CircularProgressIndicator(),
-            ),
+          Positioned.fill(
+            child: const DataLoadingScreen(),
           ),
       ],
     );

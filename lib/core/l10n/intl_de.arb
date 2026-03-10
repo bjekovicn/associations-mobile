@@ -44,5 +44,8 @@
   "errorOccurred": "Ein Fehler ist aufgetreten!",
   "selectGameTime": "Wählen Sie die Spieldauer",
   "errorInAssociation": "Falls Sie einen Fehler im Namen der Assoziation oder einer unangemessenen Kategorie bemerkt haben, melden Sie ihn durch Drücken der Schaltfläche 'Melden'.",
-  "noDataFound": "Keine Daten gefunden..."
+  "noDataFound": "Keine Daten gefunden...",
+  "loadingDataTitle": "Bitte warten",
+  "loadingDataMessage": "Wir laden alle Assoziationen und Kategorien. Bitte haben Sie Geduld.",
+  "loadingDataDuration": "Dies kann bis zu einer Minute dauern."
 }

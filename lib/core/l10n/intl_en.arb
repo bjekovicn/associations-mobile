@@ -44,5 +44,8 @@
   "errorOccurred": "Error Occurred!",
   "selectGameTime": "Select game duration",
   "errorInAssociation": "If you notice an error in the name of an association or perhaps an inappropriate category, report it by clicking the 'Report' button.",
-  "noDataFound": "No data found..."
+  "noDataFound": "No data found...",
+  "loadingDataTitle": "Please wait",
+  "loadingDataMessage": "We are loading all associations and categories. Please be patient.",
+  "loadingDataDuration": "This may take up to a minute."
 }

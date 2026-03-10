@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '/core/gen/assets.gen.dart';
 import '/ui/shared/common_error.dart';
 import '/ui/shared/common_button.dart';
+import '/ui/shared/common_loading.dart';
 import '/ui/home/state/home_bloc.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/core/config/game_config.dart';
@@ -83,9 +84,13 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     IconButton(
-                      onPressed: () => context.nav.push(
-                        MaterialPageRoute(builder: (_) => SettingsScreen()),
-                      ),
+                      onPressed: () async {
+                        await context.nav.push(
+                          MaterialPageRoute(builder: (_) => SettingsScreen()),
+                        );
+                        if (!context.mounted) return;
+                        context.read<HomeBloc>().add(FetchCategories());
+                      },
                       icon: Icon(
                         size: 28,
                         Icons.settings,
@@ -109,8 +114,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 //
                 BlocBuilder<HomeBloc, HomeState>(
                   builder: (_, state) {
-                    if (state is CategoryLoading) {
-                      return SizedBox();
+                    if (state is CategoryInitial || state is CategoryLoading) {
+                      return const SizedBox(
+                        height: 180,
+                        child: CommonLoading(),
+                      );
                     }
                     if (state is CategoryError) {
                       return CommonError(failure: state.failure);

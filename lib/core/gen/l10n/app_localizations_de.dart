@@ -156,4 +156,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noDataFound => 'Keine Daten gefunden...';
+
+  @override
+  String get loadingDataTitle => 'Bitte warten';
+
+  @override
+  String get loadingDataMessage =>
+      'Wir laden alle Assoziationen und Kategorien. Bitte haben Sie Geduld.';
+
+  @override
+  String get loadingDataDuration => 'Dies kann bis zu einer Minute dauern.';
 }

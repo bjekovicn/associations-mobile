@@ -6,9 +6,10 @@ class DatabaseVersionManager {
   final SharedPreferences _prefs;
 
   // ignore: constant_identifier_names
-  static const int CURRENT_DATA_VERSION = 1;
+  static const int CURRENT_DATA_VERSION = 2;
   static const String _keyDataVersion = 'data_version';
   static const String _keyDatabaseSeeded = 'database_seeded';
+  static const String _keySeededLanguage = 'seeded_language';
 
   DatabaseVersionManager(this._prefs);
 
@@ -28,6 +29,19 @@ class DatabaseVersionManager {
     await _prefs.setBool(_keyDatabaseSeeded, true);
   }
 
+  String? getSeededLanguage() {
+    return _prefs.getString(_keySeededLanguage);
+  }
+
+  Future<void> setSeededLanguage(String language) async {
+    await _prefs.setString(_keySeededLanguage, language);
+  }
+
+  bool needsLanguageReseed(String currentLanguage) {
+    final seeded = getSeededLanguage();
+    return seeded != null && seeded != currentLanguage;
+  }
+
   bool needsDataUpdate() {
     return getCurrentVersion() < CURRENT_DATA_VERSION;
   }
@@ -35,5 +49,6 @@ class DatabaseVersionManager {
   Future<void> resetAllFlags() async {
     await _prefs.remove(_keyDataVersion);
     await _prefs.remove(_keyDatabaseSeeded);
+    await _prefs.remove(_keySeededLanguage);
   }
 }

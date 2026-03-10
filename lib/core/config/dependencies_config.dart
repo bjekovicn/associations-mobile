@@ -39,8 +39,14 @@ Future<void> configureDependencies() async {
   await prefsService.init();
   log('[CONFIG] SharedPreferences initialized');
 
+  log('[CONFIG] Configuration completed (database will load on startup)');
+}
+
+/// Initializes the database (seed). Call this after the app is running
+/// so the loading screen can be displayed during the potentially long operation.
+Future<void> initializeDatabase() async {
+  log('[CONFIG] Starting database initialization');
   final seedService = getIt<SeedService>();
   await seedService.initializeDatabase();
-
-  log('[CONFIG] Configuration completed');
+  log('[CONFIG] Database initialization completed');
 }

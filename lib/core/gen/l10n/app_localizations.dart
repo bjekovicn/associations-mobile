@@ -369,6 +369,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No data found...'**
   String get noDataFound;
+
+  /// No description provided for @loadingDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait'**
+  String get loadingDataTitle;
+
+  /// No description provided for @loadingDataMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We are loading all associations and categories. Please be patient.'**
+  String get loadingDataMessage;
+
+  /// No description provided for @loadingDataDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'This may take up to a minute.'**
+  String get loadingDataDuration;
 }
 
 class _AppLocalizationsDelegate

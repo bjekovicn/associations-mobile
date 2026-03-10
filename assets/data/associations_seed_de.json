@@ -1,0 +1,671 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "Geschichte",
+      "photo": "assets/images/categories/istorija.png"
+    },
+    {
+      "id": 2,
+      "name": "Gegenstände",
+      "photo": "assets/images/categories/predmeti.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Geografie",
+      "photo": "assets/images/categories/geografija.jpg"
+    },
+    {
+      "id": 4,
+      "name": "Essen und Trinken",
+      "photo": "assets/images/categories/hrana.jpg"
+    },
+    {
+      "id": 5,
+      "name": "Motoren und Autos",
+      "photo": "assets/images/categories/automoto.png"
+    },
+    {
+      "id": 6,
+      "name": "Fußball",
+      "photo": "assets/images/categories/fudbal.jpg"
+    },
+    {
+      "id": 7,
+      "name": "Pflanzen",
+      "photo": "assets/images/categories/biljke.jpg"
+    },
+    {
+      "id": 8,
+      "name": "Tiere",
+      "photo": "assets/images/categories/zivotinje.jpg"
+    },
+    {
+      "id": 9,
+      "name": "Musik",
+      "photo": "assets/images/categories/instrumenti.jpg"
+    },
+    {
+      "id": 10,
+      "name": "Basketball",
+      "photo": "assets/images/categories/kosarka.png"
+    },
+    {
+      "id": 11,
+      "name": "Tennis",
+      "photo": "assets/images/categories/tenis.png"
+    },
+    {
+      "id": 12,
+      "name": "Medizin und Pharmazie",
+      "photo": "assets/images/categories/farmacija.png"
+    },
+    {
+      "id": 13,
+      "name": "Berufe",
+      "photo": "assets/images/categories/zanimanja.png"
+    },
+    {
+      "id": 14,
+      "name": "Literatur",
+      "photo": "assets/images/categories/knjizevnost.jpg"
+    },
+    {
+      "id": 15,
+      "name": "Kampfsportarten",
+      "photo": "assets/images/categories/borilacki.png"
+    },
+    {
+      "id": 16,
+      "name": "Marken und Unternehmen",
+      "photo": "assets/images/categories/brands.png"
+    },
+    {
+      "id": 17,
+      "name": "Motorsport",
+      "photo": "assets/images/categories/moto.png"
+    },
+    {
+      "id": 18,
+      "name": "IT",
+      "photo": "assets/images/categories/it.png"
+    },
+    {
+      "id": 19,
+      "name": "Sehenswürdigkeiten",
+      "photo": "assets/images/categories/gradjevine.png"
+    }
+  ],
+  "associations": [
+    {
+      "id": 1,
+      "name": "Zweiter Weltkrieg",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 2,
+      "name": "Römisches Reich",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 3,
+      "name": "Renaissance",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 4,
+      "name": "Französische Revolution",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 5,
+      "name": "Berliner Mauer",
+      "description": null,
+      "categoryId": 1
+    },
+    {
+      "id": 6,
+      "name": "Stuhl",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 7,
+      "name": "Tisch",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 8,
+      "name": "Lampe",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 9,
+      "name": "Spiegel",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 10,
+      "name": "Schlüssel",
+      "description": null,
+      "categoryId": 2
+    },
+    {
+      "id": 11,
+      "name": "Deutschland",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 12,
+      "name": "Himalaya",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 13,
+      "name": "Amazonas",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 14,
+      "name": "Sahara",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 15,
+      "name": "Pazifischer Ozean",
+      "description": null,
+      "categoryId": 3
+    },
+    {
+      "id": 16,
+      "name": "Pizza",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 17,
+      "name": "Kaffee",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 18,
+      "name": "Schokolade",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 19,
+      "name": "Bier",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 20,
+      "name": "Pasta",
+      "description": null,
+      "categoryId": 4
+    },
+    {
+      "id": 21,
+      "name": "Mercedes-Benz",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 22,
+      "name": "Ferrari",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 23,
+      "name": "Porsche",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 24,
+      "name": "BMW",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 25,
+      "name": "Volkswagen",
+      "description": null,
+      "categoryId": 5
+    },
+    {
+      "id": 26,
+      "name": "Bayern München",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 27,
+      "name": "Weltmeisterschaft",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 28,
+      "name": "Lionel Messi",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 29,
+      "name": "Cristiano Ronaldo",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 30,
+      "name": "Champions League",
+      "description": null,
+      "categoryId": 6
+    },
+    {
+      "id": 31,
+      "name": "Rose",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 32,
+      "name": "Eiche",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 33,
+      "name": "Kaktus",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 34,
+      "name": "Tulpe",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 35,
+      "name": "Farn",
+      "description": null,
+      "categoryId": 7
+    },
+    {
+      "id": 36,
+      "name": "Löwe",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 37,
+      "name": "Elefant",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 38,
+      "name": "Delfin",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 39,
+      "name": "Adler",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 40,
+      "name": "Pinguin",
+      "description": null,
+      "categoryId": 8
+    },
+    {
+      "id": 41,
+      "name": "Beethoven",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 42,
+      "name": "Mozart",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 43,
+      "name": "Klavier",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 44,
+      "name": "Gitarre",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 45,
+      "name": "Jazz",
+      "description": null,
+      "categoryId": 9
+    },
+    {
+      "id": 46,
+      "name": "Michael Jordan",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 47,
+      "name": "NBA",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 48,
+      "name": "LeBron James",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 49,
+      "name": "Slam Dunk",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 50,
+      "name": "Chicago Bulls",
+      "description": null,
+      "categoryId": 10
+    },
+    {
+      "id": 51,
+      "name": "Roger Federer",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 52,
+      "name": "Wimbledon",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 53,
+      "name": "Rafael Nadal",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 54,
+      "name": "Novak Đoković",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 55,
+      "name": "Grand Slam",
+      "description": null,
+      "categoryId": 11
+    },
+    {
+      "id": 56,
+      "name": "Antibiotika",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 57,
+      "name": "Aspirin",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 58,
+      "name": "Impfstoff",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 59,
+      "name": "Stethoskop",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 60,
+      "name": "Röntgen",
+      "description": null,
+      "categoryId": 12
+    },
+    {
+      "id": 61,
+      "name": "Arzt",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 62,
+      "name": "Lehrer",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 63,
+      "name": "Ingenieur",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 64,
+      "name": "Koch",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 65,
+      "name": "Pilot",
+      "description": null,
+      "categoryId": 13
+    },
+    {
+      "id": 66,
+      "name": "Goethe",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 67,
+      "name": "Shakespeare",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 68,
+      "name": "Kafka",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 69,
+      "name": "Hamlet",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 70,
+      "name": "Faust",
+      "description": null,
+      "categoryId": 14
+    },
+    {
+      "id": 71,
+      "name": "Karate",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 72,
+      "name": "Judo",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 73,
+      "name": "Boxen",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 74,
+      "name": "Taekwondo",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 75,
+      "name": "MMA",
+      "description": null,
+      "categoryId": 15
+    },
+    {
+      "id": 76,
+      "name": "Apple",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 77,
+      "name": "Coca-Cola",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 78,
+      "name": "Nike",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 79,
+      "name": "Samsung",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 80,
+      "name": "McDonald's",
+      "description": null,
+      "categoryId": 16
+    },
+    {
+      "id": 81,
+      "name": "Formel 1",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 82,
+      "name": "MotoGP",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 83,
+      "name": "Lewis Hamilton",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 84,
+      "name": "Valentino Rossi",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 85,
+      "name": "Nürburgring",
+      "description": null,
+      "categoryId": 17
+    },
+    {
+      "id": 86,
+      "name": "Künstliche Intelligenz",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 87,
+      "name": "Python",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 88,
+      "name": "Java",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 89,
+      "name": "Cloud Computing",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 90,
+      "name": "Cybersicherheit",
+      "description": null,
+      "categoryId": 18
+    },
+    {
+      "id": 91,
+      "name": "Eiffelturm",
+      "description": null,
+      "categoryId": 19
+    },
+    {
+      "id": 92,
+      "name": "Kolosseum",
+      "description": null,
+      "categoryId": 19
+    },
+    {
+      "id": 93,
+      "name": "Freiheitsstatue",
+      "description": null,
+      "categoryId": 19
+    },
+    {
+      "id": 94,
+      "name": "Große Mauer",
+      "description": null,
+      "categoryId": 19
+    },
+    {
+      "id": 95,
+      "name": "Taj Mahal",
+      "description": null,
+      "categoryId": 19
+    }
+  ]
+}
