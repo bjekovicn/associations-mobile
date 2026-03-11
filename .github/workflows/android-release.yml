@@ -1,0 +1,153 @@
+name: Android Release Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: "Optional Android versionCode override"
+        required: false
+        type: string
+      run_checks:
+        description: "Run analyze and tests before release build"
+        required: true
+        default: true
+        type: boolean
+      deploy_to_play:
+        description: "Upload the generated AAB to Google Play"
+        required: true
+        default: false
+        type: boolean
+      play_track:
+        description: "Google Play track"
+        required: false
+        default: internal
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+
+permissions:
+  contents: read
+
+jobs:
+  build-android-release:
+    runs-on: ubuntu-latest
+    env:
+      BUILD_NUMBER_OFFSET: ${{ vars.ANDROID_BUILD_NUMBER_OFFSET || '0' }}
+      FLUTTER_ENV_B64: ${{ secrets.FLUTTER_ENV_B64 }}
+      FIREBASE_OPTIONS_DART_B64: ${{ secrets.FIREBASE_OPTIONS_DART_B64 }}
+      GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+      ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+      GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64 }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Resolve build number
+        id: build_meta
+        shell: bash
+        run: |
+          if [ -n "${{ github.event.inputs.build_number }}" ]; then
+            BUILD_NUMBER="${{ github.event.inputs.build_number }}"
+          else
+            BUILD_NUMBER=$((GITHUB_RUN_NUMBER + BUILD_NUMBER_OFFSET))
+          fi
+          echo "build_number=$BUILD_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "Using build number: $BUILD_NUMBER"
+
+      - name: Validate required secrets
+        shell: bash
+        run: |
+          required_vars=(
+            FLUTTER_ENV_B64
+            FIREBASE_OPTIONS_DART_B64
+            GOOGLE_SERVICES_JSON_B64
+            ANDROID_KEYSTORE_B64
+            ANDROID_KEY_ALIAS
+            ANDROID_KEY_PASSWORD
+            ANDROID_STORE_PASSWORD
+          )
+          for required_var in "${required_vars[@]}"; do
+            if [ -z "${!required_var}" ]; then
+              echo "Missing required secret or variable: $required_var"
+              exit 1
+            fi
+          done
+
+      - name: Restore release files
+        shell: bash
+        run: |
+          echo "$FLUTTER_ENV_B64" | base64 --decode > .env
+          mkdir -p lib android/app
+          echo "$FIREBASE_OPTIONS_DART_B64" | base64 --decode > lib/firebase_options.dart
+          echo "$GOOGLE_SERVICES_JSON_B64" | base64 --decode > android/app/google-services.json
+          echo "$ANDROID_KEYSTORE_B64" | base64 --decode > android/app/upload-keystore.jks
+          cat > android/key.properties <<EOF
+          storePassword=$ANDROID_STORE_PASSWORD
+          keyPassword=$ANDROID_KEY_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          storeFile=app/upload-keystore.jks
+          EOF
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run code generation
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Analyze project
+        if: ${{ github.event.inputs.run_checks == 'true' }}
+        run: flutter analyze
+
+      - name: Run tests
+        if: ${{ github.event.inputs.run_checks == 'true' }}
+        run: flutter test
+
+      - name: Build release app bundle
+        run: >
+          flutter build appbundle --release
+          --build-number=${{ steps.build_meta.outputs.build_number }}
+
+      - name: Upload app bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-${{ steps.build_meta.outputs.build_number }}
+          path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+      - name: Restore Google Play credentials
+        if: ${{ github.event.inputs.deploy_to_play == 'true' }}
+        shell: bash
+        run: |
+          if [ -z "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64" ]; then
+            echo "Missing required secret: GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64"
+            exit 1
+          fi
+          echo "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64" | base64 --decode > android/play-service-account.json
+
+      - name: Upload to Google Play
+        if: ${{ github.event.inputs.deploy_to_play == 'true' }}
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: android/play-service-account.json
+          packageName: com.nb.associations
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          track: ${{ github.event.inputs.play_track }}
+          status: completed
