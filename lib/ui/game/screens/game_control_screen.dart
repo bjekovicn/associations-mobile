@@ -18,7 +18,6 @@ import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
 import '/core/extensions/extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '/ui/game/widgets/game_actions_switch.dart';
 import '../widgets/split_game_screen_overlay.dart';
 import '/core/storage/shared_preferences_module.dart';
 import '/ui/game/widgets/full_game_screen_overlay.dart';
@@ -123,10 +122,6 @@ class _GestureScreenState extends State<GameControlScreen> {
                   child: widget.child,
                 ),
               ),
-              GameActionsSwitch(
-                onChanged: _handleSwitch,
-                value: _isTiltUsed,
-              ),
             ],
           ),
         ),
@@ -162,20 +157,6 @@ class _GestureScreenState extends State<GameControlScreen> {
           ),
         );
     }
-  }
-
-  void _handleSwitch(bool value) {
-    setState(() {
-      _isTiltUsed = value;
-      getIt<SharedPreferencesService>().setTilt(value);
-      if (!_isTiltUsed) {
-        _tiltSubscription?.cancel();
-      }
-
-      if (_isTiltUsed) {
-        _tiltSubscription = accelerometerEventStream().listen(_handleTilt);
-      }
-    });
   }
 
   void _handleTap(TapDownDetails details) {

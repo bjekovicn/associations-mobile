@@ -37,7 +37,7 @@ class SharedPreferencesService {
       await _prefs.setString('uuid', const Uuid().v4());
     }
     if (!_prefs.containsKey('tilt')) {
-      await _prefs.setBool('tilt', true);
+      await _prefs.setBool('tilt', false);
     }
 
     if (!_prefs.containsKey('sound')) {
