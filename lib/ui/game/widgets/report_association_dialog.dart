@@ -24,6 +24,8 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
   final _controller = TextEditingController();
   static const _maxLength = 100;
 
+  String get _trimmedComment => _controller.text.trim();
+
   @override
   void dispose() {
     _controller.dispose();
@@ -63,7 +65,7 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
         ValueListenableBuilder<TextEditingValue>(
           valueListenable: _controller,
           builder: (context, value, _) {
-            final isEmpty = value.text.isEmpty;
+            final isEmpty = value.text.trim().isEmpty;
             return CommonButton(
               onPressed: isEmpty ? null : _submit,
               disabled: isEmpty,
@@ -76,13 +78,14 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
   }
 
   void _submit() async {
-    if (_controller.text.isEmpty) return;
+    final trimmedComment = _trimmedComment;
+    if (trimmedComment.isEmpty) return;
 
     final bloc = context.read<GameBloc>();
     final result = await bloc.addAssociationReport(
       widget.association,
       widget.association.category,
-      _controller.text,
+      trimmedComment,
     );
 
     result.fold(

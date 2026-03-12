@@ -19,6 +19,8 @@ class _RateGameDialogState extends State<RateGameDialog> {
   bool _showCommentInput = false;
   final TextEditingController _commentController = TextEditingController();
 
+  String get _trimmedComment => _commentController.text.trim();
+
   @override
   void dispose() {
     _commentController.dispose();
@@ -31,10 +33,12 @@ class _RateGameDialogState extends State<RateGameDialog> {
       return;
     }
 
+    if (_showCommentInput && _trimmedComment.isEmpty) return;
+
     context.nav.pop(
       RatingResult(
         rating: _selectedStars,
-        comment: _commentController.text.trim(),
+        comment: _trimmedComment,
       ),
     );
   }
@@ -79,22 +83,30 @@ class _RateGameDialogState extends State<RateGameDialog> {
           ),
         ],
         const SizedBox(height: 30),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            CommonButton(
-              text: context.l10n.cancelAction,
-              type: ButtonType.secondary,
-              onPressed: context.nav.pop,
-            ),
-            CommonButton(
-              disabled: _selectedStars == 0 && _commentController.text.isEmpty,
-              text: _showCommentInput
-                  ? context.l10n.submit
-                  : context.l10n.continueAction,
-              onPressed: _onContinue,
-            ),
-          ],
+        ValueListenableBuilder<TextEditingValue>(
+          valueListenable: _commentController,
+          builder: (context, value, _) {
+            final trimmedComment = value.text.trim();
+            final isDisabled =
+                _selectedStars == 0 || (_showCommentInput && trimmedComment.isEmpty);
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                CommonButton(
+                  text: context.l10n.cancelAction,
+                  type: ButtonType.secondary,
+                  onPressed: context.nav.pop,
+                ),
+                CommonButton(
+                  disabled: isDisabled,
+                  text: _showCommentInput
+                      ? context.l10n.submit
+                      : context.l10n.continueAction,
+                  onPressed: isDisabled ? null : _onContinue,
+                ),
+              ],
+            );
+          },
         ),
       ],
     );

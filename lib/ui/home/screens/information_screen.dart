@@ -17,6 +17,8 @@ class InformationScreen extends StatefulWidget {
 class _InformationScreenState extends State<InformationScreen> {
   final _controller = TextEditingController();
 
+  String get _trimmedComment => _controller.text.trim();
+
   @override
   void dispose() {
     _controller.dispose();
@@ -24,13 +26,14 @@ class _InformationScreenState extends State<InformationScreen> {
   }
 
   Future<void> _submit() async {
-    if (_controller.text.isEmpty) return;
+    final trimmedComment = _trimmedComment;
+    if (trimmedComment.isEmpty) return;
 
     final service = getIt<FirebaseReportService>();
 
     try {
       await service.sendGeneralFeedback(
-        comment: _controller.text,
+        comment: trimmedComment,
       );
 
       if (!mounted) return;
@@ -65,6 +68,12 @@ class _InformationScreenState extends State<InformationScreen> {
           elevation: 0,
           scrolledUnderElevation: 0,
           backgroundColor: Colors.transparent,
+          leading: IconButton(
+            onPressed: context.nav.pop,
+            icon: const Icon(Icons.close),
+            color: const Color(0xff371F41),
+            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+          ),
         ),
         backgroundColor: Color(0xffead39d),
         body: Container(
@@ -126,9 +135,9 @@ class _InformationScreenState extends State<InformationScreen> {
                 ValueListenableBuilder<TextEditingValue>(
                   valueListenable: _controller,
                   builder: (context, value, _) {
-                    final isEmpty = value.text.isEmpty;
+                    final isEmpty = value.text.trim().isEmpty;
                     return CommonButton(
-                      onPressed: _submit,
+                      onPressed: isEmpty ? null : _submit,
                       disabled: isEmpty,
                       type: ButtonType.secondary,
                       text: context.l10n.sendSuggestion,
