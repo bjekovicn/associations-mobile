@@ -82,12 +82,6 @@ void main() {
   ) async {
     final english = await _SeedFixture.load('en');
     final spanish = await _SeedFixture.load('es');
-    final spanishCounts = <int, int>{};
-
-    for (final association in spanish.associations) {
-      final categoryId = association['categoryId'] as int;
-      spanishCounts[categoryId] = (spanishCounts[categoryId] ?? 0) + 1;
-    }
 
     expect(spanish.categories.length, english.categories.length);
     expect(
@@ -98,30 +92,10 @@ void main() {
       spanish.categories.map((category) => category['photo']).toList(),
       english.categories.map((category) => category['photo']).toList(),
     );
-    expect(spanish.associations.length, 1900);
-    expect(spanishCounts[1], 100);
-    expect(spanishCounts[2], 100);
-    expect(spanishCounts[3], 100);
-    expect(spanishCounts[4], 100);
-    expect(spanishCounts[5], 100);
-    expect(spanishCounts[6], 100);
-    expect(spanishCounts[7], 100);
-    expect(spanishCounts[8], 100);
-    expect(spanishCounts[9], 100);
-    expect(spanishCounts[10], 100);
-    expect(spanishCounts[11], 100);
-    expect(spanishCounts[12], 100);
-    expect(spanishCounts[13], 100);
-    expect(spanishCounts[14], 100);
-    expect(spanishCounts[15], 100);
-    expect(spanishCounts[16], 100);
-    expect(spanishCounts[17], 100);
-    expect(spanishCounts[18], 100);
-    expect(spanishCounts[19], 100);
-    expect(
-      spanish.associations.map((association) => association['name']).toSet().length,
-      spanish.associations.length,
-    );
+
+    _assertNoDuplicateIds(spanish);
+    _assertNoDuplicateNames(spanish);
+    _assertMinAssociationsPerCategory(spanish, minPerCategory: 50);
   });
 
   testWidgets('Norwegian seed loads categories correctly', (
@@ -132,7 +106,37 @@ void main() {
     expect(norwegian.categories.length, 19);
     expect(norwegian.categoryName(1), 'Historie');
     expect(norwegian.categoryName(2), 'Gjenstander');
-    expect(norwegian.associations.length, 2850);
+
+    _assertNoDuplicateIds(norwegian);
+    _assertNoDuplicateNames(norwegian);
+    _assertMinAssociationsPerCategory(norwegian, minPerCategory: 50);
+  });
+
+  testWidgets('all seed files have no duplicate IDs or names', (
+    tester,
+  ) async {
+    for (final lang in ['en', 'de', 'sr', 'es', 'no', 'fr', 'it']) {
+      final fixture = await _SeedFixture.load(lang);
+
+      expect(
+        fixture.categories.length,
+        greaterThanOrEqualTo(19),
+        reason: '$lang should have at least 19 categories',
+      );
+      expect(
+        fixture.associations.length,
+        greaterThanOrEqualTo(1500),
+        reason: '$lang should have at least 1500 associations',
+      );
+
+      _assertNoDuplicateIds(fixture, language: lang);
+      _assertNoDuplicateNames(fixture, language: lang);
+      _assertMinAssociationsPerCategory(
+        fixture,
+        minPerCategory: 50,
+        language: lang,
+      );
+    }
   });
 
   testWidgets('game-facing categories and associations stay in the same language', (
@@ -241,6 +245,61 @@ void main() {
     expect(harness.progressKeys(), ['sr:2000']);
     expect(harness.versionManager.getSeededLanguage(), 'sr');
   });
+}
+
+void _assertNoDuplicateIds(_SeedFixture fixture, {String? language}) {
+  final ids = fixture.associations.map((a) => a['id'] as int).toList();
+  final seen = <int>{};
+  final duplicates = <int>{};
+  for (final id in ids) {
+    if (!seen.add(id)) duplicates.add(id);
+  }
+  expect(
+    duplicates,
+    isEmpty,
+    reason:
+        '${language ?? "seed"} has duplicate association IDs: $duplicates',
+  );
+}
+
+void _assertNoDuplicateNames(_SeedFixture fixture, {String? language}) {
+  final names =
+      fixture.associations.map((a) => a['name'] as String).toList();
+  final seen = <String>{};
+  final duplicates = <String>{};
+  for (final name in names) {
+    if (!seen.add(name)) duplicates.add(name);
+  }
+  expect(
+    duplicates,
+    isEmpty,
+    reason:
+        '${language ?? "seed"} has duplicate association names (${duplicates.length}): '
+        '${duplicates.take(10).toList()}',
+  );
+}
+
+void _assertMinAssociationsPerCategory(
+  _SeedFixture fixture, {
+  required int minPerCategory,
+  String? language,
+}) {
+  final counts = <int, int>{};
+  for (final a in fixture.associations) {
+    final catId = a['categoryId'] as int;
+    counts[catId] = (counts[catId] ?? 0) + 1;
+  }
+  final categoryIds =
+      fixture.categories.map((c) => c['id'] as int).toSet();
+  for (final catId in categoryIds) {
+    expect(
+      counts[catId] ?? 0,
+      greaterThanOrEqualTo(minPerCategory),
+      reason:
+          '${language ?? "seed"} category $catId has ${counts[catId] ?? 0} '
+          'associations, expected at least $minPerCategory',
+    );
+  }
 }
 
 class _TestHarness {

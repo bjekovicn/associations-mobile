@@ -56,7 +56,7 @@ void main() {
   });
 
   group('SharedPreferencesService', () {
-    test('setLanguage normalizes unsupported language codes to English', () async {
+    test('setLanguage accepts all supported languages and normalizes unsupported ones to English', () async {
       SharedPreferences.setMockInitialValues({
         'language': 'sr',
         'language_manually_selected': true,
@@ -67,23 +67,22 @@ void main() {
 
       expect(service.language, 'sr');
 
-      await service.setLanguage('fr');
-      expect(service.language, 'en', reason: 'French is not supported, should fall back to English');
+      for (final lang in ['en', 'de', 'sr', 'es', 'no', 'fr', 'it']) {
+        await service.setLanguage(lang);
+        expect(service.language, lang, reason: '$lang is supported and should be kept');
+      }
 
-      await service.setLanguage('de');
-      expect(service.language, 'de');
+      await service.setLanguage('ja');
+      expect(service.language, 'en', reason: 'Japanese is not supported, should fall back to English');
 
-      await service.setLanguage('es');
-      expect(service.language, 'es');
-
-      await service.setLanguage('no');
-      expect(service.language, 'no');
+      await service.setLanguage('zh');
+      expect(service.language, 'en', reason: 'Chinese is not supported, should fall back to English');
 
       await service.setLanguage('');
       expect(service.language, 'en', reason: 'Empty string is not supported');
 
-      await service.setLanguage('en');
-      expect(service.language, 'en');
+      await service.setLanguage('xyz');
+      expect(service.language, 'en', reason: 'Random code is not supported');
     });
   });
 }

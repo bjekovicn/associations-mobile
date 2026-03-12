@@ -18,6 +18,7 @@ class SharedPreferencesService {
     'it',
     'es',
     'no',
+    'fr',
   };
   static const String _languageKey = 'language';
   static const String _showDescriptionKey = 'show_description';
