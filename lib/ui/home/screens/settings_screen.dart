@@ -165,6 +165,8 @@ class _SettingsBodyState extends State<_SettingsBody> {
                     DropdownMenuItem(value: 'en', child: Text('🇬🇧 English')),
                     DropdownMenuItem(value: 'de', child: Text('🇩🇪 Deutsch')),
                     DropdownMenuItem(value: 'it', child: Text('🇮🇹 Italiano')),
+                    DropdownMenuItem(value: 'es', child: Text('🇪🇸 Espanol')),
+                    DropdownMenuItem(value: 'no', child: Text('🇳🇴 Norsk')),
                   ],
                   onChanged: _onLanguageChanged,
                   type: DropdownType.primary,

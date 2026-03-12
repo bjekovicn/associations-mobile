@@ -177,6 +177,8 @@ class SeedService {
         return Assets.data.associationsSeedDe;
       case 'en':
         return Assets.data.associationsSeedEn;
+      case 'es':
+        return Assets.data.associationsSeedEs;
       case 'it':
         return Assets.data.associationsSeedIt;
       case 'sr':

@@ -77,6 +77,64 @@ void main() {
     expect(harness.progressKeys(), unorderedEquals(['en:1', 'en:2']));
   });
 
+  testWidgets('Spanish seed keeps English category coverage and section counts', (
+    tester,
+  ) async {
+    final english = await _SeedFixture.load('en');
+    final spanish = await _SeedFixture.load('es');
+    final spanishCounts = <int, int>{};
+
+    for (final association in spanish.associations) {
+      final categoryId = association['categoryId'] as int;
+      spanishCounts[categoryId] = (spanishCounts[categoryId] ?? 0) + 1;
+    }
+
+    expect(spanish.categories.length, english.categories.length);
+    expect(
+      spanish.categories.map((category) => category['id']).toList(),
+      english.categories.map((category) => category['id']).toList(),
+    );
+    expect(
+      spanish.categories.map((category) => category['photo']).toList(),
+      english.categories.map((category) => category['photo']).toList(),
+    );
+    expect(spanish.associations.length, 1900);
+    expect(spanishCounts[1], 100);
+    expect(spanishCounts[2], 100);
+    expect(spanishCounts[3], 100);
+    expect(spanishCounts[4], 100);
+    expect(spanishCounts[5], 100);
+    expect(spanishCounts[6], 100);
+    expect(spanishCounts[7], 100);
+    expect(spanishCounts[8], 100);
+    expect(spanishCounts[9], 100);
+    expect(spanishCounts[10], 100);
+    expect(spanishCounts[11], 100);
+    expect(spanishCounts[12], 100);
+    expect(spanishCounts[13], 100);
+    expect(spanishCounts[14], 100);
+    expect(spanishCounts[15], 100);
+    expect(spanishCounts[16], 100);
+    expect(spanishCounts[17], 100);
+    expect(spanishCounts[18], 100);
+    expect(spanishCounts[19], 100);
+    expect(
+      spanish.associations.map((association) => association['name']).toSet().length,
+      spanish.associations.length,
+    );
+  });
+
+  testWidgets('Norwegian seed loads categories correctly', (
+    tester,
+  ) async {
+    final norwegian = await _SeedFixture.load('no');
+
+    expect(norwegian.categories.length, 19);
+    expect(norwegian.categoryName(1), 'Historie');
+    expect(norwegian.categoryName(2), 'Gjenstander');
+    expect(norwegian.associations.length, 2850);
+  });
+
   testWidgets('game-facing categories and associations stay in the same language', (
     tester,
   ) async {

@@ -73,6 +73,12 @@ void main() {
       await service.setLanguage('de');
       expect(service.language, 'de');
 
+      await service.setLanguage('es');
+      expect(service.language, 'es');
+
+      await service.setLanguage('no');
+      expect(service.language, 'no');
+
       await service.setLanguage('');
       expect(service.language, 'en', reason: 'Empty string is not supported');
 
