@@ -11,7 +11,7 @@ abstract class SharedPreferencesModule {
 
 @lazySingleton
 class SharedPreferencesService {
-  static const Set<String> _supportedLanguages = {'sr', 'en', 'de'};
+  static const Set<String> _supportedLanguages = {'sr', 'en', 'de', 'it'};
   static const String _languageKey = 'language';
   static const String _showDescriptionKey = 'show_description';
   static const String _languageManuallySelectedKey =

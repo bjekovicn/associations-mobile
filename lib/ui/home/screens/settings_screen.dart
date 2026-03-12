@@ -55,6 +55,11 @@ class _SettingsBodyState extends State<_SettingsBody> {
 
   @override
   Widget build(BuildContext context) {
+    final settingsLabelStyle = context.textTheme.labelLarge?.copyWith(
+      fontSize: (context.textTheme.labelLarge?.fontSize ?? 16) + 2,
+      fontWeight: FontWeight.w700,
+    );
+
     return Stack(
       children: [
         Container(
@@ -81,97 +86,76 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 ),
                 const SizedBox(height: 70),
                 // ...existing code...
-                Text(
-                  context.l10n.selectControlsForGame,
-                  style: context.textTheme.labelLarge,
-                  textAlign: TextAlign.center,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Align(
+                    alignment: Alignment.center,
+                    child: Text(
+                      context.l10n.selectControlsForGame,
+                      style: settingsLabelStyle,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      context.l10n.touchControl,
-                      style: context.textTheme.bodyMedium
-                          ?.copyWith(fontWeight: FontWeight.w500),
-                    ),
-                    const SizedBox(width: 8),
-                    CommonSwitch(
-                      initialValue: getIt<SharedPreferencesService>().useTilt,
-                      onChanged: getIt<SharedPreferencesService>().setTilt,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      context.l10n.motionControl,
-                      style: context.textTheme.bodyMedium
-                          ?.copyWith(fontWeight: FontWeight.w500),
-                    ),
-                  ],
+                _SettingsToggleRow(
+                  leftLabel: context.l10n.touchControl,
+                  rightLabel: context.l10n.motionControl,
+                  initialValue: getIt<SharedPreferencesService>().useTilt,
+                  onChanged: getIt<SharedPreferencesService>().setTilt,
                 ),
                 const SizedBox(height: 40),
 
-                Text(
-                  context.l10n.enableSoundEffect,
-                  style: context.textTheme.labelLarge,
-                  textAlign: TextAlign.center,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Align(
+                    alignment: Alignment.center,
+                    child: Text(
+                      context.l10n.enableSoundEffect,
+                      style: settingsLabelStyle,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      context.l10n.noSound,
-                      style: context.textTheme.bodyMedium
-                          ?.copyWith(fontWeight: FontWeight.w500),
-                    ),
-                    const SizedBox(width: 8),
-                    CommonSwitch(
-                      initialValue: getIt<SharedPreferencesService>().useSound,
-                      onChanged: getIt<SharedPreferencesService>().setSound,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      context.l10n.withSound,
-                      style: context.textTheme.bodyMedium
-                          ?.copyWith(fontWeight: FontWeight.w500),
-                    ),
-                  ],
+                _SettingsToggleRow(
+                  leftLabel: context.l10n.noSound,
+                  rightLabel: context.l10n.withSound,
+                  initialValue: getIt<SharedPreferencesService>().useSound,
+                  onChanged: getIt<SharedPreferencesService>().setSound,
                 ),
                 const SizedBox(height: 40),
-                Text(
-                  context.l10n.enableDescription,
-                  style: context.textTheme.labelLarge,
-                  textAlign: TextAlign.center,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Align(
+                    alignment: Alignment.center,
+                    child: Text(
+                      context.l10n.enableDescription,
+                      style: settingsLabelStyle,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      context.l10n.off,
-                      style: context.textTheme.bodyMedium
-                          ?.copyWith(fontWeight: FontWeight.w500),
-                    ),
-                    const SizedBox(width: 8),
-                    CommonSwitch(
-                      initialValue:
-                          getIt<SharedPreferencesService>().showDescription,
-                      onChanged:
-                          getIt<SharedPreferencesService>().setShowDescription,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      context.l10n.on,
-                      style: context.textTheme.bodyMedium
-                          ?.copyWith(fontWeight: FontWeight.w500),
-                    ),
-                  ],
+                _SettingsToggleRow(
+                  leftLabel: context.l10n.off,
+                  rightLabel: context.l10n.on,
+                  initialValue:
+                      getIt<SharedPreferencesService>().showDescription,
+                  onChanged:
+                      getIt<SharedPreferencesService>().setShowDescription,
                 ),
                 const SizedBox(height: 40),
-                Text(
-                  context.l10n.selectLanguage,
-                  style: context.textTheme.labelLarge,
-                  textAlign: TextAlign.center,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Align(
+                    alignment: Alignment.center,
+                    child: Text(
+                      context.l10n.selectLanguage,
+                      style: settingsLabelStyle,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 CommonDropdown<String>(
@@ -180,6 +164,7 @@ class _SettingsBodyState extends State<_SettingsBody> {
                     DropdownMenuItem(value: 'sr', child: Text('🇷🇸 Srpski')),
                     DropdownMenuItem(value: 'en', child: Text('🇬🇧 English')),
                     DropdownMenuItem(value: 'de', child: Text('🇩🇪 Deutsch')),
+                    DropdownMenuItem(value: 'it', child: Text('🇮🇹 Italiano')),
                   ],
                   onChanged: _onLanguageChanged,
                   type: DropdownType.primary,
@@ -205,6 +190,56 @@ class _SettingsBodyState extends State<_SettingsBody> {
             child: const DataLoadingScreen(),
           ),
       ],
+    );
+  }
+}
+
+class _SettingsToggleRow extends StatelessWidget {
+  const _SettingsToggleRow({
+    required this.leftLabel,
+    required this.rightLabel,
+    required this.initialValue,
+    required this.onChanged,
+  });
+
+  final String leftLabel;
+  final String rightLabel;
+  final bool initialValue;
+  final ValueChanged<bool>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final textStyle = context.textTheme.bodyMedium?.copyWith(
+      fontWeight: FontWeight.w500,
+    );
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Text(
+              leftLabel,
+              style: textStyle,
+              textAlign: TextAlign.right,
+            ),
+          ),
+          const SizedBox(width: 12),
+          CommonSwitch(
+            initialValue: initialValue,
+            onChanged: onChanged,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              rightLabel,
+              style: textStyle,
+              textAlign: TextAlign.left,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
