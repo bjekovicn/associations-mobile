@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:isolate';
 import 'package:associations/core/gen/assets.gen.dart';
 import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
@@ -12,11 +13,58 @@ import '/core/storage/answered_progress_migration.dart';
 import '/core/storage/database_version_manager.dart';
 import '/core/storage/shared_preferences_module.dart';
 
+/// Callback for [Store.runInTransactionAsync]: replaces all seed data.
+void _replaceSeedDataTx(Store store, _SeedData seedData) {
+  store.box<CategoryLocalModel>().removeAll();
+  store.box<AssociationLocalModel>().removeAll();
+  store.box<CategoryLocalModel>().putMany(seedData.categories);
+  store.box<AssociationLocalModel>().putMany(seedData.associations);
+}
+
+/// Callback for [Store.runInTransactionAsync]: replaces seed data and prunes
+/// stale answered progress entries for the given language.
+void _replaceAndPruneTx(Store store, _ReplaceAndPruneParams params) {
+  store.box<CategoryLocalModel>().removeAll();
+  store.box<AssociationLocalModel>().removeAll();
+  store.box<CategoryLocalModel>().putMany(params.categories);
+  store.box<AssociationLocalModel>().putMany(params.associations);
+
+  final answeredBox = store.box<AnsweredAssociationLocalModel>();
+  final existingAnswered = answeredBox.getAll();
+  final keptAnswered = AnsweredProgressMigration.pruneForLanguage(
+    existingAnswered,
+    language: params.language,
+    validAssociationIds: params.validAssociationIds,
+  );
+
+  if (existingAnswered.length != keptAnswered.length) {
+    answeredBox.removeAll();
+    answeredBox.putMany(keptAnswered);
+    log('[SEED] Pruned ${existingAnswered.length - keptAnswered.length} '
+        'stale answered associations for language ${params.language}');
+  }
+}
+
+/// Callback for [Store.runInTransactionAsync]: writes migrated progress.
+void _migrateLegacyProgressTx(
+  Store store,
+  List<AnsweredAssociationLocalModel> migratedItems,
+) {
+  final answeredBox = store.box<AnsweredAssociationLocalModel>();
+  answeredBox.removeAll();
+  answeredBox.putMany(migratedItems);
+}
+
+/// Callback for [Store.runInTransactionAsync]: clears all boxes.
+void _resetDatabaseTx(Store store, int _) {
+  store.box<CategoryLocalModel>().removeAll();
+  store.box<AssociationLocalModel>().removeAll();
+  store.box<AnsweredAssociationLocalModel>().removeAll();
+}
+
 @lazySingleton
 class SeedService {
   final Store _store;
-  final Box<CategoryLocalModel> _categoryBox;
-  final Box<AssociationLocalModel> _associationBox;
   final Box<AnsweredAssociationLocalModel> _answeredBox;
   final DatabaseVersionManager _versionManager;
   final SharedPreferencesService _prefsService;
@@ -26,8 +74,6 @@ class SeedService {
     this._versionManager,
     this._prefsService,
   )   : _store = store,
-        _categoryBox = store.box<CategoryLocalModel>(),
-        _associationBox = store.box<AssociationLocalModel>(),
         _answeredBox = store.box<AnsweredAssociationLocalModel>();
 
   Future<void> initializeDatabase() async {
@@ -71,7 +117,11 @@ class SeedService {
 
     final seedData = await _loadSeedData();
 
-    _replaceSeedData(seedData);
+    await _store.runInTransactionAsync(
+      TxMode.write,
+      _replaceSeedDataTx,
+      seedData,
+    );
 
     await _versionManager.markDatabaseSeeded();
     await _versionManager.setCurrentVersion(
@@ -89,16 +139,17 @@ class SeedService {
     );
     final seedData = await _loadSeedData();
 
-    _store.runInTransaction(TxMode.write, () {
-      _categoryBox.removeAll();
-      _associationBox.removeAll();
-
-      _upsertSeedData(seedData);
-      _pruneAnsweredProgressForLanguage(
-        _prefsService.language,
-        seedData.associations.map((association) => association.businessId),
-      );
-    });
+    await _store.runInTransactionAsync(
+      TxMode.write,
+      _replaceAndPruneTx,
+      _ReplaceAndPruneParams(
+        categories: seedData.categories,
+        associations: seedData.associations,
+        language: _prefsService.language,
+        validAssociationIds:
+            seedData.associations.map((a) => a.businessId).toSet(),
+      ),
+    );
 
     await _versionManager.setCurrentVersion(
       DatabaseVersionManager.CURRENT_DATA_VERSION,
@@ -117,55 +168,7 @@ class SeedService {
     log('[SEED] Using language: $language, path: $jsonPath');
 
     final jsonString = await rootBundle.loadString(jsonPath);
-    final data = json.decode(jsonString);
-
-    return _SeedData(
-      categories: (data['categories'] as List<dynamic>)
-          .map(
-            (cat) => CategoryLocalModel(
-              businessId: cat['id'] as int,
-              name: cat['name'] as String,
-              photo: cat['photo'] as String?,
-            ),
-          )
-          .toList(),
-      associations: (data['associations'] as List<dynamic>)
-          .map(
-            (assoc) => AssociationLocalModel(
-              businessId: assoc['id'] as int,
-              name: assoc['name'] as String,
-              description: assoc['description'] as String?,
-              categoryId: assoc['categoryId'] as int,
-            ),
-          )
-          .toList(),
-    );
-  }
-
-  void _upsertSeedData(_SeedData seedData) {
-    final existingCategories = {
-      for (final c in _categoryBox.getAll()) c.businessId: c.objectBoxId,
-    };
-    final existingAssociations = {
-      for (final a in _associationBox.getAll()) a.businessId: a.objectBoxId,
-    };
-
-    for (final category in seedData.categories) {
-      category.objectBoxId = existingCategories[category.businessId] ?? 0;
-    }
-
-    for (final association in seedData.associations) {
-      association.objectBoxId =
-          existingAssociations[association.businessId] ?? 0;
-    }
-
-    _categoryBox.putMany(seedData.categories);
-    _associationBox.putMany(seedData.associations);
-
-    log(
-      '[SEED] Upserted ${seedData.categories.length} categories and '
-      '${seedData.associations.length} associations',
-    );
+    return Isolate.run(() => _parseSeedJson(jsonString));
   }
 
   String _getJsonPathForLanguage(String language) {
@@ -187,10 +190,16 @@ class SeedService {
 
     final seedData = await _loadSeedData(nextLanguage);
 
-    _replaceSeedData(seedData);
-    _pruneAnsweredProgressForLanguage(
-      nextLanguage,
-      seedData.associations.map((association) => association.businessId),
+    await _store.runInTransactionAsync(
+      TxMode.write,
+      _replaceAndPruneTx,
+      _ReplaceAndPruneParams(
+        categories: seedData.categories,
+        associations: seedData.associations,
+        language: nextLanguage,
+        validAssociationIds:
+            seedData.associations.map((a) => a.businessId).toSet(),
+      ),
     );
 
     if (_prefsService.language != nextLanguage) {
@@ -208,9 +217,7 @@ class SeedService {
 
   Future<void> resetDatabase() async {
     log('[RESET] Resetting database');
-    _categoryBox.removeAll();
-    _associationBox.removeAll();
-    _answeredBox.removeAll();
+    await _store.runInTransactionAsync(TxMode.write, _resetDatabaseTx, 0);
     await _versionManager.resetAllFlags();
     log('[RESET] Complete');
   }
@@ -218,7 +225,7 @@ class SeedService {
   Future<void> _migrateLegacyProgressIfNeeded() async {
     final seededLanguage =
         _versionManager.getSeededLanguage() ?? _inferLegacySeededLanguage();
-    final existingAnswered = _answeredBox.getAll();
+    final existingAnswered = await _answeredBox.getAllAsync();
     final existingProgressKeys =
         existingAnswered.map((item) => item.progressKey).toSet();
     final didMigrate =
@@ -230,10 +237,11 @@ class SeedService {
         existingAnswered,
         seededLanguage,
       );
-      _store.runInTransaction(TxMode.write, () {
-        _answeredBox.removeAll();
-        _answeredBox.putMany(migratedAnswered);
-      });
+      await _store.runInTransactionAsync(
+        TxMode.write,
+        _migrateLegacyProgressTx,
+        migratedAnswered,
+      );
     }
 
     if (_versionManager.getSeededLanguage() == null) {
@@ -244,45 +252,31 @@ class SeedService {
   String _inferLegacySeededLanguage() {
     return 'sr';
   }
+}
 
-  void _pruneAnsweredProgressForLanguage(
-    String language,
-    Iterable<int> validAssociationIds,
-  ) {
-    final existingAnswered = _answeredBox.getAll();
-    final keptAnswered = AnsweredProgressMigration.pruneForLanguage(
-      existingAnswered,
-      language: language,
-      validAssociationIds: validAssociationIds.toSet(),
-    );
-    final removedCount = existingAnswered.length - keptAnswered.length;
-
-    if (removedCount > 0) {
-      _store.runInTransaction(TxMode.write, () {
-        _answeredBox.removeAll();
-        _answeredBox.putMany(keptAnswered);
-      });
-      log(
-        '[SEED] Pruned $removedCount stale answered associations '
-        'for language $language',
-      );
-    }
-  }
-
-  void _replaceSeedData(_SeedData seedData) {
-    _store.runInTransaction(TxMode.write, () {
-      _categoryBox.removeAll();
-      _associationBox.removeAll();
-
-      _categoryBox.putMany(seedData.categories);
-      _associationBox.putMany(seedData.associations);
-    });
-
-    log(
-      '[SEED] Replaced data with ${seedData.categories.length} categories and '
-      '${seedData.associations.length} associations',
-    );
-  }
+_SeedData _parseSeedJson(String jsonString) {
+  final data = json.decode(jsonString);
+  return _SeedData(
+    categories: (data['categories'] as List<dynamic>)
+        .map(
+          (cat) => CategoryLocalModel(
+            businessId: cat['id'] as int,
+            name: cat['name'] as String,
+            photo: cat['photo'] as String?,
+          ),
+        )
+        .toList(),
+    associations: (data['associations'] as List<dynamic>)
+        .map(
+          (assoc) => AssociationLocalModel(
+            businessId: assoc['id'] as int,
+            name: assoc['name'] as String,
+            description: assoc['description'] as String?,
+            categoryId: assoc['categoryId'] as int,
+          ),
+        )
+        .toList(),
+  );
 }
 
 class _SeedData {
@@ -292,5 +286,19 @@ class _SeedData {
   const _SeedData({
     required this.categories,
     required this.associations,
+  });
+}
+
+class _ReplaceAndPruneParams {
+  final List<CategoryLocalModel> categories;
+  final List<AssociationLocalModel> associations;
+  final String language;
+  final Set<int> validAssociationIds;
+
+  const _ReplaceAndPruneParams({
+    required this.categories,
+    required this.associations,
+    required this.language,
+    required this.validAssociationIds,
   });
 }

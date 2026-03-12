@@ -84,21 +84,23 @@ void main() {
     addTearDown(harness.dispose);
 
     await harness.seedService.initializeDatabase();
-    expect(harness.associationByBusinessId(1).toEntity(harness.store).name, 'World War II');
-    expect(harness.associationByBusinessId(1).toEntity(harness.store).category.name, 'History');
+    final catMap = harness.categoryMap;
+    expect(harness.associationByBusinessId(1).toEntity(catMap).name, 'World War II');
+    expect(harness.associationByBusinessId(1).toEntity(catMap).category.name, 'History');
 
     await harness.seedService.reseedForLanguageChange(language: 'de');
 
     final gameCandidates = await harness.associationsLocalService
         .getUnansweredAssociations(limit: 10, categoryIds: const [1]);
+    final catMapDe = harness.categoryMap;
     final mappedNames = gameCandidates
-        .map((association) => association.toEntity(harness.store).category.name)
+        .map((association) => association.toEntity(catMapDe).category.name)
         .toSet();
 
     expect(mappedNames, {'Geschichte'});
-    expect(harness.associationByBusinessId(1).toEntity(harness.store).name, 'Zweiter Weltkrieg');
+    expect(harness.associationByBusinessId(1).toEntity(catMapDe).name, 'Zweiter Weltkrieg');
     expect(
-      harness.associationByBusinessId(1).toEntity(harness.store).category.name,
+      harness.associationByBusinessId(1).toEntity(catMapDe).category.name,
       'Geschichte',
     );
   });
@@ -237,6 +239,10 @@ class _TestHarness {
 
   Box<AssociationLocalModel> get associationBox =>
       store.box<AssociationLocalModel>();
+
+  Map<int, CategoryLocalModel> get categoryMap => {
+        for (final c in categoryBox.getAll()) c.businessId: c,
+      };
 
   Box<AnsweredAssociationLocalModel> get answeredBox =>
       store.box<AnsweredAssociationLocalModel>();

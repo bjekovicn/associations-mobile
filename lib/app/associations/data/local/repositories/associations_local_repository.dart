@@ -9,6 +9,7 @@ import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
 import '/app/associations/data/local/mappers/associations_local_mapper.dart';
 import '/app/associations/data/local/sources/associations_local_service.dart';
+import '/app/categories/data/local/models/category_local_model.dart';
 
 @LazySingleton(as: AssociationsRepository, env: ['local'])
 class AssociationsLocalRepository implements AssociationsRepository {
@@ -34,7 +35,12 @@ class AssociationsLocalRepository implements AssociationsRepository {
         categoryIds: categoriesIdList,
       );
 
-      final entities = models.map((model) => model.toEntity(_store)).toList();
+      final categoryMap = {
+        for (final c in _store.box<CategoryLocalModel>().getAll())
+          c.businessId: c,
+      };
+      final entities =
+          models.map((model) => model.toEntity(categoryMap)).toList();
 
       return Right(entities);
     } catch (exception) {
