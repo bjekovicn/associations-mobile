@@ -1,10 +1,11 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:isolate';
-import 'package:associations/core/gen/assets.gen.dart';
 import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
 import 'package:objectbox/objectbox.dart';
+
+import '/core/config/supported_languages.dart';
 
 import '/app/associations/data/local/models/associations_local_model.dart';
 import '/app/associations/data/local/models/answered_association_local_model.dart';
@@ -172,24 +173,8 @@ class SeedService {
   }
 
   String _getJsonPathForLanguage(String language) {
-    switch (language) {
-      case 'de':
-        return Assets.data.associationsSeedDe;
-      case 'en':
-        return Assets.data.associationsSeedEn;
-      case 'es':
-        return Assets.data.associationsSeedEs;
-      case 'fr':
-        return Assets.data.associationsSeedFr;
-      case 'it':
-        return Assets.data.associationsSeedIt;
-      case 'no':
-        return Assets.data.associationsSeedNo;
-      case 'sr':
-        return Assets.data.associationsSeedSr;
-      default:
-        return Assets.data.associationsSeedEn;
-    }
+    final lang = SupportedLanguage.fromCode(language) ?? SupportedLanguage.fallback;
+    return lang.seedAssetPath;
   }
 
   Future<void> reseedForLanguageChange({String? language}) async {

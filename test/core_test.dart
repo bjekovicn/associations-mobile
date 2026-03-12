@@ -1,3 +1,4 @@
+import 'package:associations/core/config/supported_languages.dart';
 import 'package:associations/core/enumerations/response_codes.dart';
 import 'package:associations/core/storage/database_version_manager.dart';
 import 'package:associations/core/storage/shared_preferences_module.dart';
@@ -55,6 +56,49 @@ void main() {
     expect(ResponseCode.fromStatusCode(12345), ResponseCode.defaultError);
   });
 
+  group('SupportedLanguage', () {
+    test('normalize returns fallback for null, empty, and unknown codes', () {
+      expect(SupportedLanguage.normalize(null), 'en');
+      expect(SupportedLanguage.normalize(''), 'en');
+      expect(SupportedLanguage.normalize('ja'), 'en');
+    });
+
+    test('normalize preserves all supported language codes', () {
+      for (final lang in SupportedLanguage.values) {
+        expect(
+          SupportedLanguage.normalize(lang.code),
+          lang.code,
+          reason: '${lang.code} should be preserved',
+        );
+      }
+    });
+
+    test('fromCode returns correct enum value for all codes', () {
+      for (final lang in SupportedLanguage.values) {
+        expect(SupportedLanguage.fromCode(lang.code), lang);
+      }
+      expect(SupportedLanguage.fromCode('xyz'), isNull);
+      expect(SupportedLanguage.fromCode(null), isNull);
+      expect(SupportedLanguage.fromCode(''), isNull);
+    });
+
+    test('seedAssetPath follows naming convention for all languages', () {
+      for (final lang in SupportedLanguage.values) {
+        expect(
+          lang.seedAssetPath,
+          'assets/data/associations_seed_${lang.code}.json',
+        );
+      }
+    });
+
+    test('codes set contains all enum values', () {
+      expect(
+        SupportedLanguage.codes,
+        SupportedLanguage.values.map((v) => v.code).toSet(),
+      );
+    });
+  });
+
   group('SharedPreferencesService', () {
     test('setLanguage accepts all supported languages and normalizes unsupported ones to English', () async {
       SharedPreferences.setMockInitialValues({
@@ -67,22 +111,19 @@ void main() {
 
       expect(service.language, 'sr');
 
-      for (final lang in ['en', 'de', 'sr', 'es', 'no', 'fr', 'it']) {
-        await service.setLanguage(lang);
-        expect(service.language, lang, reason: '$lang is supported and should be kept');
+      for (final lang in SupportedLanguage.values) {
+        await service.setLanguage(lang.code);
+        expect(service.language, lang.code, reason: '${lang.code} is supported and should be kept');
       }
 
-      await service.setLanguage('ja');
-      expect(service.language, 'en', reason: 'Japanese is not supported, should fall back to English');
-
-      await service.setLanguage('zh');
-      expect(service.language, 'en', reason: 'Chinese is not supported, should fall back to English');
-
-      await service.setLanguage('');
-      expect(service.language, 'en', reason: 'Empty string is not supported');
-
-      await service.setLanguage('xyz');
-      expect(service.language, 'en', reason: 'Random code is not supported');
+      for (final unsupported in ['ja', 'zh', '', 'xyz']) {
+        await service.setLanguage(unsupported);
+        expect(
+          service.language,
+          SupportedLanguage.fallback.code,
+          reason: '"$unsupported" is not supported, should fall back to ${SupportedLanguage.fallback.code}',
+        );
+      }
     });
   });
 }

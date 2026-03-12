@@ -1,3 +1,4 @@
+import 'package:associations/core/config/supported_languages.dart';
 import 'package:associations/core/storage/seed_service.dart';
 import 'package:associations/ui/shared/common_dropdown.dart';
 import 'package:flutter/material.dart';
@@ -160,15 +161,12 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 const SizedBox(height: 10),
                 CommonDropdown<String>(
                   value: getIt<SharedPreferencesService>().language,
-                  items: const [
-                    DropdownMenuItem(value: 'sr', child: Text('🇷🇸 Srpski')),
-                    DropdownMenuItem(value: 'en', child: Text('🇬🇧 English')),
-                    DropdownMenuItem(value: 'de', child: Text('🇩🇪 Deutsch')),
-                    DropdownMenuItem(value: 'it', child: Text('🇮🇹 Italiano')),
-                    DropdownMenuItem(value: 'es', child: Text('🇪🇸 Espanol')),
-                    DropdownMenuItem(value: 'no', child: Text('🇳🇴 Norsk')),
-                    DropdownMenuItem(value: 'fr', child: Text('🇫🇷 Français')),
-                  ],
+                  items: SupportedLanguage.values
+                      .map((lang) => DropdownMenuItem(
+                            value: lang.code,
+                            child: Text(lang.label),
+                          ))
+                      .toList(),
                   onChanged: _onLanguageChanged,
                   type: DropdownType.primary,
                   size: DropdownSize.small,

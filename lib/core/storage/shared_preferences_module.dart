@@ -3,6 +3,8 @@ import 'package:uuid/uuid.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '/core/config/supported_languages.dart';
+
 @module
 abstract class SharedPreferencesModule {
   @preResolve
@@ -11,15 +13,6 @@ abstract class SharedPreferencesModule {
 
 @lazySingleton
 class SharedPreferencesService {
-  static const Set<String> _supportedLanguages = {
-    'sr',
-    'en',
-    'de',
-    'it',
-    'es',
-    'no',
-    'fr',
-  };
   static const String _languageKey = 'language';
   static const String _showDescriptionKey = 'show_description';
   static const String _languageManuallySelectedKey =
@@ -138,8 +131,7 @@ class SharedPreferencesService {
   }
 
   String _normalizeLanguage(String? language) {
-    if (language == null) return 'en';
-    return _supportedLanguages.contains(language) ? language : 'en';
+    return SupportedLanguage.normalize(language);
   }
 
   String _getDefaultStoredLanguage() {

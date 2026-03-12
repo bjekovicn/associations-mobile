@@ -6,6 +6,7 @@ import 'package:associations/app/associations/data/local/models/answered_associa
 import 'package:associations/app/associations/data/local/models/associations_local_model.dart';
 import 'package:associations/app/associations/data/local/sources/associations_local_service.dart';
 import 'package:associations/app/categories/data/local/models/category_local_model.dart';
+import 'package:associations/core/config/supported_languages.dart';
 import 'package:associations/core/storage/database_version_manager.dart';
 import 'package:associations/core/storage/seed_service.dart';
 import 'package:associations/core/storage/shared_preferences_module.dart';
@@ -115,7 +116,7 @@ void main() {
   testWidgets('all seed files have no duplicate IDs or names', (
     tester,
   ) async {
-    for (final lang in ['en', 'de', 'sr', 'es', 'no', 'fr', 'it']) {
+    for (final lang in SupportedLanguage.codes) {
       final fixture = await _SeedFixture.load(lang);
 
       expect(
