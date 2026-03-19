@@ -11,7 +11,7 @@ import '/core/config/dependencies_config.dart';
 import 'game_over_screen.dart';
 import '/core/helpers/debouncer.dart';
 import '/core/config/app_config.dart';
-import '/core/config/game_config.dart';
+import '/core/config/app_behavior_config.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/core/audio/audio_module.dart';
 import '/ui/game/state/game_event.dart';
@@ -49,7 +49,7 @@ class _GestureScreenState extends State<GameControlScreen> {
 
     _isTiltUsed = widget.useTilt;
     _tiltDebouncer = Debouncer(
-      delay: Duration(milliseconds: GameConfig.tiltDebouncedMs),
+      delay: Duration(milliseconds: AppBehaviorConfig.tiltDebouncedMs),
     );
 
     SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft]);
@@ -63,7 +63,7 @@ class _GestureScreenState extends State<GameControlScreen> {
     final prefsService = getIt<SharedPreferencesService>();
     prefsService.setGamesPlayed(prefsService.gamesPlayed + 1);
 
-    if (prefsService.gamesPlayed % GameConfig.gamesBeforeAd != 0) {
+    if (prefsService.gamesPlayed % AppBehaviorConfig.gamesBeforeAd != 0) {
       return gameBloc.add(FetchAssociationsEvent());
     }
 
@@ -167,10 +167,10 @@ class _GestureScreenState extends State<GameControlScreen> {
 
     if (tapPosition < screenWidth / 2) {
       gameBloc.add(AnswerCorrectEvent());
-      _showNewAssociation(delayMs: GameConfig.tapDelayMs);
+      _showNewAssociation(delayMs: AppBehaviorConfig.tapDelayMs);
     } else {
       gameBloc.add(AnswerWrongEvent());
-      _showNewAssociation(delayMs: GameConfig.tapDelayMs);
+      _showNewAssociation(delayMs: AppBehaviorConfig.tapDelayMs);
     }
   }
 
@@ -186,7 +186,7 @@ class _GestureScreenState extends State<GameControlScreen> {
     final az = event.z;
     final pitch = atan2(az, sqrt(ax * ax + ay * ay)) * (180 / pi);
 
-    final inNeutralZone = pitch.abs() < GameConfig.tiltThresholdNext;
+    final inNeutralZone = pitch.abs() < AppBehaviorConfig.tiltThresholdNext;
     final hasAnswered = gameBloc.state is CorrectAnswerGameState ||
         gameBloc.state is WrongAnswerGameState;
 
@@ -194,15 +194,15 @@ class _GestureScreenState extends State<GameControlScreen> {
 
     if (hasAnswered && inNeutralZone) {
       return _tiltDebouncer(
-          () => _showNewAssociation(delayMs: GameConfig.tiltDelayMs));
+          () => _showNewAssociation(delayMs: AppBehaviorConfig.tiltDelayMs));
     }
 
     //INCORRECT ANSWER
-    if (pitch > GameConfig.tiltThresholdAnswer) {
+    if (pitch > AppBehaviorConfig.tiltThresholdAnswer) {
       gameBloc.add(AnswerWrongEvent());
     }
     //CORRECT ANSWER
-    if (pitch < -GameConfig.tiltThresholdAnswer) {
+    if (pitch < -AppBehaviorConfig.tiltThresholdAnswer) {
       gameBloc.add(AnswerCorrectEvent());
     }
   }

@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:in_app_review/in_app_review.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '/core/config/app_config.dart';
 import '/core/firebase/firebase_service.dart';
+import '/core/config/app_behavior_config.dart';
 import '/core/config/dependencies_config.dart';
-import '/ui/game/widgets/rate_game_dialog.dart';
 import '/core/storage/shared_preferences_module.dart';
+import '/ui/game/widgets/rate_game_dialog.dart';
 
-class ReviewWrapper extends StatelessWidget {
+class ReviewWrapper extends StatefulWidget {
   const ReviewWrapper({
     super.key,
     required this.child,
@@ -15,47 +18,116 @@ class ReviewWrapper extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    return PopScope(
-      onPopInvokedWithResult: (_, __) async {
-        final prefsService = getIt<SharedPreferencesService>();
-        // If user did not rate this app, show him the Rating Dialog but only after every 3 games
-        if (prefsService.gameReviewed || prefsService.gamesPlayed % 2 != 0) {
-          return;
-        }
+  State<ReviewWrapper> createState() => _ReviewWrapperState();
+}
 
-        Future.microtask(() async {
-          if (!context.mounted) return;
+class _ReviewWrapperState extends State<ReviewWrapper> {
+  bool _reviewTriggered = false;
 
-          final result = await showDialog<RatingResult>(
-            context: context,
-            builder: (_) => const RateGameDialog(),
-          );
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _tryShowReview());
+  }
 
-          if (result == null) return;
+  Future<void> _tryShowReview() async {
+    if (_reviewTriggered) return;
+    _reviewTriggered = true;
 
-          if (result.isNegative) {
-            final service = getIt<FirebaseReportService>();
+    final prefsService = getIt<SharedPreferencesService>();
 
-            await service.sendGeneralFeedback(
-              comment: 'Rating: ${result.rating} - Komentar: ${result.comment}',
-            );
-          } else {
-            final inAppReview = InAppReview.instance;
+    if (prefsService.gameReviewed) return;
+    if (prefsService.gamesPlayed % AppBehaviorConfig.gamesBeforeReviewPrompt !=
+        0) {
+      return;
+    }
 
-            try {
-              if (await inAppReview.isAvailable()) {
-                await inAppReview.requestReview();
-              }
-              prefsService.setGameReviewed(true);
-            } catch (e) {
-              debugPrint('In-app review failed: $e');
-            }
-          }
-        });
-      },
-      child: child,
+    try {
+      if (AppBehaviorConfig.reviewFlow == ReviewFlow.customDialog) {
+        await _handleCustomDialogReview(prefsService);
+      } else {
+        await _requestNativeStoreReview(prefsService);
+      }
+    } catch (e) {
+      debugPrint('Review flow failed: $e');
+    }
+  }
+
+  Future<void> _handleCustomDialogReview(
+    SharedPreferencesService prefsService,
+  ) async {
+    if (!mounted) return;
+
+    final result = await showDialog<RatingResult>(
+      context: context,
+      builder: (_) => const RateGameDialog(),
     );
+
+    if (result == null) return;
+
+    if (result.isNegative) {
+      try {
+        final service = getIt<FirebaseReportService>();
+        await service.sendGeneralFeedback(
+          comment: 'Rating: ${result.rating} - Komentar: ${result.comment}',
+        );
+      } catch (e) {
+        debugPrint('Sending feedback failed: $e');
+      }
+      return;
+    }
+
+    await _requestNativeStoreReview(prefsService);
+  }
+
+  Future<void> _requestNativeStoreReview(
+    SharedPreferencesService prefsService,
+  ) async {
+    final inAppReview = InAppReview.instance;
+
+    try {
+      if (!prefsService.reviewPromptAttempted &&
+          await inAppReview.isAvailable()) {
+        await inAppReview.requestReview();
+        await prefsService.setReviewPromptAttempted(true);
+        return;
+      }
+    } catch (e) {
+      debugPrint('In-app review failed: $e');
+    }
+
+    final reviewOpened = await _openStoreListing(inAppReview);
+    if (reviewOpened) {
+      await prefsService.setReviewPromptAttempted(true);
+      await prefsService.setGameReviewed(true);
+    }
+  }
+
+  Future<bool> _openStoreListing(InAppReview inAppReview) async {
+    try {
+      await inAppReview.openStoreListing();
+      return true;
+    } catch (storeError) {
+      debugPrint('Opening store listing failed: $storeError');
+    }
+
+    final playStoreUri = Uri.tryParse(getIt<AppConfig>().googlePlayUrl);
+    if (playStoreUri == null) return false;
+
+    try {
+      return await launchUrl(
+        playStoreUri,
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (urlError) {
+      debugPrint('Launching Play Store URL failed: $urlError');
+      return false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return widget.child;
   }
 }
 

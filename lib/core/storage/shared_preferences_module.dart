@@ -19,6 +19,9 @@ class SharedPreferencesService {
       'language_manually_selected';
   static const String _databaseSeededKey = 'database_seeded';
   static const String _seededLanguageKey = 'seeded_language';
+  static const String _gameReviewedKey = 'game_reviewed';
+  static const String _gamesPlayedKey = 'games_played';
+  static const String _reviewPromptAttemptedKey = 'review_prompt_attempted';
 
   final SharedPreferences _prefs;
 
@@ -28,6 +31,7 @@ class SharedPreferencesService {
   late bool _showDescription;
   late int _gamesPlayed;
   late bool _gameReviewed;
+  late bool _reviewPromptAttempted;
   late String _language;
   late ValueNotifier<String> _languageNotifier;
 
@@ -49,12 +53,16 @@ class SharedPreferencesService {
       await _prefs.setBool(_showDescriptionKey, true);
     }
 
-    if (!_prefs.containsKey('game_reviewed')) {
-      await _prefs.setBool('game_reviewed', false);
+    if (!_prefs.containsKey(_gameReviewedKey)) {
+      await _prefs.setBool(_gameReviewedKey, false);
     }
 
-    if (!_prefs.containsKey('games_played')) {
-      await _prefs.setInt('games_played', 0);
+    if (!_prefs.containsKey(_gamesPlayedKey)) {
+      await _prefs.setInt(_gamesPlayedKey, 0);
+    }
+
+    if (!_prefs.containsKey(_reviewPromptAttemptedKey)) {
+      await _prefs.setBool(_reviewPromptAttemptedKey, false);
     }
 
     final hadStoredLanguage = _prefs.containsKey(_languageKey);
@@ -73,8 +81,9 @@ class SharedPreferencesService {
     _useTilt = _prefs.getBool('tilt')!;
     _useSound = _prefs.getBool('sound')!;
     _showDescription = _prefs.getBool(_showDescriptionKey)!;
-    _gamesPlayed = _prefs.getInt('games_played')!;
-    _gameReviewed = _prefs.getBool('game_reviewed')!;
+    _gamesPlayed = _prefs.getInt(_gamesPlayedKey)!;
+    _gameReviewed = _prefs.getBool(_gameReviewedKey)!;
+    _reviewPromptAttempted = _prefs.getBool(_reviewPromptAttemptedKey)!;
     _language = _normalizeLanguage(_prefs.getString(_languageKey));
     _languageNotifier = ValueNotifier<String>(_language);
   }
@@ -85,6 +94,7 @@ class SharedPreferencesService {
   bool get showDescription => _showDescription;
   int get gamesPlayed => _gamesPlayed;
   bool get gameReviewed => _gameReviewed;
+  bool get reviewPromptAttempted => _reviewPromptAttempted;
   String get language => _language;
   ValueNotifier<String> get languageNotifier => _languageNotifier;
 
@@ -105,12 +115,17 @@ class SharedPreferencesService {
 
   Future<void> setGamesPlayed(int value) async {
     _gamesPlayed = value;
-    await _prefs.setInt('games_played', value);
+    await _prefs.setInt(_gamesPlayedKey, value);
   }
 
   Future<void> setGameReviewed(bool value) async {
     _gameReviewed = value;
-    await _prefs.setBool('game_reviewed', value);
+    await _prefs.setBool(_gameReviewedKey, value);
+  }
+
+  Future<void> setReviewPromptAttempted(bool value) async {
+    _reviewPromptAttempted = value;
+    await _prefs.setBool(_reviewPromptAttemptedKey, value);
   }
 
   Future<void> setLanguage(String value) async {
@@ -122,10 +137,9 @@ class SharedPreferencesService {
   }
 
   String _getInitialLanguage() {
-    final deviceLanguage =
-        PlatformDispatcher.instance.locales.isNotEmpty
-            ? PlatformDispatcher.instance.locales.first.languageCode
-            : PlatformDispatcher.instance.locale.languageCode;
+    final deviceLanguage = PlatformDispatcher.instance.locales.isNotEmpty
+        ? PlatformDispatcher.instance.locales.first.languageCode
+        : PlatformDispatcher.instance.locale.languageCode;
 
     return _normalizeLanguage(deviceLanguage);
   }

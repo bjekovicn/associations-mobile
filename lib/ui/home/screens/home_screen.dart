@@ -8,7 +8,7 @@ import '/ui/shared/common_button.dart';
 import '/ui/shared/common_loading.dart';
 import '/ui/home/state/home_bloc.dart';
 import '/ui/game/state/game_bloc.dart';
-import '/core/config/game_config.dart';
+import '/core/config/app_behavior_config.dart';
 import '/ui/shared/common_no_data.dart';
 import '/ui/home/state/home_state.dart';
 import '/ui/home/state/home_event.dart';
@@ -150,7 +150,7 @@ class _HomeScreenState extends State<HomeScreen> {
         return CommonBottomSheet(
           title: context.l10n.selectGameTime,
           // bottom: AdBannerWidget(),
-          children: GameConfig.gameTimes.map((seconds) {
+          children: AppBehaviorConfig.gameTimes.map((seconds) {
             return SizedBox(
               width: double.infinity,
               child: CommonButton(
