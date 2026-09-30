@@ -19,7 +19,6 @@ void main() {
     expect(entity.id, 7);
     expect(entity.name, 'Geography');
     expect(entity.photo, 'geo.png');
-    expect(entity.isSelected, isFalse);
   });
 
   test('AssociationEntity.toLocalModel maps all fields including description', () {

@@ -41,12 +41,9 @@ class CategoryGridView extends StatelessWidget {
               child: BlocBuilder<HomeBloc, HomeState>(
                 builder: (_, state) => CategoryListTile(
                   category: category,
-                  trailing: state is CategoryLoaded &&
-                          state.categories.any((category) {
-                            return category.isSelected;
-                          })
+                  trailing: state is CategoryLoaded && state.hasSelection
                       ? Icon(
-                          category.isSelected
+                          state.isSelected(category.id)
                               ? Icons.check_box
                               : Icons.check_box_outline_blank,
                           color: Colors.black,

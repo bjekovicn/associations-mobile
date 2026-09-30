@@ -167,7 +167,6 @@ class _HomeScreenState extends State<HomeScreen> {
     if (homeBloc.state is! CategoryLoaded) return;
 
     final state = homeBloc.state as CategoryLoaded;
-    final selectedCategories = state.categories.where((e) => e.isSelected);
 
     final sharedPreferences = getIt<SettingsRepository>();
 
@@ -176,7 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (_) => BlocProvider(
           create: (_) => getIt<GameBloc>(
             param1: selectedTime,
-            param2: selectedCategories.map((category) => category.id).toList(),
+            param2: state.selectedIds.toList(),
           ),
           child: GameControlScreen(
             useTilt: sharedPreferences.useTilt,

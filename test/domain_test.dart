@@ -55,20 +55,17 @@ void main() {
         id: 1,
         name: 'Sport',
         photo: 'sport.png',
-        isSelected: false,
       );
-
-      final toggled = original.copyWith(isSelected: true);
-      expect(toggled.id, 1);
-      expect(toggled.name, 'Sport');
-      expect(toggled.photo, 'sport.png');
-      expect(toggled.isSelected, isTrue);
 
       final renamed = original.copyWith(name: 'Music', photo: 'music.png');
       expect(renamed.id, 1);
       expect(renamed.name, 'Music');
       expect(renamed.photo, 'music.png');
-      expect(renamed.isSelected, isFalse);
+
+      final same = original.copyWith();
+      expect(same.id, 1);
+      expect(same.name, 'Sport');
+      expect(same.photo, 'sport.png');
     });
   });
 }

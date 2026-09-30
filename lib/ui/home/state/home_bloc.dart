@@ -36,12 +36,11 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     if (state is! CategoryLoaded) return;
 
     final loadedState = state as CategoryLoaded;
-    final updatedCategories = loadedState.categories.map((category) {
-      if (category.id != event.categoryId) return category;
-      final model = category.copyWith(isSelected: !category.isSelected);
-      return model;
-    }).toList();
-    emit(CategoryLoaded(updatedCategories));
+    final selectedIds = {...loadedState.selectedIds};
+    if (!selectedIds.remove(event.categoryId)) {
+      selectedIds.add(event.categoryId);
+    }
+    emit(CategoryLoaded(loadedState.categories, selectedIds: selectedIds));
   }
 
   void _onClearSelectedCategories(
@@ -50,9 +49,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   ) {
     if (state is! CategoryLoaded) return;
     final loadedState = state as CategoryLoaded;
-    final updatedCategories = loadedState.categories
-        .map((category) => category.copyWith(isSelected: false))
-        .toList();
-    emit(CategoryLoaded(updatedCategories));
+    emit(CategoryLoaded(loadedState.categories));
   }
 }

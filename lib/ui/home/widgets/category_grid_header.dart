@@ -26,8 +26,7 @@ class CategoryGridHeader extends StatelessWidget {
                 fontWeight: FontWeight.w500,
               ),
             ),
-            if (state is CategoryLoaded &&
-                state.categories.any((e) => e.isSelected))
+            if (state is CategoryLoaded && state.hasSelection)
               CommonButton(
                 text: context.l10n.cancel,
                 size: ButtonSize.small,

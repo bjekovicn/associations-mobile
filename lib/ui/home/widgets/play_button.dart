@@ -44,8 +44,7 @@ class PlayButton extends StatelessWidget {
           ),
           BlocBuilder<HomeBloc, HomeState>(
             builder: (_, state) {
-              if (state is CategoryLoaded &&
-                  state.categories.any((e) => e.isSelected)) {
+              if (state is CategoryLoaded && state.hasSelection) {
                 return GameTypeChip(
                   color: Colors.amber,
                   child: Text(
