@@ -4,8 +4,8 @@ import '/core/gen/assets.gen.dart';
 import '/ui/shared/common_button.dart';
 import '/core/extensions/extensions.dart';
 import '/ui/shared/common_text_field.dart';
-import '/core/firebase/firebase_service.dart';
 import '/core/config/dependencies_config.dart';
+import '/app/feedback/domain/repositories/feedback_repository.dart';
 
 class InformationScreen extends StatefulWidget {
   const InformationScreen({super.key});
@@ -29,34 +29,32 @@ class _InformationScreenState extends State<InformationScreen> {
     final trimmedComment = _trimmedComment;
     if (trimmedComment.isEmpty) return;
 
-    final service = getIt<FirebaseReportService>();
+    final result = await getIt<FeedbackRepository>()
+        .sendGeneralFeedback(comment: trimmedComment);
 
-    try {
-      await service.sendGeneralFeedback(
-        comment: trimmedComment,
-      );
+    if (!mounted) return;
 
-      if (!mounted) return;
-
-      _controller.clear();
-      context.sm.showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.successfullySent),
-          backgroundColor: Colors.green,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-      context.nav.pop();
-    } catch (_) {
-      if (!mounted) return;
-
-      context.sm.showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.errorSendingFeedback),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    }
+    result.fold(
+      (failure) {
+        context.sm.showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.errorSendingFeedback),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      },
+      (_) {
+        _controller.clear();
+        context.sm.showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.successfullySent),
+            backgroundColor: Colors.green,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+        context.nav.pop();
+      },
+    );
   }
 
   @override

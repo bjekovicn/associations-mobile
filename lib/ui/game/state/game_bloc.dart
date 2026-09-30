@@ -1,13 +1,10 @@
 import 'dart:async';
 
-import 'package:associations/app/categories/domain/entities/category_entity.dart';
-import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
-import '/core/error_handling/failure.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
 import '/app/associations/domain/entities/association_answers_collector.dart';
@@ -141,18 +138,5 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       correctCount: state.correctCount,
       incorrectCount: state.incorrectCount,
     ));
-  }
-
-  Future<Either<Failure, void>> addAssociationReport(
-    AssociationEntity association,
-    CategoryEntity category,
-    String report,
-  ) async {
-    final result = await repository.addAssociationReport(
-      association,
-      category,
-      report,
-    );
-    return result;
   }
 }

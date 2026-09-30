@@ -9,7 +9,6 @@ import 'core/config/dependencies_config.dart';
 import '/core/gen/l10n/app_localizations.dart';
 import '/core/storage/shared_preferences_module.dart';
 import '/ui/shared/data_loading_screen.dart';
-
 final navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {

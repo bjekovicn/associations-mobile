@@ -3,7 +3,7 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '/core/config/app_config.dart';
-import '/core/firebase/firebase_service.dart';
+import '/app/feedback/domain/repositories/feedback_repository.dart';
 import '/core/config/app_behavior_config.dart';
 import '/core/config/dependencies_config.dart';
 import '/core/storage/shared_preferences_module.dart';
@@ -66,14 +66,12 @@ class _ReviewWrapperState extends State<ReviewWrapper> {
     if (result == null) return;
 
     if (result.isNegative) {
-      try {
-        final service = getIt<FirebaseReportService>();
-        await service.sendGeneralFeedback(
-          comment: 'Rating: ${result.rating} - Komentar: ${result.comment}',
-        );
-      } catch (e) {
-        debugPrint('Sending feedback failed: $e');
-      }
+      final feedback = await getIt<FeedbackRepository>().sendGeneralFeedback(
+        comment: 'Rating: ${result.rating} - Komentar: ${result.comment}',
+      );
+      feedback.mapLeft(
+        (failure) => debugPrint('Sending feedback failed: $failure'),
+      );
       return;
     }
 

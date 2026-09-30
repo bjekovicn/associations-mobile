@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '/ui/shared/common_button.dart';
-import '/ui/game/state/game_bloc.dart';
 import '/ui/shared/common_dialog.dart';
 import '/core/extensions/extensions.dart';
+import '/core/config/dependencies_config.dart';
 import '/app/associations/domain/entities/association_entity.dart';
+import '/app/feedback/domain/repositories/feedback_repository.dart';
 
 class ReportAssociationDialog extends StatefulWidget {
   const ReportAssociationDialog({
@@ -81,12 +81,13 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
     final trimmedComment = _trimmedComment;
     if (trimmedComment.isEmpty) return;
 
-    final bloc = context.read<GameBloc>();
-    final result = await bloc.addAssociationReport(
-      widget.association,
-      widget.association.category,
-      trimmedComment,
+    final result = await getIt<FeedbackRepository>().reportAssociation(
+      association: widget.association.name,
+      category: widget.association.category.name,
+      report: trimmedComment,
     );
+
+    if (!mounted) return;
 
     result.fold(
       (failure) {
