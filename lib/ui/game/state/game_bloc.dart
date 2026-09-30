@@ -12,7 +12,6 @@ import '/app/associations/domain/entities/association_answers_collector.dart';
 @injectable
 class GameBloc extends Bloc<GameEvent, GameState> {
   final int seconds;
-  final String userUuid;
   final AssociationsRepository repository;
   final List<int> categoriesIdList;
 
@@ -24,7 +23,6 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
   GameBloc(
     this.seconds,
-    this.userUuid,
     this.categoriesIdList,
     this.repository,
   ) : super(InitialGameState()) {
@@ -43,8 +41,8 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     FetchAssociationsEvent event,
     Emitter<GameState> emit,
   ) async {
-    final result = await repository.getRandomAssociationsByCategories(
-        categoriesIdList, userUuid);
+    final result =
+        await repository.getRandomAssociationsByCategories(categoriesIdList);
 
     result.fold(
       (failure) => emit(GameErrorState(failure: failure)),
@@ -62,7 +60,6 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     if (_temporaryAnswersCollector.isEmpty()) return;
 
     await repository.addManyAssociationHistories(
-      userUuid,
       _temporaryAnswersCollector.answersFormattedMap,
     );
     _temporaryAnswersCollector.clear();

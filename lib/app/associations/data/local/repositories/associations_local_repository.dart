@@ -1,29 +1,27 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-import 'package:objectbox/objectbox.dart';
 
 import '/core/error_handling/failure.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
 import '/app/associations/data/local/mappers/associations_local_mapper.dart';
 import '/app/associations/data/local/sources/associations_local_service.dart';
-import '/app/categories/data/local/models/category_local_model.dart';
+import '/app/categories/data/local/sources/categories_local_service.dart';
 
 @LazySingleton(as: AssociationsRepository, env: ['local'])
 class AssociationsLocalRepository implements AssociationsRepository {
   final AssociationsLocalService _localService;
-  final Store _store;
+  final CategoriesLocalService _categoriesLocalService;
 
   AssociationsLocalRepository(
     this._localService,
-    this._store,
+    this._categoriesLocalService,
   );
 
   @override
   Future<Either<Failure, List<AssociationEntity>>>
       getRandomAssociationsByCategories(
     List<int>? categoriesIdList,
-    String userUuid,
   ) async {
     try {
       final models = await _localService.getUnansweredAssociations(
@@ -32,7 +30,7 @@ class AssociationsLocalRepository implements AssociationsRepository {
       );
 
       final categoryMap = {
-        for (final c in _store.box<CategoryLocalModel>().getAll())
+        for (final c in await _categoriesLocalService.getAllCategories())
           c.businessId: c,
       };
       final entities =
@@ -46,7 +44,6 @@ class AssociationsLocalRepository implements AssociationsRepository {
 
   @override
   Future<Either<Failure, void>> addManyAssociationHistories(
-    String userUuid,
     Map<int, bool> associations,
   ) async {
     try {

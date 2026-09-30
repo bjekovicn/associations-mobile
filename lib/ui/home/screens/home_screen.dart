@@ -178,7 +178,6 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (_) => BlocProvider(
           create: (_) => GameBloc(
             selectedTime,
-            sharedPreferences.userUuid,
             selectedCategories.map((category) => category.id).toList(),
             getIt<AssociationsRepository>(),
           ),

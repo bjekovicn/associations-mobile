@@ -5,9 +5,8 @@ import '/app/associations/domain/entities/association_entity.dart';
 
 abstract class AssociationsRepository {
   Future<Either<Failure, List<AssociationEntity>>>
-      getRandomAssociationsByCategories(
-          List<int>? categoriesIdList, String userUuid);
+      getRandomAssociationsByCategories(List<int>? categoriesIdList);
 
   Future<Either<Failure, void>> addManyAssociationHistories(
-      String userUuid, Map<int, bool> associations);
+      Map<int, bool> associations);
 }

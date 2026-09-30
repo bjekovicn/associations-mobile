@@ -5,23 +5,24 @@ import '/core/error_handling/failure.dart';
 import '../mappers/associations_remote_mapper.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
+import '/app/settings/domain/repositories/settings_repository.dart';
 import '../models/association_history_remote_model.dart';
 import '../sources/associations_remote_service.dart';
 
 @LazySingleton(as: AssociationsRepository, env: ['remote'])
 class AssociationsRemoteRepository implements AssociationsRepository {
   final AssociationsRemoteService _apiService;
+  final SettingsRepository _settings;
 
-  AssociationsRemoteRepository(this._apiService);
+  AssociationsRemoteRepository(this._apiService, this._settings);
 
   @override
   Future<Either<Failure, List<AssociationEntity>>>
-      getRandomAssociationsByCategories(
-          List<int>? categoriesIdList, String userUuid) async {
+      getRandomAssociationsByCategories(List<int>? categoriesIdList) async {
     try {
       final res = await _apiService.getRandomAssociationsByCategories(
         categoriesIdList,
-        userUuid,
+        _settings.userUuid,
       );
 
       final entities = res.data.map((model) {
@@ -36,11 +37,11 @@ class AssociationsRemoteRepository implements AssociationsRepository {
 
   @override
   Future<Either<Failure, void>> addManyAssociationHistories(
-      String userUuid, Map<int, bool> associations) async {
+      Map<int, bool> associations) async {
     try {
       await _apiService.addManyAssociationHistories(
         AssociationHistoryRemoteModel(
-          userUuid: userUuid,
+          userUuid: _settings.userUuid,
           associations: associations,
         ),
       );
