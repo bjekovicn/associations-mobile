@@ -22,7 +22,7 @@ import '/ui/home/widgets/category_grid_view.dart';
 import '/ui/home/screens/information_screen.dart';
 import '/ui/game/screens/game_active_screen.dart';
 import '/ui/game/screens/game_control_screen.dart';
-import '/app/settings/domain/repositories/settings_repository.dart';
+import '/ui/home/state/settings_cubit.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -168,7 +168,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     final state = homeBloc.state as CategoryLoaded;
 
-    final sharedPreferences = getIt<SettingsRepository>();
+    final useTilt = context.read<SettingsCubit>().state.useTilt;
 
     context.nav.push(
       MaterialPageRoute(
@@ -178,7 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
             param2: state.selectedIds.toList(),
           ),
           child: GameControlScreen(
-            useTilt: sharedPreferences.useTilt,
+            useTilt: useTilt,
             child: GameActiveScreen(),
           ),
         ),

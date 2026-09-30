@@ -105,12 +105,29 @@ zbog `ValueListenable<String> languageListenable`.
 
 **Popravka.** Commit `failure mapper`. `Failure` je čist tip (`code`, `message`). Mapiranje iznimki je u `FailureMapper.fromException` (`core/error_handling/failure_mapper.dart`) koji zovu samo data repozitorijumi. Domain sada importuje samo `fpdart` i vlastite entitete. Dodan `test/failure_mapper_test.dart`.
 
-## 8. `getIt` pozivi iz UI-ja (SKIP)
+## 8. `getIt` pozivi iz UI-ja (DONE, čeka verifikaciju)
 
-**Stanje.** 10 UI fajlova zove `getIt<...>()` (`SettingsRepository`,
-`FeedbackRepository`, `AppConfig`, `SoundPlayerService`).
-To je stil cijelog projekta, pa je ostavljeno. `AppConfig` i `SoundPlayerService`
-su i dalje infrastruktura bez domain apstrakcije.
+**Greška.** 10 UI fajlova je zvalo `getIt<...>()` (`SettingsRepository`,
+`FeedbackRepository`, `AppConfig`, `SoundPlayerService`), a UI je direktno
+koristio `InterstitialAd`, `InAppReview` i `url_launcher`.
+
+**Popravka.** Commit `ui cubits`.
+- `SettingsCubit`, `FeedbackCubit` (`ui/home/state/`) i `ReviewCubit`
+  (`ui/game/state/`), kreirani jednom u `main.dart` kroz `MultiBlocProvider`.
+  Widgeti koriste `context.read/watch/select`.
+- Novi domain servisi: `AdsRepository`, `SoundRepository`, `ReviewRepository`
+  (implementacije u `app/ads`, `app/sound`, `app/review`).
+- `GameBloc` dobio `StartGameEvent` (brojač igara, interstitial, učitavanje) i
+  sam svira zvuk.
+- `getIt` u UI-ju ostaje samo u `main.dart` i `home_screen.dart` (kreiranje
+  blokova).
+
+**Pravila koja su iz ovoga proizašla.**
+- Metode koje vraćaju widgete (`_buildX`) su zabranjene. Ako treba wrapper
+  (npr. `BlocListener`), postaje korijen u `build`, ili posebna widget klasa.
+- State/cubit fajlovi idu u `state/` folder feature-a, pored postojećih blocova.
+
+**Napomena.** `AdBannerWidget` sada traži `adUnitId` (trenutno nije u upotrebi).
 
 ## 9. Ostalo (nije slojevi, ali vrijedi znati)
 

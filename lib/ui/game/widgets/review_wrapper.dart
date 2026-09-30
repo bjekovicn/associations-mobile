@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:in_app_review/in_app_review.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '/core/config/app_config.dart';
-import '/app/feedback/domain/repositories/feedback_repository.dart';
-import '/core/config/app_behavior_config.dart';
-import '/core/config/dependencies_config.dart';
-import '/app/settings/domain/repositories/settings_repository.dart';
+import '/ui/game/state/review_cubit.dart';
+import '/ui/game/state/review_state.dart';
 import '/ui/game/widgets/rate_game_dialog.dart';
 
 class ReviewWrapper extends StatefulWidget {
@@ -30,113 +26,32 @@ class _ReviewWrapperState extends State<ReviewWrapper> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _tryShowReview());
   }
 
-  Future<void> _tryShowReview() async {
-    if (_reviewTriggered) return;
+  void _tryShowReview() {
+    if (_reviewTriggered || !mounted) return;
     _reviewTriggered = true;
 
-    final prefsService = getIt<SettingsRepository>();
-
-    if (prefsService.gameReviewed) return;
-    if (prefsService.gamesPlayed % AppBehaviorConfig.gamesBeforeReviewPrompt !=
-        0) {
-      return;
-    }
-
-    try {
-      if (AppBehaviorConfig.reviewFlow == ReviewFlow.customDialog) {
-        await _handleCustomDialogReview(prefsService);
-      } else {
-        await _requestNativeStoreReview(prefsService);
-      }
-    } catch (e) {
-      debugPrint('Review flow failed: $e');
-    }
+    context.read<ReviewCubit>().checkReviewPrompt();
   }
 
-  Future<void> _handleCustomDialogReview(
-    SettingsRepository prefsService,
-  ) async {
-    if (!mounted) return;
+  Future<void> _showRatingDialog() async {
+    final cubit = context.read<ReviewCubit>();
 
     final result = await showDialog<RatingResult>(
       context: context,
       builder: (_) => const RateGameDialog(),
     );
 
-    if (result == null) return;
+    if (result == null) return cubit.dismissDialog();
 
-    if (result.isNegative) {
-      final feedback = await getIt<FeedbackRepository>().sendGeneralFeedback(
-        comment: 'Rating: ${result.rating} - Komentar: ${result.comment}',
-      );
-      feedback.mapLeft(
-        (failure) => debugPrint('Sending feedback failed: $failure'),
-      );
-      return;
-    }
-
-    await _requestNativeStoreReview(prefsService);
-  }
-
-  Future<void> _requestNativeStoreReview(
-    SettingsRepository prefsService,
-  ) async {
-    final inAppReview = InAppReview.instance;
-
-    try {
-      if (!prefsService.reviewPromptAttempted &&
-          await inAppReview.isAvailable()) {
-        await inAppReview.requestReview();
-        await prefsService.setReviewPromptAttempted(true);
-        return;
-      }
-    } catch (e) {
-      debugPrint('In-app review failed: $e');
-    }
-
-    final reviewOpened = await _openStoreListing(inAppReview);
-    if (reviewOpened) {
-      await prefsService.setReviewPromptAttempted(true);
-      await prefsService.setGameReviewed(true);
-    }
-  }
-
-  Future<bool> _openStoreListing(InAppReview inAppReview) async {
-    try {
-      await inAppReview.openStoreListing();
-      return true;
-    } catch (storeError) {
-      debugPrint('Opening store listing failed: $storeError');
-    }
-
-    final playStoreUri = Uri.tryParse(getIt<AppConfig>().googlePlayUrl);
-    if (playStoreUri == null) return false;
-
-    try {
-      return await launchUrl(
-        playStoreUri,
-        mode: LaunchMode.externalApplication,
-      );
-    } catch (urlError) {
-      debugPrint('Launching Play Store URL failed: $urlError');
-      return false;
-    }
+    await cubit.submitRating(result);
   }
 
   @override
   Widget build(BuildContext context) {
-    return widget.child;
+    return BlocListener<ReviewCubit, ReviewState>(
+      listenWhen: (_, current) => current is ReviewDialogRequested,
+      listener: (_, __) => _showRatingDialog(),
+      child: widget.child,
+    );
   }
-}
-
-class RatingResult {
-  final int rating;
-  final String? comment;
-
-  const RatingResult({
-    required this.rating,
-    this.comment,
-  });
-
-  bool get isNegative => rating <= 3;
 }

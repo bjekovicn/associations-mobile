@@ -1,5 +1,7 @@
 abstract class GameEvent {}
 
+class StartGameEvent extends GameEvent {}
+
 class FetchAssociationsEvent extends GameEvent {}
 
 class UpdateAssociationsHistoryEvent extends GameEvent {}

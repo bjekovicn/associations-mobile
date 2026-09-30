@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '/ui/shared/common_button.dart';
 import '/core/extensions/extensions.dart';
-import '/core/config/dependencies_config.dart';
-import '/app/settings/domain/repositories/settings_repository.dart';
+import '/ui/home/state/settings_cubit.dart';
 
 class GamePrepareScreen extends StatelessWidget {
   const GamePrepareScreen({super.key});
@@ -23,7 +23,7 @@ class GamePrepareScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          getIt<SettingsRepository>().useTilt
+          context.select((SettingsCubit cubit) => cubit.state.useTilt)
               ? Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '/core/config/dependencies_config.dart';
-import '/app/settings/domain/repositories/settings_repository.dart';
+import '/ui/home/state/settings_cubit.dart';
 import '/ui/shared/common_chip.dart';
 import '/ui/game/state/game_bloc.dart';
 import 'report_association_dialog.dart';
@@ -49,7 +48,8 @@ class HistoryTile extends StatelessWidget {
             ),
           ),
           if (association.description != null &&
-              getIt<SettingsRepository>().showDescription)
+              context.select(
+                  (SettingsCubit cubit) => cubit.state.showDescription))
             Text(
               association.description!,
               maxLines: 2,

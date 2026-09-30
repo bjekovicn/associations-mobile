@@ -5,7 +5,7 @@ import '/ui/shared/common_dialog.dart';
 import '/ui/shared/common_wrapper.dart';
 import '/core/extensions/extensions.dart';
 import '/ui/shared/common_text_field.dart';
-import '/ui/game/widgets/review_wrapper.dart';
+import '/ui/game/state/review_state.dart';
 
 class RateGameDialog extends StatefulWidget {
   const RateGameDialog({super.key});

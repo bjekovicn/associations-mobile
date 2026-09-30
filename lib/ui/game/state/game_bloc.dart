@@ -5,6 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
+import '/core/config/app_behavior_config.dart';
+import '/app/ads/domain/repositories/ads_repository.dart';
+import '/app/sound/domain/repositories/sound_repository.dart';
+import '/app/settings/domain/repositories/settings_repository.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
 import '/app/associations/domain/entities/association_answers_collector.dart';
@@ -14,6 +18,9 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   final int seconds;
   final AssociationsRepository repository;
   final List<int> categoriesIdList;
+  final SettingsRepository _settings;
+  final AdsRepository _ads;
+  final SoundRepository _sound;
 
   final _temporaryAnswersCollector = AssociationAnswersCollector();
 
@@ -25,7 +32,11 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     @factoryParam this.seconds,
     @factoryParam this.categoriesIdList,
     this.repository,
+    this._settings,
+    this._ads,
+    this._sound,
   ) : super(InitialGameState()) {
+    on<StartGameEvent>(_onStartGame);
     on<FetchAssociationsEvent>(_onFetchAssociations);
     on<ShowAssociationEvent>(_onShowNewAssociation);
     on<AnswerCorrectEvent>(_onAnswerCorrect);
@@ -36,6 +47,19 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     );
   }
   final _associations = <AssociationEntity>[];
+
+  Future<void> _onStartGame(
+    StartGameEvent event,
+    Emitter<GameState> emit,
+  ) async {
+    await _settings.setGamesPlayed(_settings.gamesPlayed + 1);
+
+    if (_settings.gamesPlayed % AppBehaviorConfig.gamesBeforeAd == 0) {
+      await _ads.showInterstitial();
+    }
+
+    if (!isClosed) add(FetchAssociationsEvent());
+  }
 
   Future<void> _onFetchAssociations(
     FetchAssociationsEvent event,
@@ -87,6 +111,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       correctCount: state.correctCount,
       incorrectCount: state.incorrectCount,
     ));
+    unawaited(_sound.playSwipe());
   }
 
   void _onAnswerCorrect(
@@ -105,6 +130,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       correctCount: state.correctCount + 1,
       incorrectCount: state.incorrectCount,
     ));
+    unawaited(_sound.playCorrect());
   }
 
   void _onAnswerWrong(
@@ -123,6 +149,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       correctCount: state.correctCount,
       incorrectCount: state.incorrectCount + 1,
     ));
+    unawaited(_sound.playIncorrect());
   }
 
   void _onGameEnd(

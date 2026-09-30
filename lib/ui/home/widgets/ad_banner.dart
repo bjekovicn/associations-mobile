@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-import '/core/config/app_config.dart';
-import '/core/config/dependencies_config.dart';
-
 class AdBannerWidget extends StatefulWidget {
-  const AdBannerWidget({super.key});
+  const AdBannerWidget({super.key, required this.adUnitId});
+
+  final String adUnitId;
 
   @override
   State<AdBannerWidget> createState() => _AdBannerWidgetState();
@@ -23,7 +22,7 @@ class _AdBannerWidgetState extends State<AdBannerWidget> {
   void _loadAd() {
     BannerAd(
       size: AdSize(width: 300, height: 60),
-      adUnitId: getIt<AppConfig>().bannerId,
+      adUnitId: widget.adUnitId,
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (ad) {

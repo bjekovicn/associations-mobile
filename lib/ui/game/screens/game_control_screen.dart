@@ -5,21 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-import '/core/config/dependencies_config.dart';
 import 'game_over_screen.dart';
 import '/core/helpers/debouncer.dart';
-import '/core/config/app_config.dart';
 import '/core/config/app_behavior_config.dart';
 import '/ui/game/state/game_bloc.dart';
-import '/core/audio/audio_module.dart';
 import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
 import '/core/extensions/extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../widgets/split_game_screen_overlay.dart';
-import '/app/settings/domain/repositories/settings_repository.dart';
 import '/ui/game/widgets/full_game_screen_overlay.dart';
 
 class GameControlScreen extends StatefulWidget {
@@ -60,34 +55,7 @@ class _GestureScreenState extends State<GameControlScreen> {
       _tiltSubscription = accelerometerEventStream().listen(_handleTilt);
     }
 
-    final prefsService = getIt<SettingsRepository>();
-    prefsService.setGamesPlayed(prefsService.gamesPlayed + 1);
-
-    if (prefsService.gamesPlayed % AppBehaviorConfig.gamesBeforeAd != 0) {
-      return gameBloc.add(FetchAssociationsEvent());
-    }
-
-    InterstitialAd.load(
-      adUnitId: getIt<AppConfig>().interstitialId,
-      request: const AdRequest(),
-      adLoadCallback: InterstitialAdLoadCallback(
-        onAdFailedToLoad: (_) => gameBloc.add(FetchAssociationsEvent()),
-        onAdLoaded: (InterstitialAd ad) {
-          ad.fullScreenContentCallback = FullScreenContentCallback(
-            onAdDismissedFullScreenContent: (ad) {
-              ad.dispose();
-              gameBloc.add(FetchAssociationsEvent());
-            },
-            onAdFailedToShowFullScreenContent: (ad, error) {
-              ad.dispose();
-              gameBloc.add(FetchAssociationsEvent());
-            },
-          );
-
-          ad.show();
-        },
-      ),
-    );
+    gameBloc.add(StartGameEvent());
   }
 
   @override
@@ -129,34 +97,18 @@ class _GestureScreenState extends State<GameControlScreen> {
     );
   }
 
-  void _handleChanges(_, GameState state) async {
-    switch (state) {
-      case NewAssociationGameState():
-        if (getIt<SettingsRepository>().useSound) {
-          await getIt<SoundPlayerService>().playSwipe();
-        }
+  void _handleChanges(_, GameState state) {
+    if (state is! GameOverState) return;
 
-      case WrongAnswerGameState():
-        if (getIt<SettingsRepository>().useSound) {
-          await getIt<SoundPlayerService>().playIncorrect();
-        }
-
-      case CorrectAnswerGameState():
-        if (getIt<SettingsRepository>().useSound) {
-          await getIt<SoundPlayerService>().playCorrect();
-        }
-
-      case GameOverState():
-        _tiltSubscription?.cancel();
-        context.nav.pushReplacement(
-          MaterialPageRoute(
-            builder: (_) => BlocProvider.value(
-              value: gameBloc,
-              child: GameOverScreen(),
-            ),
-          ),
-        );
-    }
+    _tiltSubscription?.cancel();
+    context.nav.pushReplacement(
+      MaterialPageRoute(
+        builder: (_) => BlocProvider.value(
+          value: gameBloc,
+          child: GameOverScreen(),
+        ),
+      ),
+    );
   }
 
   void _handleTap(TapDownDetails details) {

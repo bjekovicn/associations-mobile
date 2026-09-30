@@ -7,7 +7,10 @@ import '/ui/home/state/home_bloc.dart';
 import 'ui/home/screens/home_screen.dart';
 import 'core/config/dependencies_config.dart';
 import '/core/gen/l10n/app_localizations.dart';
-import '/app/settings/domain/repositories/settings_repository.dart';
+import '/ui/game/state/review_cubit.dart';
+import '/ui/home/state/settings_cubit.dart';
+import '/ui/home/state/settings_state.dart';
+import '/ui/home/state/feedback_cubit.dart';
 import '/ui/shared/data_loading_screen.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -16,7 +19,16 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies();
 
-  runApp(const InitialApp());
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => getIt<SettingsCubit>()),
+        BlocProvider(create: (_) => getIt<FeedbackCubit>()),
+        BlocProvider(create: (_) => getIt<ReviewCubit>()),
+      ],
+      child: const InitialApp(),
+    ),
+  );
 }
 
 /// Root app that shows loading screen until database is ready.
@@ -28,8 +40,6 @@ class InitialApp extends StatefulWidget {
 }
 
 class _InitialAppState extends State<InitialApp> {
-  final _settings = getIt<SettingsRepository>();
-  late final _languageChanges = _settings.languageChanges;
   bool _isDataReady = false;
 
   @override
@@ -47,11 +57,10 @@ class _InitialAppState extends State<InitialApp> {
 
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder<String>(
-      initialData: _settings.language,
-      stream: _languageChanges,
-      builder: (context, snapshot) {
-        final language = snapshot.data ?? _settings.language;
+    return BlocBuilder<SettingsCubit, SettingsState>(
+      buildWhen: (previous, current) => previous.language != current.language,
+      builder: (context, settings) {
+        final language = settings.language;
 
         return MaterialApp(
           title: 'Asocijacije',

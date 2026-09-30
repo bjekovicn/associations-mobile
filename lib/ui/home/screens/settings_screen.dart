@@ -1,14 +1,14 @@
 import 'package:associations/core/config/supported_languages.dart';
 import 'package:associations/ui/shared/common_dropdown.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '/core/gen/assets.gen.dart';
 import '/ui/shared/common_switch.dart';
 import '/ui/shared/data_loading_screen.dart';
 import '/ui/shared/common_button.dart';
 import '/core/extensions/extensions.dart';
-import '/core/config/dependencies_config.dart';
-import '/app/settings/domain/repositories/settings_repository.dart';
+import '/ui/home/state/settings_cubit.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -40,12 +40,13 @@ class _SettingsBodyState extends State<_SettingsBody> {
 
   Future<void> _onLanguageChanged(String? value) async {
     if (value == null) return;
-    if (value == getIt<SettingsRepository>().language) return;
+    final settings = context.read<SettingsCubit>();
+    if (value == settings.state.language) return;
 
     setState(() => _isLoading = true);
 
     try {
-      await getIt<SettingsRepository>().changeLanguage(value);
+      await settings.changeLanguage(value);
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
@@ -55,6 +56,7 @@ class _SettingsBodyState extends State<_SettingsBody> {
 
   @override
   Widget build(BuildContext context) {
+    final settings = context.watch<SettingsCubit>();
     final settingsLabelStyle = context.textTheme.labelLarge?.copyWith(
       fontSize: (context.textTheme.labelLarge?.fontSize ?? 16) + 2,
       fontWeight: FontWeight.w700,
@@ -101,8 +103,8 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 _SettingsToggleRow(
                   leftLabel: context.l10n.touchControl,
                   rightLabel: context.l10n.motionControl,
-                  initialValue: getIt<SettingsRepository>().useTilt,
-                  onChanged: getIt<SettingsRepository>().setTilt,
+                  initialValue: settings.state.useTilt,
+                  onChanged: settings.setTilt,
                 ),
                 const SizedBox(height: 40),
 
@@ -121,8 +123,8 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 _SettingsToggleRow(
                   leftLabel: context.l10n.noSound,
                   rightLabel: context.l10n.withSound,
-                  initialValue: getIt<SettingsRepository>().useSound,
-                  onChanged: getIt<SettingsRepository>().setSound,
+                  initialValue: settings.state.useSound,
+                  onChanged: settings.setSound,
                 ),
                 const SizedBox(height: 40),
                 Padding(
@@ -140,10 +142,8 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 _SettingsToggleRow(
                   leftLabel: context.l10n.off,
                   rightLabel: context.l10n.on,
-                  initialValue:
-                      getIt<SettingsRepository>().showDescription,
-                  onChanged:
-                      getIt<SettingsRepository>().setShowDescription,
+                  initialValue: settings.state.showDescription,
+                  onChanged: settings.setShowDescription,
                 ),
                 const SizedBox(height: 40),
                 Padding(
@@ -159,7 +159,7 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 ),
                 const SizedBox(height: 10),
                 CommonDropdown<String>(
-                  value: getIt<SettingsRepository>().language,
+                  value: settings.state.language,
                   items: SupportedLanguage.values
                       .map((lang) => DropdownMenuItem(
                             value: lang.code,
