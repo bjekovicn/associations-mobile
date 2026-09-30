@@ -1,12 +1,12 @@
-import 'package:flutter/foundation.dart';
-
 abstract class SettingsRepository {
   String get userUuid;
   bool get useTilt;
   bool get useSound;
   bool get showDescription;
   String get language;
-  ValueListenable<String> get languageListenable;
+
+  /// Emits the new language code every time the language changes.
+  Stream<String> get languageChanges;
 
   int get gamesPlayed;
   bool get gameReviewed;

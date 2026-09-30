@@ -28,6 +28,8 @@ class InitialApp extends StatefulWidget {
 }
 
 class _InitialAppState extends State<InitialApp> {
+  final _settings = getIt<SettingsRepository>();
+  late final _languageChanges = _settings.languageChanges;
   bool _isDataReady = false;
 
   @override
@@ -45,9 +47,12 @@ class _InitialAppState extends State<InitialApp> {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<String>(
-      valueListenable: getIt<SettingsRepository>().languageListenable,
-      builder: (context, language, _) {
+    return StreamBuilder<String>(
+      initialData: _settings.language,
+      stream: _languageChanges,
+      builder: (context, snapshot) {
+        final language = snapshot.data ?? _settings.language;
+
         return MaterialApp(
           title: 'Asocijacije',
           debugShowCheckedModeBanner: false,

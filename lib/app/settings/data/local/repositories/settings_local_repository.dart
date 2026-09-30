@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart';
+import 'dart:async';
+
 import 'package:injectable/injectable.dart';
 
 import '/core/storage/seed_service.dart';
@@ -28,7 +29,22 @@ class SettingsLocalRepository implements SettingsRepository {
   String get language => _prefs.language;
 
   @override
-  ValueListenable<String> get languageListenable => _prefs.languageNotifier;
+  Stream<String> get languageChanges {
+    final notifier = _prefs.languageNotifier;
+    late final StreamController<String> controller;
+
+    void onChanged() => controller.add(notifier.value);
+
+    controller = StreamController<String>(
+      onListen: () => notifier.addListener(onChanged),
+      onCancel: () {
+        notifier.removeListener(onChanged);
+        controller.close();
+      },
+    );
+
+    return controller.stream;
+  }
 
   @override
   int get gamesPlayed => _prefs.gamesPlayed;
