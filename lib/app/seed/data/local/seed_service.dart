@@ -10,7 +10,7 @@ import '/core/config/supported_languages.dart';
 import '/app/associations/data/local/models/associations_local_model.dart';
 import '/app/associations/data/local/models/answered_association_local_model.dart';
 import '/app/categories/data/local/models/category_local_model.dart';
-import '/core/storage/answered_progress_migration.dart';
+import '/app/associations/data/local/migrations/answered_progress_migration.dart';
 import '/core/storage/database_version_manager.dart';
 import '/core/storage/shared_preferences_module.dart';
 

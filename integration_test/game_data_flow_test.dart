@@ -5,7 +5,7 @@ import 'package:associations/app/associations/data/local/models/associations_loc
 import 'package:associations/app/associations/data/local/sources/associations_local_service.dart';
 import 'package:associations/app/categories/data/local/models/category_local_model.dart';
 import 'package:associations/core/storage/database_version_manager.dart';
-import 'package:associations/core/storage/seed_service.dart';
+import 'package:associations/app/seed/data/local/seed_service.dart';
 import 'package:associations/core/storage/shared_preferences_module.dart';
 import 'package:associations/objectbox.g.dart';
 import 'package:flutter_test/flutter_test.dart';

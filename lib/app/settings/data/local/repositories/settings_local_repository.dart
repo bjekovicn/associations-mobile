@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:injectable/injectable.dart';
 
-import '/core/storage/seed_service.dart';
+import '/app/seed/data/local/seed_service.dart';
 import '/core/storage/shared_preferences_module.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
 
