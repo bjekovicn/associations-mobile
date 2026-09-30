@@ -22,8 +22,8 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       _permanentAnswersCollector;
 
   GameBloc(
-    this.seconds,
-    this.categoriesIdList,
+    @factoryParam this.seconds,
+    @factoryParam this.categoriesIdList,
     this.repository,
   ) : super(InitialGameState()) {
     on<FetchAssociationsEvent>(_onFetchAssociations);

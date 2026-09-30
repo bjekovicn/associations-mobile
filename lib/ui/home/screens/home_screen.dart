@@ -23,8 +23,6 @@ import '/ui/home/screens/information_screen.dart';
 import '/ui/game/screens/game_active_screen.dart';
 import '/ui/game/screens/game_control_screen.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
-import '/app/associations/domain/repositories/associations_repository.dart';
-
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -176,10 +174,9 @@ class _HomeScreenState extends State<HomeScreen> {
     context.nav.push(
       MaterialPageRoute(
         builder: (_) => BlocProvider(
-          create: (_) => GameBloc(
-            selectedTime,
-            selectedCategories.map((category) => category.id).toList(),
-            getIt<AssociationsRepository>(),
+          create: (_) => getIt<GameBloc>(
+            param1: selectedTime,
+            param2: selectedCategories.map((category) => category.id).toList(),
           ),
           child: GameControlScreen(
             useTilt: sharedPreferences.useTilt,
