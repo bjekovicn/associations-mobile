@@ -2,6 +2,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 
 import '/core/error_handling/failure.dart';
+import '/core/error_handling/failure_mapper.dart';
 
 import '/app/categories/domain/entities/category_entity.dart';
 import '/app/categories/domain/repositories/categories_repository.dart';
@@ -23,7 +24,7 @@ class CategoriesLocalRepository implements CategoriesRepository {
 
       return Right(entities);
     } catch (exception) {
-      return Left(Failure.handle(exception));
+      return Left(FailureMapper.fromException(exception));
     }
   }
 }

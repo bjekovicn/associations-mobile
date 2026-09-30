@@ -98,12 +98,12 @@ zbog `ValueListenable<String> languageListenable`.
 - `core/config/dependencies_config.dart` je composition root (injectable) i
   po prirodi zna za sve slojeve, pa mu je import `SeedService`-a u redu.
 
-## 7. `Failure` zavisi od `dio` (SKIP za sada)
+## 7. `Failure` zavisi od `dio` (DONE)
 
 **Greška.** `Failure` (u `core`, koristi ga domain) importuje `dio` jer
 `Failure.handle` zna za `DioException`. Domain interfejsi tako posredno vuku Dio.
 
-**Plan (kasnije).** Čist `Failure` tip, a mapiranje iznimki preseliti u data sloj.
+**Popravka.** Commit `failure mapper`. `Failure` je čist tip (`code`, `message`). Mapiranje iznimki je u `FailureMapper.fromException` (`core/error_handling/failure_mapper.dart`) koji zovu samo data repozitorijumi. Domain sada importuje samo `fpdart` i vlastite entitete. Dodan `test/failure_mapper_test.dart`.
 
 ## 8. `getIt` pozivi iz UI-ja (SKIP)
 

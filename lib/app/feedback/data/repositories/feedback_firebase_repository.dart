@@ -2,6 +2,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 
 import '/core/error_handling/failure.dart';
+import '/core/error_handling/failure_mapper.dart';
 import '/core/firebase/firebase_service.dart';
 import '/app/feedback/domain/repositories/feedback_repository.dart';
 
@@ -26,7 +27,7 @@ class FeedbackFirebaseRepository implements FeedbackRepository {
 
       return const Right(null);
     } catch (exception) {
-      return Left(Failure.handle(exception));
+      return Left(FailureMapper.fromException(exception));
     }
   }
 
@@ -39,7 +40,7 @@ class FeedbackFirebaseRepository implements FeedbackRepository {
 
       return const Right(null);
     } catch (exception) {
-      return Left(Failure.handle(exception));
+      return Left(FailureMapper.fromException(exception));
     }
   }
 }

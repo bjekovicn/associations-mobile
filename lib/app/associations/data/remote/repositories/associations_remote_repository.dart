@@ -2,6 +2,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 
 import '/core/error_handling/failure.dart';
+import '/core/error_handling/failure_mapper.dart';
 import '../mappers/associations_remote_mapper.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
@@ -31,7 +32,7 @@ class AssociationsRemoteRepository implements AssociationsRepository {
 
       return Right(entities);
     } catch (exception) {
-      return Left(Failure.handle(exception));
+      return Left(FailureMapper.fromException(exception));
     }
   }
 
@@ -48,7 +49,7 @@ class AssociationsRemoteRepository implements AssociationsRepository {
 
       return const Right(null);
     } catch (exception) {
-      return Left(Failure.handle(exception));
+      return Left(FailureMapper.fromException(exception));
     }
   }
 }
