@@ -6,7 +6,7 @@ import '/core/config/app_config.dart';
 import '/app/feedback/domain/repositories/feedback_repository.dart';
 import '/core/config/app_behavior_config.dart';
 import '/core/config/dependencies_config.dart';
-import '/core/storage/shared_preferences_module.dart';
+import '/app/settings/domain/repositories/settings_repository.dart';
 import '/ui/game/widgets/rate_game_dialog.dart';
 
 class ReviewWrapper extends StatefulWidget {
@@ -34,7 +34,7 @@ class _ReviewWrapperState extends State<ReviewWrapper> {
     if (_reviewTriggered) return;
     _reviewTriggered = true;
 
-    final prefsService = getIt<SharedPreferencesService>();
+    final prefsService = getIt<SettingsRepository>();
 
     if (prefsService.gameReviewed) return;
     if (prefsService.gamesPlayed % AppBehaviorConfig.gamesBeforeReviewPrompt !=
@@ -54,7 +54,7 @@ class _ReviewWrapperState extends State<ReviewWrapper> {
   }
 
   Future<void> _handleCustomDialogReview(
-    SharedPreferencesService prefsService,
+    SettingsRepository prefsService,
   ) async {
     if (!mounted) return;
 
@@ -79,7 +79,7 @@ class _ReviewWrapperState extends State<ReviewWrapper> {
   }
 
   Future<void> _requestNativeStoreReview(
-    SharedPreferencesService prefsService,
+    SettingsRepository prefsService,
   ) async {
     final inAppReview = InAppReview.instance;
 

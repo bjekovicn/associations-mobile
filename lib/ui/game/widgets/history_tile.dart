@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '/core/config/dependencies_config.dart';
-import '/core/storage/shared_preferences_module.dart';
+import '/app/settings/domain/repositories/settings_repository.dart';
 import '/ui/shared/common_chip.dart';
 import '/ui/game/state/game_bloc.dart';
 import 'report_association_dialog.dart';
@@ -49,7 +49,7 @@ class HistoryTile extends StatelessWidget {
             ),
           ),
           if (association.description != null &&
-              getIt<SharedPreferencesService>().showDescription)
+              getIt<SettingsRepository>().showDescription)
             Text(
               association.description!,
               maxLines: 2,

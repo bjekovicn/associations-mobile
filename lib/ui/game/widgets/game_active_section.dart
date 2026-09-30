@@ -10,7 +10,7 @@ import '/core/extensions/extensions.dart';
 import '/ui/game/widgets/game_timer.dart';
 
 import '/core/config/dependencies_config.dart';
-import '/core/storage/shared_preferences_module.dart';
+import '/app/settings/domain/repositories/settings_repository.dart';
 
 class GameActiveSection extends StatelessWidget {
   const GameActiveSection({
@@ -67,7 +67,7 @@ class GameActiveSection extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           if (state.currentAssociation!.description != null &&
-                              getIt<SharedPreferencesService>().showDescription)
+                              getIt<SettingsRepository>().showDescription)
                             Text(
                               state.currentAssociation!.description!,
                               textAlign: TextAlign.center,

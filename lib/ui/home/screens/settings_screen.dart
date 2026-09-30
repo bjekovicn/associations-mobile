@@ -1,5 +1,4 @@
 import 'package:associations/core/config/supported_languages.dart';
-import 'package:associations/core/storage/seed_service.dart';
 import 'package:associations/ui/shared/common_dropdown.dart';
 import 'package:flutter/material.dart';
 
@@ -9,7 +8,7 @@ import '/ui/shared/data_loading_screen.dart';
 import '/ui/shared/common_button.dart';
 import '/core/extensions/extensions.dart';
 import '/core/config/dependencies_config.dart';
-import '/core/storage/shared_preferences_module.dart';
+import '/app/settings/domain/repositories/settings_repository.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -41,12 +40,12 @@ class _SettingsBodyState extends State<_SettingsBody> {
 
   Future<void> _onLanguageChanged(String? value) async {
     if (value == null) return;
-    if (value == getIt<SharedPreferencesService>().language) return;
+    if (value == getIt<SettingsRepository>().language) return;
 
     setState(() => _isLoading = true);
 
     try {
-      await getIt<SeedService>().reseedForLanguageChange(language: value);
+      await getIt<SettingsRepository>().changeLanguage(value);
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
@@ -102,8 +101,8 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 _SettingsToggleRow(
                   leftLabel: context.l10n.touchControl,
                   rightLabel: context.l10n.motionControl,
-                  initialValue: getIt<SharedPreferencesService>().useTilt,
-                  onChanged: getIt<SharedPreferencesService>().setTilt,
+                  initialValue: getIt<SettingsRepository>().useTilt,
+                  onChanged: getIt<SettingsRepository>().setTilt,
                 ),
                 const SizedBox(height: 40),
 
@@ -122,8 +121,8 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 _SettingsToggleRow(
                   leftLabel: context.l10n.noSound,
                   rightLabel: context.l10n.withSound,
-                  initialValue: getIt<SharedPreferencesService>().useSound,
-                  onChanged: getIt<SharedPreferencesService>().setSound,
+                  initialValue: getIt<SettingsRepository>().useSound,
+                  onChanged: getIt<SettingsRepository>().setSound,
                 ),
                 const SizedBox(height: 40),
                 Padding(
@@ -142,9 +141,9 @@ class _SettingsBodyState extends State<_SettingsBody> {
                   leftLabel: context.l10n.off,
                   rightLabel: context.l10n.on,
                   initialValue:
-                      getIt<SharedPreferencesService>().showDescription,
+                      getIt<SettingsRepository>().showDescription,
                   onChanged:
-                      getIt<SharedPreferencesService>().setShowDescription,
+                      getIt<SettingsRepository>().setShowDescription,
                 ),
                 const SizedBox(height: 40),
                 Padding(
@@ -160,7 +159,7 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 ),
                 const SizedBox(height: 10),
                 CommonDropdown<String>(
-                  value: getIt<SharedPreferencesService>().language,
+                  value: getIt<SettingsRepository>().language,
                   items: SupportedLanguage.values
                       .map((lang) => DropdownMenuItem(
                             value: lang.code,

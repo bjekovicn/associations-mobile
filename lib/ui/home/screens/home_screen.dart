@@ -22,7 +22,7 @@ import '/ui/home/widgets/category_grid_view.dart';
 import '/ui/home/screens/information_screen.dart';
 import '/ui/game/screens/game_active_screen.dart';
 import '/ui/game/screens/game_control_screen.dart';
-import '/core/storage/shared_preferences_module.dart';
+import '/app/settings/domain/repositories/settings_repository.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -171,7 +171,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final state = homeBloc.state as CategoryLoaded;
     final selectedCategories = state.categories.where((e) => e.isSelected);
 
-    final sharedPreferences = getIt<SharedPreferencesService>();
+    final sharedPreferences = getIt<SettingsRepository>();
 
     context.nav.push(
       MaterialPageRoute(

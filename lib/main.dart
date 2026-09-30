@@ -7,8 +7,9 @@ import '/ui/home/state/home_bloc.dart';
 import 'ui/home/screens/home_screen.dart';
 import 'core/config/dependencies_config.dart';
 import '/core/gen/l10n/app_localizations.dart';
-import '/core/storage/shared_preferences_module.dart';
+import '/app/settings/domain/repositories/settings_repository.dart';
 import '/ui/shared/data_loading_screen.dart';
+
 final navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
@@ -45,7 +46,7 @@ class _InitialAppState extends State<InitialApp> {
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<String>(
-      valueListenable: getIt<SharedPreferencesService>().languageNotifier,
+      valueListenable: getIt<SettingsRepository>().languageListenable,
       builder: (context, language, _) {
         return MaterialApp(
           title: 'Asocijacije',

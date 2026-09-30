@@ -19,7 +19,7 @@ import '/ui/game/state/game_state.dart';
 import '/core/extensions/extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../widgets/split_game_screen_overlay.dart';
-import '/core/storage/shared_preferences_module.dart';
+import '/app/settings/domain/repositories/settings_repository.dart';
 import '/ui/game/widgets/full_game_screen_overlay.dart';
 
 class GameControlScreen extends StatefulWidget {
@@ -60,7 +60,7 @@ class _GestureScreenState extends State<GameControlScreen> {
       _tiltSubscription = accelerometerEventStream().listen(_handleTilt);
     }
 
-    final prefsService = getIt<SharedPreferencesService>();
+    final prefsService = getIt<SettingsRepository>();
     prefsService.setGamesPlayed(prefsService.gamesPlayed + 1);
 
     if (prefsService.gamesPlayed % AppBehaviorConfig.gamesBeforeAd != 0) {
@@ -132,17 +132,17 @@ class _GestureScreenState extends State<GameControlScreen> {
   void _handleChanges(_, GameState state) async {
     switch (state) {
       case NewAssociationGameState():
-        if (getIt<SharedPreferencesService>().useSound) {
+        if (getIt<SettingsRepository>().useSound) {
           await getIt<SoundPlayerService>().playSwipe();
         }
 
       case WrongAnswerGameState():
-        if (getIt<SharedPreferencesService>().useSound) {
+        if (getIt<SettingsRepository>().useSound) {
           await getIt<SoundPlayerService>().playIncorrect();
         }
 
       case CorrectAnswerGameState():
-        if (getIt<SharedPreferencesService>().useSound) {
+        if (getIt<SettingsRepository>().useSound) {
           await getIt<SoundPlayerService>().playCorrect();
         }
 

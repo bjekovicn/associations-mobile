@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '/ui/shared/common_button.dart';
 import '/core/extensions/extensions.dart';
 import '/core/config/dependencies_config.dart';
-import '/core/storage/shared_preferences_module.dart';
+import '/app/settings/domain/repositories/settings_repository.dart';
 
 class GamePrepareScreen extends StatelessWidget {
   const GamePrepareScreen({super.key});
@@ -23,7 +23,7 @@ class GamePrepareScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          getIt<SharedPreferencesService>().useTilt
+          getIt<SettingsRepository>().useTilt
               ? Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
