@@ -1646,7 +1646,7 @@
                          },
                          {
                              "id":  2255,
-                             "name":  "Guakamole",
+                             "name":  "Gvakamole",
                              "description":  null,
                              "categoryId":  8
                          },
@@ -2354,7 +2354,7 @@
                          },
                          {
                              "id":  2375,
-                             "name":  "Farski ostrovi",
+                             "name":  "Farska ostrva",
                              "description":  null,
                              "categoryId":  7
                          },
@@ -2816,7 +2816,7 @@
                          },
                          {
                              "id":  2454,
-                             "name":  "Jägermeister",
+                             "name":  "Jegermajster",
                              "description":  null,
                              "categoryId":  8
                          },
@@ -10567,12 +10567,6 @@
                              "categoryId":  6
                          },
                          {
-                             "id":  3766,
-                             "name":  "Meter",
-                             "description":  null,
-                             "categoryId":  6
-                         },
-                         {
                              "id":  14319,
                              "name":  "Frekvencija",
                              "description":  null,
@@ -11330,7 +11324,7 @@
                          },
                          {
                              "id":  3910,
-                             "name":  "Maska za kisik",
+                             "name":  "Maska za kiseonik",
                              "description":  null,
                              "categoryId":  6
                          },
@@ -13330,7 +13324,7 @@
                              "id":  4238,
                              "name":  "Kljun",
                              "description":  null,
-                             "categoryId":  6
+                             "categoryId":  12
                          },
                          {
                              "id":  4239,
@@ -14811,12 +14805,6 @@
                          {
                              "id":  4487,
                              "name":  "Boje za slikanje",
-                             "description":  null,
-                             "categoryId":  6
-                         },
-                         {
-                             "id":  4488,
-                             "name":  "Kanvas",
                              "description":  null,
                              "categoryId":  6
                          },
@@ -38569,12 +38557,6 @@
                              "categoryId":  12
                          },
                          {
-                             "id":  8479,
-                             "name":  "Rakat",
-                             "description":  null,
-                             "categoryId":  12
-                         },
-                         {
                              "id":  8480,
                              "name":  "Ocelot",
                              "description":  null,
@@ -47061,12 +47043,6 @@
                          {
                              "id":  9915,
                              "name":  "Žutotrbi mukač",
-                             "description":  null,
-                             "categoryId":  12
-                         },
-                         {
-                             "id":  9916,
-                             "name":  "Crveni mukač",
                              "description":  null,
                              "categoryId":  12
                          },
