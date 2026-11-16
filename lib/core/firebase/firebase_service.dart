@@ -10,18 +10,29 @@ class FirebaseReportService {
 
   FirebaseReportService();
 
-  Future<User?> _ensureAuthenticated() async {
-    User? user = _auth.currentUser;
-    if (user == null) {
-      try {
-        UserCredential userCredential = await _auth.signInAnonymously();
-        user = userCredential.user;
-      } catch (e) {
-        log('[FIREBASE AUTH ERROR] $e');
-        return null;
-      }
+  Future<User?>? _pendingSignIn;
+
+  Future<User?> _ensureAuthenticated() {
+    final user = _auth.currentUser;
+    if (user != null) {
+      return Future.value(user);
     }
-    return user;
+
+    // Concurrent callers share one sign-in, so they cannot create two
+    // different anonymous users.
+    return _pendingSignIn ??= _signInAnonymously().whenComplete(() {
+      _pendingSignIn = null;
+    });
+  }
+
+  Future<User?> _signInAnonymously() async {
+    try {
+      final userCredential = await _auth.signInAnonymously();
+      return userCredential.user;
+    } catch (e) {
+      log('[FIREBASE AUTH ERROR] $e');
+      return null;
+    }
   }
 
   Future<void> reportAssociation({

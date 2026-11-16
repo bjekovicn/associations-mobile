@@ -10,6 +10,14 @@ class FeedbackCubit extends Cubit<FeedbackState> {
   FeedbackCubit(this._repository) : super(const FeedbackState());
 
   Future<void> sendGeneralFeedback(String comment) async {
+    if (state.isSending) {
+      return;
+    }
+    emit(const FeedbackState(
+      kind: FeedbackKind.general,
+      status: FeedbackStatus.sending,
+    ));
+
     final result = await _repository.sendGeneralFeedback(comment: comment);
 
     emit(FeedbackState(
@@ -24,6 +32,14 @@ class FeedbackCubit extends Cubit<FeedbackState> {
     required String category,
     required String report,
   }) async {
+    if (state.isSending) {
+      return;
+    }
+    emit(const FeedbackState(
+      kind: FeedbackKind.associationReport,
+      status: FeedbackStatus.sending,
+    ));
+
     final result = await _repository.reportAssociation(
       association: association,
       category: category,

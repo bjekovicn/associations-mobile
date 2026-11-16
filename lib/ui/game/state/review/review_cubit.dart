@@ -12,6 +12,7 @@ class ReviewCubit extends Cubit<ReviewState> {
   final SettingsRepository _settings;
   final ReviewRepository _reviewRepository;
   final FeedbackRepository _feedbackRepository;
+  bool _isSubmitting = false;
 
   ReviewCubit(
     this._settings,
@@ -40,17 +41,25 @@ class ReviewCubit extends Cubit<ReviewState> {
   }
 
   Future<void> submitRating(RatingResult result) async {
-    emit(ReviewIdle());
-
-    if (result.isNegative) {
-      final feedback = await _feedbackRepository.sendGeneralFeedback(
-        comment: 'Rating: ${result.rating} - Komentar: ${result.comment}',
-      );
-      feedback.mapLeft((failure) => log('Sending feedback failed: $failure'));
+    if (_isSubmitting) {
       return;
     }
+    _isSubmitting = true;
+    emit(ReviewIdle());
 
-    await _reviewRepository.requestStoreReview();
+    try {
+      if (result.isNegative) {
+        final feedback = await _feedbackRepository.sendGeneralFeedback(
+          comment: 'Rating: ${result.rating} - Komentar: ${result.comment}',
+        );
+        feedback.mapLeft((failure) => log('Sending feedback failed: $failure'));
+        return;
+      }
+
+      await _reviewRepository.requestStoreReview();
+    } finally {
+      _isSubmitting = false;
+    }
   }
 
   void dismissDialog() => emit(ReviewIdle());

@@ -59,7 +59,7 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
   Widget build(BuildContext context) {
     return BlocListener<FeedbackCubit, FeedbackState>(
       listenWhen: (_, current) =>
-          current.kind == FeedbackKind.associationReport,
+          current.kind == FeedbackKind.associationReport && !current.isSending,
       listener: _onReportResult,
       child: CommonDialog(
         children: [
@@ -87,10 +87,12 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
           ValueListenableBuilder<TextEditingValue>(
             valueListenable: _controller,
             builder: (context, value, _) {
-              final isEmpty = value.text.trim().isEmpty;
+              final isSending =
+                  context.select((FeedbackCubit cubit) => cubit.state.isSending);
+              final isDisabled = value.text.trim().isEmpty || isSending;
               return CommonButton(
-                onPressed: isEmpty ? null : _submit,
-                disabled: isEmpty,
+                onPressed: isDisabled ? null : _submit,
+                disabled: isDisabled,
                 text: context.l10n.send,
               );
             },

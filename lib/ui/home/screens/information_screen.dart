@@ -128,10 +128,12 @@ class _InformationScreenState extends State<InformationScreen> {
                   ValueListenableBuilder<TextEditingValue>(
                     valueListenable: _controller,
                     builder: (context, value, _) {
-                      final isEmpty = value.text.trim().isEmpty;
+                      final isSending = context
+                          .select((FeedbackCubit cubit) => cubit.state.isSending);
+                      final isDisabled = value.text.trim().isEmpty || isSending;
                       return CommonButton(
-                        onPressed: isEmpty ? null : _submit,
-                        disabled: isEmpty,
+                        onPressed: isDisabled ? null : _submit,
+                        disabled: isDisabled,
                         type: ButtonType.secondary,
                         text: context.l10n.sendSuggestion,
                       );
