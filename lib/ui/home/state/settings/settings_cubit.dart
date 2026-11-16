@@ -1,8 +1,6 @@
 import 'dart:async';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-
 import '/ui/home/state/settings/settings_state.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
 

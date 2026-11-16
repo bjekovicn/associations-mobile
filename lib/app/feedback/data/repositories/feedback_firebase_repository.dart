@@ -1,6 +1,5 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-
 import '/core/error_handling/failure.dart';
 import '/core/error_handling/failure_mapper.dart';
 import '/core/firebase/firebase_service.dart';

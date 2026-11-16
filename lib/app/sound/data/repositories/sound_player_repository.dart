@@ -1,5 +1,4 @@
 import 'package:injectable/injectable.dart';
-
 import '/core/audio/audio_module.dart';
 import '/app/sound/domain/repositories/sound_repository.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';

@@ -1,8 +1,7 @@
-import 'package:associations/core/config/supported_languages.dart';
-import 'package:associations/ui/shared/widgets/inputs/common_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import '/core/config/supported_languages.dart';
+import '/ui/shared/widgets/inputs/common_dropdown.dart';
 import '/core/gen/assets.gen.dart';
 import '/ui/shared/widgets/inputs/common_switch.dart';
 import '/ui/shared/screens/data_loading_screen.dart';

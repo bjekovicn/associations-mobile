@@ -1,12 +1,10 @@
 import 'dart:developer';
-
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
-
 import '/core/config/app_config.dart';
 import '/core/config/dependencies_config.dart';
 import '/app/categories/data/remote/sources/categories_remote_service.dart';
-import '../../app/associations/data/remote/sources/associations_remote_service.dart';
+import '/app/associations/data/remote/sources/associations_remote_service.dart';
 
 @module
 abstract class DioNetworkModule {

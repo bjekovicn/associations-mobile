@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-
 import '/ui/home/state/home/home_bloc.dart';
 import 'ui/home/screens/home_screen.dart';
 import 'core/config/dependencies_config.dart';

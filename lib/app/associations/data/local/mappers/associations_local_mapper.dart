@@ -1,4 +1,4 @@
-import '../models/associations_local_model.dart';
+import '/app/associations/data/local/models/associations_local_model.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/categories/domain/entities/category_entity.dart';
 import '/app/categories/data/local/models/category_local_model.dart';

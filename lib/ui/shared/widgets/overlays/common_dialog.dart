@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '/core/gen/assets.gen.dart';
 import '/core/extensions/extensions.dart';
 

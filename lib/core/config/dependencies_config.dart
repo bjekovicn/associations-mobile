@@ -1,12 +1,10 @@
 import 'dart:developer';
-
-import 'package:associations/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-
+import '/firebase_options.dart';
 import 'dependencies_config.config.dart';
 import '/app/seed/data/local/seed_service.dart';
 import '/core/storage/shared_preferences_module.dart';

@@ -1,14 +1,13 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-
 import '/core/error_handling/failure.dart';
 import '/core/error_handling/failure_mapper.dart';
-import '../mappers/associations_remote_mapper.dart';
+import '/app/associations/data/remote/mappers/associations_remote_mapper.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
-import '../models/association_history_remote_model.dart';
-import '../sources/associations_remote_service.dart';
+import '/app/associations/data/remote/models/association_history_remote_model.dart';
+import '/app/associations/data/remote/sources/associations_remote_service.dart';
 
 @LazySingleton(as: AssociationsRepository, env: ['remote'])
 class AssociationsRemoteRepository implements AssociationsRepository {

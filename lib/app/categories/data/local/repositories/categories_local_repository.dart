@@ -1,9 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-
 import '/core/error_handling/failure.dart';
 import '/core/error_handling/failure_mapper.dart';
-
 import '/app/categories/domain/entities/category_entity.dart';
 import '/app/categories/domain/repositories/categories_repository.dart';
 import '/app/categories/data/local/mappers/category_local_mappers.dart';

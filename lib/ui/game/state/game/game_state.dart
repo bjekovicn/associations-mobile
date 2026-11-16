@@ -1,6 +1,5 @@
-import 'package:associations/core/error_handling/failure.dart';
 import 'package:equatable/equatable.dart';
-
+import '/core/error_handling/failure.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 
 abstract class GameState extends Equatable {

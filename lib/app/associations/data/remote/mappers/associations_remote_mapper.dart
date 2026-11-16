@@ -1,6 +1,5 @@
-import 'package:associations/app/categories/data/remote/mappers/category_remote_mappers.dart';
-
-import '../models/association_remote_model.dart';
+import '/app/categories/data/remote/mappers/category_remote_mappers.dart';
+import '/app/associations/data/remote/models/association_remote_model.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 
 extension AssociationRemoteModelMapper on AssociationRemoteModel {

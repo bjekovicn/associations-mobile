@@ -1,7 +1,6 @@
 import 'package:injectable/injectable.dart';
 import 'package:objectbox/objectbox.dart';
-
-import '../models/category_local_model.dart';
+import '/app/categories/data/local/models/category_local_model.dart';
 
 @lazySingleton
 class CategoriesLocalService {

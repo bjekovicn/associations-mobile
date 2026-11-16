@@ -1,5 +1,5 @@
 import '/app/categories/domain/entities/category_entity.dart';
-import '../models/category_remote_model.dart';
+import '/app/categories/data/remote/models/category_remote_model.dart';
 
 extension CategoryRemoteModelMapper on CategoryRemoteModel {
   CategoryEntity toEntity() {

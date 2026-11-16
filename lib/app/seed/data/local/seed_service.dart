@@ -4,9 +4,7 @@ import 'dart:isolate';
 import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
 import 'package:objectbox/objectbox.dart';
-
 import '/core/config/supported_languages.dart';
-
 import '/app/associations/data/local/models/associations_local_model.dart';
 import '/app/associations/data/local/models/answered_association_local_model.dart';
 import '/app/categories/data/local/models/category_local_model.dart';

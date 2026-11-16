@@ -1,9 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
-
-import '../models/association_history_remote_model.dart';
-import '../models/association_remote_model.dart';
-import '../models/association_report_remote_model.dart';
+import '/app/associations/data/remote/models/association_history_remote_model.dart';
+import '/app/associations/data/remote/models/association_remote_model.dart';
+import '/app/associations/data/remote/models/association_report_remote_model.dart';
 
 part 'associations_remote_service.g.dart';
 

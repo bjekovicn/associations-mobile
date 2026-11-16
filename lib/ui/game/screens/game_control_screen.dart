@@ -1,11 +1,10 @@
 import 'dart:math';
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'game_over_screen.dart';
 import '/core/helpers/debouncer.dart';
 import '/core/config/app_behavior_config.dart';
@@ -13,7 +12,6 @@ import '/ui/game/state/game/game_bloc.dart';
 import '/ui/game/state/game/game_event.dart';
 import '/ui/game/state/game/game_state.dart';
 import '/core/extensions/extensions.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import '/ui/game/widgets/overlays/split_game_screen_overlay.dart';
 import '/ui/game/widgets/overlays/full_game_screen_overlay.dart';
 

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '/ui/shared/widgets/overlays/common_wrapper.dart';
 import '/core/extensions/extensions.dart';
 import '/app/categories/domain/entities/category_entity.dart';

@@ -1,5 +1,4 @@
 import 'package:json_annotation/json_annotation.dart';
-
 import '/app/categories/data/remote/models/category_remote_model.dart';
 
 part 'association_remote_model.g.dart';

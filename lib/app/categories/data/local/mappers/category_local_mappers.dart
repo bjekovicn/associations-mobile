@@ -1,5 +1,5 @@
 import '/app/categories/domain/entities/category_entity.dart';
-import '../models/category_local_model.dart';
+import '/app/categories/data/local/models/category_local_model.dart';
 
 extension CategoryLocalModelMapper on CategoryLocalModel {
   CategoryEntity toEntity() {

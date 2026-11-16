@@ -1,4 +1,4 @@
-import 'package:associations/app/categories/domain/entities/category_entity.dart';
+import '/app/categories/domain/entities/category_entity.dart';
 
 class AssociationEntity {
   final int id;
