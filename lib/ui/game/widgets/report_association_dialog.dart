@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '/ui/shared/common_button.dart';
-import '/ui/shared/common_dialog.dart';
+import '/ui/shared/widgets/common_button.dart';
+import '/ui/shared/widgets/overlays/common_dialog.dart';
 import '/core/extensions/extensions.dart';
-import '/ui/home/state/feedback_cubit.dart';
-import '/ui/home/state/feedback_state.dart';
+import '/ui/home/state/feedback/feedback_cubit.dart';
+import '/ui/home/state/feedback/feedback_state.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 
 class ReportAssociationDialog extends StatefulWidget {

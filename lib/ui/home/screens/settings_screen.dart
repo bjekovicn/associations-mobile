@@ -1,14 +1,14 @@
 import 'package:associations/core/config/supported_languages.dart';
-import 'package:associations/ui/shared/common_dropdown.dart';
+import 'package:associations/ui/shared/widgets/inputs/common_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '/core/gen/assets.gen.dart';
-import '/ui/shared/common_switch.dart';
-import '/ui/shared/data_loading_screen.dart';
-import '/ui/shared/common_button.dart';
+import '/ui/shared/widgets/inputs/common_switch.dart';
+import '/ui/shared/screens/data_loading_screen.dart';
+import '/ui/shared/widgets/common_button.dart';
 import '/core/extensions/extensions.dart';
-import '/ui/home/state/settings_cubit.dart';
+import '/ui/home/state/settings/settings_cubit.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});

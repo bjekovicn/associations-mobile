@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '/core/extensions/extensions.dart';
-import '/ui/shared/common_error.dart';
-import '/ui/game/state/game_bloc.dart';
-import '/ui/game/state/game_state.dart';
+import '/ui/shared/widgets/status/common_error.dart';
+import '/ui/game/state/game/game_bloc.dart';
+import '/ui/game/state/game/game_state.dart';
 import '/ui/game/screens/game_prepare_screen.dart';
-import '/ui/game/widgets/game_active_section.dart';
+import '/ui/game/widgets/active/game_active_section.dart';
 
 class GameActiveScreen extends StatelessWidget {
   const GameActiveScreen({super.key});

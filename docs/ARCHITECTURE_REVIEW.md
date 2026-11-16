@@ -112,8 +112,8 @@ zbog `ValueListenable<String> languageListenable`.
 koristio `InterstitialAd`, `InAppReview` i `url_launcher`.
 
 **Popravka.** Commit `ui cubits`.
-- `SettingsCubit`, `FeedbackCubit` (`ui/home/state/`) i `ReviewCubit`
-  (`ui/game/state/`), kreirani jednom u `main.dart` kroz `MultiBlocProvider`.
+- `SettingsCubit`, `FeedbackCubit` (`ui/home/state/<name>/`) i `ReviewCubit`
+  (`ui/game/state/review/`), kreirani jednom u `main.dart` kroz `MultiBlocProvider`.
   Widgeti koriste `context.read/watch/select`.
 - Novi domain servisi: `AdsRepository`, `SoundRepository`, `ReviewRepository`
   (implementacije u `app/ads`, `app/sound`, `app/review`).

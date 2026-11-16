@@ -9,13 +9,13 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import 'game_over_screen.dart';
 import '/core/helpers/debouncer.dart';
 import '/core/config/app_behavior_config.dart';
-import '/ui/game/state/game_bloc.dart';
-import '/ui/game/state/game_event.dart';
-import '/ui/game/state/game_state.dart';
+import '/ui/game/state/game/game_bloc.dart';
+import '/ui/game/state/game/game_event.dart';
+import '/ui/game/state/game/game_state.dart';
 import '/core/extensions/extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../widgets/split_game_screen_overlay.dart';
-import '/ui/game/widgets/full_game_screen_overlay.dart';
+import '/ui/game/widgets/overlays/split_game_screen_overlay.dart';
+import '/ui/game/widgets/overlays/full_game_screen_overlay.dart';
 
 class GameControlScreen extends StatefulWidget {
   final Widget child;

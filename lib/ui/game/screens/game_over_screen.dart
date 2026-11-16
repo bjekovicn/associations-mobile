@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '/core/gen/assets.gen.dart';
-import '/ui/game/state/game_bloc.dart';
-import '/ui/shared/common_button.dart';
-import '/ui/game/state/game_state.dart';
-import '/ui/game/widgets/game_score.dart';
+import '/ui/game/state/game/game_bloc.dart';
+import '/ui/shared/widgets/common_button.dart';
+import '/ui/game/state/game/game_state.dart';
+import '/ui/game/widgets/active/game_score.dart';
 import '/core/extensions/extensions.dart';
 import '/ui/game/widgets/history_tile.dart';
-import '/ui/game/widgets/review_wrapper.dart';
+import '/ui/game/widgets/review/review_wrapper.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 
 class GameOverScreen extends StatefulWidget {

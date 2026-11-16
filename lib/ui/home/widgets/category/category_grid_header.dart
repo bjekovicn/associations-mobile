@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '/ui/shared/common_button.dart';
-import '/ui/home/state/home_bloc.dart';
-import '/ui/home/state/home_event.dart';
-import '/ui/home/state/home_state.dart';
+import '/ui/shared/widgets/common_button.dart';
+import '/ui/home/state/home/home_bloc.dart';
+import '/ui/home/state/home/home_event.dart';
+import '/ui/home/state/home/home_state.dart';
 import '/core/extensions/extensions.dart';
 
 class CategoryGridHeader extends StatelessWidget {
