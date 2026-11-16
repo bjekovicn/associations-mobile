@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '/core/extensions/extensions.dart';
+
 enum DropdownType { primary, secondary, tertiary }
 
 enum DropdownSize { small, medium, large }
@@ -28,7 +30,6 @@ class CommonDropdown<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeColor = const Color(0xff371F41);
     final isEnabled = !disabled && onChanged != null;
 
     return Opacity(
@@ -40,21 +41,20 @@ class CommonDropdown<T> extends StatelessWidget {
             initialValue: value,
             hint: hint != null ? Text(hint!) : null,
             isExpanded: true,
-            icon: Icon(Icons.keyboard_arrow_down_rounded, color: themeColor),
+            icon: Icon(Icons.keyboard_arrow_down_rounded,
+                color: context.colors.primary),
             decoration: InputDecoration(
               contentPadding: _padding(),
               filled: true,
               fillColor: Colors.transparent,
-              enabledBorder: _border(themeColor),
-              focusedBorder: _border(themeColor, width: 2.5),
-              disabledBorder: _border(Colors.grey.shade300),
+              enabledBorder: _border(context.colors.primary),
+              focusedBorder: _border(context.colors.primary, width: 2.5),
+              disabledBorder: _border(context.colors.disabledBorder),
             ),
-            style: TextStyle(
-              fontSize: _fontSize(),
-              fontWeight: FontWeight.w600,
-              color: themeColor,
+            style: _textStyle(context).copyWith(
+              color: context.colors.primary,
             ),
-            dropdownColor: Colors.white,
+            dropdownColor: context.colors.surface,
             borderRadius: BorderRadius.circular(16),
             menuMaxHeight: 300,
             items: items.map((item) {
@@ -62,10 +62,8 @@ class CommonDropdown<T> extends StatelessWidget {
                 value: item.value,
                 enabled: item.enabled,
                 child: DefaultTextStyle(
-                  style: TextStyle(
-                    fontSize: _fontSize(),
-                    fontWeight: FontWeight.w500,
-                    color: themeColor,
+                  style: _textStyle(context).copyWith(
+                    color: context.colors.primary,
                   ),
                   child: item.child,
                 ),
@@ -88,6 +86,12 @@ class CommonDropdown<T> extends StatelessWidget {
     );
   }
 
+  TextStyle _textStyle(BuildContext context) => switch (size) {
+        DropdownSize.small => context.textTheme.labelLarge!,
+        DropdownSize.medium => context.textTheme.titleSmall!,
+        DropdownSize.large => context.textTheme.titleMedium!,
+      };
+
   EdgeInsets _padding() => switch (size) {
         DropdownSize.small =>
           const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
@@ -95,11 +99,5 @@ class CommonDropdown<T> extends StatelessWidget {
           const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
         DropdownSize.large =>
           const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-      };
-
-  double _fontSize() => switch (size) {
-        DropdownSize.small => 13,
-        DropdownSize.medium => 15,
-        DropdownSize.large => 17,
       };
 }

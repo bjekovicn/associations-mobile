@@ -20,7 +20,9 @@ enum SupportedLanguage {
       Set.unmodifiable(values.map((v) => v.code));
 
   static SupportedLanguage? fromCode(String? code) {
-    if (code == null || code.isEmpty) return null;
+    if (code == null || code.isEmpty) {
+      return null;
+    }
     return SupportedLanguage.values.cast<SupportedLanguage?>().firstWhere(
           (v) => v!.code == code,
           orElse: () => null,

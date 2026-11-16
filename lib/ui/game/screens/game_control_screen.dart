@@ -98,7 +98,9 @@ class _GestureScreenState extends State<GameControlScreen> {
   }
 
   void _handleChanges(_, GameState state) {
-    if (state is! GameOverState) return;
+    if (state is! GameOverState) {
+      return;
+    }
 
     _tiltSubscription?.cancel();
     context.nav.pushReplacement(
@@ -112,7 +114,9 @@ class _GestureScreenState extends State<GameControlScreen> {
   }
 
   void _handleTap(TapDownDetails details) {
-    if (_isTiltUsed || gameBloc.state is! NewAssociationGameState) return;
+    if (_isTiltUsed || gameBloc.state is! NewAssociationGameState) {
+      return;
+    }
 
     final screenWidth = MediaQuery.of(context).size.width;
     final tapPosition = details.globalPosition.dx;
@@ -127,7 +131,9 @@ class _GestureScreenState extends State<GameControlScreen> {
   }
 
   void _handleTilt(AccelerometerEvent event) {
-    if (!_isTiltUsed) return;
+    if (!_isTiltUsed) {
+      return;
+    }
 
     if (gameBloc.state is InitialGameState || gameBloc.state is GameOverState) {
       return;
@@ -142,7 +148,9 @@ class _GestureScreenState extends State<GameControlScreen> {
     final hasAnswered = gameBloc.state is CorrectAnswerGameState ||
         gameBloc.state is WrongAnswerGameState;
 
-    if (!hasAnswered && inNeutralZone) return;
+    if (!hasAnswered && inNeutralZone) {
+      return;
+    }
 
     if (hasAnswered && inNeutralZone) {
       return _tiltDebouncer(

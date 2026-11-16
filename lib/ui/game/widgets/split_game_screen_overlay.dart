@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '/core/extensions/extensions.dart';
+
 class SplitGameScreenOverlay extends StatelessWidget {
   const SplitGameScreenOverlay({super.key});
 
@@ -9,12 +11,12 @@ class SplitGameScreenOverlay extends StatelessWidget {
       children: [
         Expanded(
           child: Container(
-            color: Colors.green.withValues(alpha: 0.6),
+            color: context.colors.successOverlay,
           ),
         ),
         Expanded(
           child: Container(
-            color: Colors.red.withValues(alpha: 0.5),
+            color: context.colors.errorOverlayLight,
           ),
         ),
       ],

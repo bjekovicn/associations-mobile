@@ -19,7 +19,9 @@ class GameActionsSwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<GameBloc, GameState>(
       builder: (_, state) {
-        if (state is! NewAssociationGameState) return SizedBox();
+        if (state is! NewAssociationGameState) {
+          return SizedBox();
+        }
 
         return Positioned(
           left: 0,
@@ -30,10 +32,7 @@ class GameActionsSwitch extends StatelessWidget {
             children: [
               Text(
                 context.l10n.touchControl,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: context.textTheme.titleMedium,
               ),
               const SizedBox(width: 8),
               CommonSwitch(
@@ -43,10 +42,7 @@ class GameActionsSwitch extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 context.l10n.motionControl,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: context.textTheme.titleMedium,
               ),
             ],
           ),

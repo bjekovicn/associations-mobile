@@ -57,11 +57,9 @@ class GameActiveSection extends StatelessWidget {
                             state.currentAssociation!.name,
                             textAlign: TextAlign.center,
                             style: context.textTheme.headlineLarge!.copyWith(
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: 1.2,
                               color: state is! NewAssociationGameState
-                                  ? Colors.white
-                                  : Colors.black,
+                                  ? context.colors.onStatus
+                                  : context.colors.ink,
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -73,8 +71,8 @@ class GameActiveSection extends StatelessWidget {
                               textAlign: TextAlign.center,
                               style: context.textTheme.headlineSmall!.copyWith(
                                 color: state is! NewAssociationGameState
-                                    ? Colors.white
-                                    : Colors.black,
+                                    ? context.colors.onStatus
+                                    : context.colors.ink,
                               ),
                             ),
                         ],

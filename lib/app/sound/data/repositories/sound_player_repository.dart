@@ -13,16 +13,22 @@ class SoundPlayerRepository implements SoundRepository {
 
   @override
   Future<void> playSwipe() async {
-    if (_settings.useSound) await _player.playSwipe();
+    if (_settings.useSound) {
+      await _player.playSwipe();
+    }
   }
 
   @override
   Future<void> playCorrect() async {
-    if (_settings.useSound) await _player.playCorrect();
+    if (_settings.useSound) {
+      await _player.playCorrect();
+    }
   }
 
   @override
   Future<void> playIncorrect() async {
-    if (_settings.useSound) await _player.playIncorrect();
+    if (_settings.useSound) {
+      await _player.playIncorrect();
+    }
   }
 }

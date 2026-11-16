@@ -33,7 +33,9 @@ class _RateGameDialogState extends State<RateGameDialog> {
       return;
     }
 
-    if (_showCommentInput && _trimmedComment.isEmpty) return;
+    if (_showCommentInput && _trimmedComment.isEmpty) {
+      return;
+    }
 
     context.nav.pop(
       RatingResult(
@@ -50,7 +52,7 @@ class _RateGameDialogState extends State<RateGameDialog> {
         Text(
           context.l10n.rateOurGame,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: context.textTheme.titleMedium,
         ),
         const SizedBox(height: 20),
         CommonWrapper(
@@ -60,7 +62,7 @@ class _RateGameDialogState extends State<RateGameDialog> {
                 return IconButton(
                   icon: Icon(
                     index < _selectedStars ? Icons.star : Icons.star_border,
-                    color: Colors.amber,
+                    color: context.colors.accent,
                     size: 44,
                   ),
                   onPressed: () {
@@ -87,8 +89,8 @@ class _RateGameDialogState extends State<RateGameDialog> {
           valueListenable: _commentController,
           builder: (context, value, _) {
             final trimmedComment = value.text.trim();
-            final isDisabled =
-                _selectedStars == 0 || (_showCommentInput && trimmedComment.isEmpty);
+            final isDisabled = _selectedStars == 0 ||
+                (_showCommentInput && trimmedComment.isEmpty);
             return Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [

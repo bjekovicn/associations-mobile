@@ -27,7 +27,9 @@ class CategoryListTile extends StatelessWidget {
                       fit: BoxFit.cover,
                     )
                   : null,
-              color: category.photo == null ? Colors.purple.shade200 : null,
+              color: category.photo == null
+                  ? context.colors.categoryPlaceholder
+                  : null,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
@@ -39,13 +41,13 @@ class CategoryListTile extends StatelessWidget {
                     category.name,
                     textAlign: TextAlign.center,
                     style: context.textTheme.bodyLarge!.copyWith(
-                      color:
-                          category.photo == null ? Colors.amber : Colors.white,
-                      fontWeight: FontWeight.w500,
+                      color: category.photo == null
+                          ? context.colors.accent
+                          : context.colors.onImage,
                       shadows: [
                         Shadow(
                           blurRadius: 6.0,
-                          color: Colors.black,
+                          color: context.colors.ink,
                           offset: Offset(2, 2),
                         ),
                       ],

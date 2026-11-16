@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '/core/extensions/extensions.dart';
+
 enum ButtonType { primary, secondary, tertiary }
 
 enum ButtonSize { small, medium, large }
@@ -23,7 +25,6 @@ class CommonButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isEnabled = !disabled;
-
     return InkWell(
       onTap: isEnabled ? onPressed : null,
       borderRadius: BorderRadius.circular(16),
@@ -33,7 +34,7 @@ class CommonButton extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             color: switch (type) {
-              ButtonType.primary => const Color(0xff371F41),
+              ButtonType.primary => context.colors.primary,
               ButtonType.secondary => Colors.transparent,
               ButtonType.tertiary => Colors.transparent,
             },
@@ -52,11 +53,11 @@ class CommonButton extends StatelessWidget {
               border: switch (type) {
                 ButtonType.primary => Border.all(
                     width: 4,
-                    color: const Color(0xff371F41),
+                    color: context.colors.primary,
                   ),
                 ButtonType.secondary => Border.all(
                     width: 4,
-                    color: const Color(0xff371F41),
+                    color: context.colors.primary,
                   ),
                 ButtonType.tertiary => Border.all(
                     width: 4,
@@ -68,14 +69,8 @@ class CommonButton extends StatelessWidget {
                     begin: Alignment.bottomLeft,
                     end: Alignment.topLeft,
                     colors: isEnabled
-                        ? [
-                            const Color(0xff371F41),
-                            Colors.purple.withValues(alpha: 0.6),
-                          ]
-                        : [
-                            Colors.grey.shade600,
-                            Colors.grey.shade500,
-                          ],
+                        ? context.colors.primaryGradientColors
+                        : context.colors.disabledGradientColors,
                   ),
                 ButtonType.secondary => null,
                 ButtonType.tertiary => null,
@@ -84,17 +79,16 @@ class CommonButton extends StatelessWidget {
             child: Text(
               text,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: switch (size) {
-                  ButtonSize.small => 14,
-                  ButtonSize.medium => 16,
-                  ButtonSize.large => 18,
-                },
+              style: switch (size) {
+                ButtonSize.small => context.textTheme.labelLarge!,
+                ButtonSize.medium => context.textTheme.titleSmall!,
+                ButtonSize.large => context.textTheme.titleMedium!,
+              }
+                  .copyWith(
                 color: switch (type) {
-                  ButtonType.primary => Colors.amber,
-                  ButtonType.secondary => const Color(0xff371F41),
-                  ButtonType.tertiary => const Color(0xff371F41),
+                  ButtonType.primary => context.colors.onPrimary,
+                  ButtonType.secondary => context.colors.primary,
+                  ButtonType.tertiary => context.colors.primary,
                 },
               ),
             ),

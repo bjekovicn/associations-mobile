@@ -23,6 +23,7 @@ import '/ui/home/screens/information_screen.dart';
 import '/ui/game/screens/game_active_screen.dart';
 import '/ui/game/screens/game_control_screen.dart';
 import '/ui/home/state/settings_cubit.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -54,7 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Color(0xffead39d),
+        backgroundColor: context.colors.background,
         body: Container(
           height: double.infinity,
           decoration: BoxDecoration(
@@ -78,7 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       icon: Icon(
                         size: 28,
                         Icons.info,
-                        color: Color(0xff371F41),
+                        color: context.colors.primary,
                       ),
                     ),
                     IconButton(
@@ -86,13 +87,15 @@ class _HomeScreenState extends State<HomeScreen> {
                         await context.nav.push(
                           MaterialPageRoute(builder: (_) => SettingsScreen()),
                         );
-                        if (!context.mounted) return;
+                        if (!context.mounted) {
+                          return;
+                        }
                         context.read<HomeBloc>().add(FetchCategories());
                       },
                       icon: Icon(
                         size: 28,
                         Icons.settings,
-                        color: Color(0xff371F41),
+                        color: context.colors.primary,
                       ),
                     ),
                   ],
@@ -102,7 +105,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 PlayButton(
                   onTap: () async {
                     final selectedTime = await _showTimeSelectionSheet();
-                    if (selectedTime == null) return;
+                    if (selectedTime == null) {
+                      return;
+                    }
                     _startGame(selectedTime);
                   },
                 ),
@@ -164,7 +169,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _startGame(int selectedTime) async {
     final homeBloc = context.read<HomeBloc>();
-    if (homeBloc.state is! CategoryLoaded) return;
+    if (homeBloc.state is! CategoryLoaded) {
+      return;
+    }
 
     final state = homeBloc.state as CategoryLoaded;
 

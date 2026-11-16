@@ -40,7 +40,7 @@ class _GameOverScreenState extends State<GameOverScreen> {
             scrolledUnderElevation: 0,
             backgroundColor: Colors.transparent,
           ),
-          backgroundColor: Color(0xffead39d),
+          backgroundColor: context.colors.background,
           body: Container(
             height: double.infinity,
             decoration: BoxDecoration(
@@ -76,7 +76,7 @@ class _GameOverScreenState extends State<GameOverScreen> {
                     child: Text(
                       context.l10n.errorInAssociation,
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontWeight: FontWeight.w500),
+                      style: context.textTheme.labelLarge,
                     ),
                   ),
                   //

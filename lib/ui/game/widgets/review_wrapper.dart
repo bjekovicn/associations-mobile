@@ -27,7 +27,9 @@ class _ReviewWrapperState extends State<ReviewWrapper> {
   }
 
   void _tryShowReview() {
-    if (_reviewTriggered || !mounted) return;
+    if (_reviewTriggered || !mounted) {
+      return;
+    }
     _reviewTriggered = true;
 
     context.read<ReviewCubit>().checkReviewPrompt();
@@ -41,7 +43,9 @@ class _ReviewWrapperState extends State<ReviewWrapper> {
       builder: (_) => const RateGameDialog(),
     );
 
-    if (result == null) return cubit.dismissDialog();
+    if (result == null) {
+      return cubit.dismissDialog();
+    }
 
     await cubit.submitRating(result);
   }

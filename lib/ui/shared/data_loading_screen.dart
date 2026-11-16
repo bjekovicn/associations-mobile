@@ -32,23 +32,21 @@ class DataLoadingScreen extends StatelessWidget {
                   Icon(
                     Icons.hourglass_top_rounded,
                     size: 72,
-                    color: Color(0xff371F41).withValues(alpha: 0.9),
+                    color: context.colors.primary.withValues(alpha: 0.9),
                   ),
                   const SizedBox(height: 32),
                   Text(
                     context.l10n.loadingDataTitle,
-                    style: context.textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xff371F41),
+                    style: context.textTheme.headlineMedium!.copyWith(
+                      color: context.colors.primary,
                     ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 24),
                   Text(
                     context.l10n.loadingDataMessage,
-                    style: context.textTheme.bodyLarge?.copyWith(
-                      color: Color(0xff371F41).withValues(alpha: 0.9),
-                      height: 1.5,
+                    style: context.textTheme.bodyLarge!.copyWith(
+                      color: context.colors.primary.withValues(alpha: 0.9),
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -59,10 +57,10 @@ class DataLoadingScreen extends StatelessWidget {
                       vertical: 12,
                     ),
                     decoration: BoxDecoration(
-                      color: Color(0xff371F41).withValues(alpha: 0.15),
+                      color: context.colors.primary.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: Color(0xff371F41).withValues(alpha: 0.3),
+                        color: context.colors.primary.withValues(alpha: 0.3),
                         width: 1,
                       ),
                     ),
@@ -72,15 +70,14 @@ class DataLoadingScreen extends StatelessWidget {
                         Icon(
                           Icons.schedule_rounded,
                           size: 20,
-                          color: Color(0xff371F41).withValues(alpha: 0.8),
+                          color: context.colors.primary.withValues(alpha: 0.8),
                         ),
                         const SizedBox(width: 8),
                         Flexible(
                           child: Text(
                             context.l10n.loadingDataDuration,
-                            style: context.textTheme.bodyMedium?.copyWith(
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xff371F41),
+                            style: context.textTheme.labelLarge!.copyWith(
+                              color: context.colors.primary,
                             ),
                             textAlign: TextAlign.center,
                           ),

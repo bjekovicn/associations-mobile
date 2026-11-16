@@ -26,12 +26,12 @@ class HistoryTile extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
       decoration: BoxDecoration(
         color: !isCorrect
-            ? Colors.red.withValues(alpha: 0.6)
-            : Colors.green.withValues(alpha: 0.6),
+            ? context.colors.errorOverlay
+            : context.colors.successOverlay,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           width: 3,
-          color: !isCorrect ? Colors.red : Colors.green,
+          color: !isCorrect ? context.colors.error : context.colors.success,
         ),
       ),
       child: Column(
@@ -41,23 +41,17 @@ class HistoryTile extends StatelessWidget {
           Text(
             association.name,
             maxLines: 2,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              overflow: TextOverflow.ellipsis,
-            ),
+            overflow: TextOverflow.ellipsis,
+            style: context.textTheme.titleMedium,
           ),
           if (association.description != null &&
-              context.select(
-                  (SettingsCubit cubit) => cubit.state.showDescription))
+              context
+                  .select((SettingsCubit cubit) => cubit.state.showDescription))
             Text(
               association.description!,
               maxLines: 2,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w300,
-                overflow: TextOverflow.ellipsis,
-              ),
+              overflow: TextOverflow.ellipsis,
+              style: context.textTheme.bodyLarge,
             ),
           Padding(
             padding: const EdgeInsets.only(top: 8.0),
@@ -75,7 +69,7 @@ class HistoryTile extends StatelessWidget {
                   onTap: () => _showReportModal(context),
                   child: CommonChip(
                     text: context.l10n.report,
-                    color: Colors.red,
+                    color: context.colors.error,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 14,
                       vertical: 6,

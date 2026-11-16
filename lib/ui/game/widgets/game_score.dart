@@ -22,11 +22,11 @@ class GameScore extends StatelessWidget {
       alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
       decoration: BoxDecoration(
-        color: isCorrect ? Colors.green : Colors.red,
+        color: isCorrect ? context.colors.success : context.colors.error,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
+            color: context.colors.shadow,
             blurRadius: 6,
             spreadRadius: 2,
             offset: Offset(2, 2),
@@ -37,8 +37,7 @@ class GameScore extends StatelessWidget {
         child: Text(
           '${isCorrect ? context.l10n.correct : context.l10n.incorrect}: $count',
           style: context.textTheme.headlineSmall!.copyWith(
-            color: Colors.white,
-            fontWeight: FontWeight.w500,
+            color: context.colors.onStatus,
           ),
         ),
       ),

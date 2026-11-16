@@ -58,7 +58,9 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       await _ads.showInterstitial();
     }
 
-    if (!isClosed) add(FetchAssociationsEvent());
+    if (!isClosed) {
+      add(FetchAssociationsEvent());
+    }
   }
 
   Future<void> _onFetchAssociations(
@@ -81,7 +83,9 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     UpdateAssociationsHistoryEvent event,
     Emitter<GameState> emit,
   ) async {
-    if (_temporaryAnswersCollector.isEmpty()) return;
+    if (_temporaryAnswersCollector.isEmpty()) {
+      return;
+    }
 
     await repository.addManyAssociationHistories(
       _temporaryAnswersCollector.answersFormattedMap,
@@ -118,7 +122,9 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     AnswerCorrectEvent event,
     Emitter<GameState> emit,
   ) async {
-    if (state is! NewAssociationGameState) return;
+    if (state is! NewAssociationGameState) {
+      return;
+    }
 
     //RECORD THE CORRECT ANSWER
     final association = state.currentAssociation!;
@@ -137,7 +143,9 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     AnswerWrongEvent event,
     Emitter<GameState> emit,
   ) async {
-    if (state is! NewAssociationGameState) return;
+    if (state is! NewAssociationGameState) {
+      return;
+    }
 
     //RECORD THE INCORRECT ANSWER
     final association = state.currentAssociation!;

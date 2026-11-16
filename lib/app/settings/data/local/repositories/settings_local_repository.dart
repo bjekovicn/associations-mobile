@@ -77,7 +77,9 @@ class SettingsLocalRepository implements SettingsRepository {
 
   @override
   Future<void> changeLanguage(String language) async {
-    if (language == _prefs.language) return;
+    if (language == _prefs.language) {
+      return;
+    }
 
     await _seedService.reseedForLanguageChange(language: language);
   }

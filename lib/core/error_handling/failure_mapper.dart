@@ -64,7 +64,9 @@ class FailureMapper {
           //
           default:
             final data = error.response?.data;
-            if (data is String) return Failure(statusCode, data);
+            if (data is String) {
+              return Failure(statusCode, data);
+            }
 
             return ResponseStatus.defaultError.failure;
         }

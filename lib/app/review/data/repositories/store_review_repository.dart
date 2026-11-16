@@ -45,7 +45,9 @@ class StoreReviewRepository implements ReviewRepository {
     }
 
     final playStoreUri = Uri.tryParse(_config.googlePlayUrl);
-    if (playStoreUri == null) return false;
+    if (playStoreUri == null) {
+      return false;
+    }
 
     try {
       return await launchUrl(

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '/core/extensions/extensions.dart';
+
 class GameTypeChip extends StatelessWidget {
   const GameTypeChip({
     super.key,
@@ -24,7 +26,7 @@ class GameTypeChip extends StatelessWidget {
           color: color,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.3),
+              color: context.colors.shadow,
               blurRadius: 6,
               spreadRadius: 2,
               offset: Offset(2, 2),

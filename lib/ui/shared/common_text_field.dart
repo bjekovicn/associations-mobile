@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '/core/extensions/extensions.dart';
+
 class CommonTextField extends StatelessWidget {
   const CommonTextField({
     super.key,
@@ -17,13 +19,11 @@ class CommonTextField extends StatelessWidget {
       maxLength: 500,
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: TextStyle(
-          fontSize: 12,
-        ),
+        hintStyle: context.textTheme.bodySmall,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.all(Radius.circular(12)),
         ),
-        fillColor: Colors.white,
+        fillColor: context.colors.surface,
         filled: true,
       ),
     );

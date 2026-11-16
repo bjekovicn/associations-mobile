@@ -55,7 +55,9 @@ class AssociationsLocalService {
       final reusable = answered.where((answeredItem) {
         final assoc =
             associationsByBusinessId[answeredItem.associationBusinessId];
-        if (assoc == null) return false;
+        if (assoc == null) {
+          return false;
+        }
 
         return categoryIds == null ||
             categoryIds.isEmpty ||
@@ -65,7 +67,9 @@ class AssociationsLocalService {
       for (final answeredItem in reusable) {
         final assoc =
             associationsByBusinessId[answeredItem.associationBusinessId];
-        if (assoc == null) continue;
+        if (assoc == null) {
+          continue;
+        }
 
         result.add(assoc);
         _answeredBox.remove(answeredItem.objectBoxId);

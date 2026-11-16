@@ -42,7 +42,7 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
       messenger.showSnackBar(
         SnackBar(
           content: Text(l10n.errorReportSuccess),
-          backgroundColor: Colors.green,
+          backgroundColor: context.colors.success,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -67,10 +67,7 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
           Text(
             '${context.l10n.reportAssociationError}\n${widget.association.name}',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: context.textTheme.titleMedium,
           ),
           const SizedBox(height: 20),
           TextField(
@@ -79,13 +76,11 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
             maxLength: _maxLength,
             decoration: InputDecoration(
               hintText: context.l10n.reportErrorHint,
-              hintStyle: TextStyle(
-                fontSize: 12,
-              ),
+              hintStyle: context.textTheme.bodySmall,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.all(Radius.circular(12)),
               ),
-              fillColor: Colors.white,
+              fillColor: context.colors.surface,
               filled: true,
             ),
           ),
@@ -108,7 +103,9 @@ class _ReportAssociationDialogState extends State<ReportAssociationDialog> {
 
   void _submit() {
     final trimmedComment = _trimmedComment;
-    if (trimmedComment.isEmpty) return;
+    if (trimmedComment.isEmpty) {
+      return;
+    }
 
     context.read<FeedbackCubit>().reportAssociation(
           association: widget.association.name,

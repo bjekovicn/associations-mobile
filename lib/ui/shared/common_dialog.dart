@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '/core/gen/assets.gen.dart';
+import '/core/extensions/extensions.dart';
 
 class CommonDialog extends StatelessWidget {
   const CommonDialog({
@@ -15,7 +16,7 @@ class CommonDialog extends StatelessWidget {
     return Dialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      backgroundColor: const Color(0xffead39d),
+      backgroundColor: context.colors.background,
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
@@ -41,7 +42,7 @@ class CommonDialog extends StatelessWidget {
               child: IconButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 icon: const Icon(Icons.close),
-                color: const Color(0xff371F41),
+                color: context.colors.primary,
                 tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
               ),
             ),

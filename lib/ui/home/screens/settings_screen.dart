@@ -23,7 +23,7 @@ class SettingsScreen extends StatelessWidget {
           scrolledUnderElevation: 0,
           backgroundColor: Colors.transparent,
         ),
-        backgroundColor: Color(0xffead39d),
+        backgroundColor: context.colors.background,
         body: _SettingsBody(),
       ),
     );
@@ -39,14 +39,17 @@ class _SettingsBodyState extends State<_SettingsBody> {
   bool _isLoading = false;
 
   Future<void> _onLanguageChanged(String? value) async {
-    if (value == null) return;
-    final settings = context.read<SettingsCubit>();
-    if (value == settings.state.language) return;
+    if (value == null) {
+      return;
+    }
+    if (value == context.read<SettingsCubit>().state.language) {
+      return;
+    }
 
     setState(() => _isLoading = true);
 
     try {
-      await settings.changeLanguage(value);
+      await context.read<SettingsCubit>().changeLanguage(value);
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
@@ -56,12 +59,6 @@ class _SettingsBodyState extends State<_SettingsBody> {
 
   @override
   Widget build(BuildContext context) {
-    final settings = context.watch<SettingsCubit>();
-    final settingsLabelStyle = context.textTheme.labelLarge?.copyWith(
-      fontSize: (context.textTheme.labelLarge?.fontSize ?? 16) + 2,
-      fontWeight: FontWeight.w700,
-    );
-
     return Stack(
       children: [
         Container(
@@ -81,9 +78,7 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 const SizedBox(height: 50),
                 Text(
                   context.l10n.settings,
-                  style: context.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: context.textTheme.headlineSmall,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 70),
@@ -94,7 +89,7 @@ class _SettingsBodyState extends State<_SettingsBody> {
                     alignment: Alignment.center,
                     child: Text(
                       context.l10n.selectControlsForGame,
-                      style: settingsLabelStyle,
+                      style: context.textTheme.titleSmall,
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -103,8 +98,8 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 _SettingsToggleRow(
                   leftLabel: context.l10n.touchControl,
                   rightLabel: context.l10n.motionControl,
-                  initialValue: settings.state.useTilt,
-                  onChanged: settings.setTilt,
+                  initialValue: context.watch<SettingsCubit>().state.useTilt,
+                  onChanged: context.read<SettingsCubit>().setTilt,
                 ),
                 const SizedBox(height: 40),
 
@@ -114,7 +109,7 @@ class _SettingsBodyState extends State<_SettingsBody> {
                     alignment: Alignment.center,
                     child: Text(
                       context.l10n.enableSoundEffect,
-                      style: settingsLabelStyle,
+                      style: context.textTheme.titleSmall,
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -123,8 +118,8 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 _SettingsToggleRow(
                   leftLabel: context.l10n.noSound,
                   rightLabel: context.l10n.withSound,
-                  initialValue: settings.state.useSound,
-                  onChanged: settings.setSound,
+                  initialValue: context.watch<SettingsCubit>().state.useSound,
+                  onChanged: context.read<SettingsCubit>().setSound,
                 ),
                 const SizedBox(height: 40),
                 Padding(
@@ -133,7 +128,7 @@ class _SettingsBodyState extends State<_SettingsBody> {
                     alignment: Alignment.center,
                     child: Text(
                       context.l10n.enableDescription,
-                      style: settingsLabelStyle,
+                      style: context.textTheme.titleSmall,
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -142,8 +137,9 @@ class _SettingsBodyState extends State<_SettingsBody> {
                 _SettingsToggleRow(
                   leftLabel: context.l10n.off,
                   rightLabel: context.l10n.on,
-                  initialValue: settings.state.showDescription,
-                  onChanged: settings.setShowDescription,
+                  initialValue:
+                      context.watch<SettingsCubit>().state.showDescription,
+                  onChanged: context.read<SettingsCubit>().setShowDescription,
                 ),
                 const SizedBox(height: 40),
                 Padding(
@@ -152,14 +148,14 @@ class _SettingsBodyState extends State<_SettingsBody> {
                     alignment: Alignment.center,
                     child: Text(
                       context.l10n.selectLanguage,
-                      style: settingsLabelStyle,
+                      style: context.textTheme.titleSmall,
                       textAlign: TextAlign.center,
                     ),
                   ),
                 ),
                 const SizedBox(height: 10),
                 CommonDropdown<String>(
-                  value: settings.state.language,
+                  value: context.watch<SettingsCubit>().state.language,
                   items: SupportedLanguage.values
                       .map((lang) => DropdownMenuItem(
                             value: lang.code,
@@ -209,10 +205,6 @@ class _SettingsToggleRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = context.textTheme.bodyMedium?.copyWith(
-      fontWeight: FontWeight.w500,
-    );
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Row(
@@ -221,7 +213,7 @@ class _SettingsToggleRow extends StatelessWidget {
           Expanded(
             child: Text(
               leftLabel,
-              style: textStyle,
+              style: context.textTheme.labelLarge,
               textAlign: TextAlign.right,
             ),
           ),
@@ -234,7 +226,7 @@ class _SettingsToggleRow extends StatelessWidget {
           Expanded(
             child: Text(
               rightLabel,
-              style: textStyle,
+              style: context.textTheme.labelLarge,
               textAlign: TextAlign.left,
             ),
           ),

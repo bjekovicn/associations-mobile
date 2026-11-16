@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '/core/gen/assets.gen.dart';
+import '/core/extensions/extensions.dart';
 
 class CommonBottomSheet extends StatelessWidget {
   const CommonBottomSheet({
@@ -39,10 +40,7 @@ class CommonBottomSheet extends StatelessWidget {
             title: Text(
               title,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+              style: context.textTheme.titleMedium,
             ),
           ),
           body: Column(

@@ -10,9 +10,7 @@ class CategoriesInfo extends StatelessWidget {
     return Text(
       context.l10n.categoriesInfo,
       textAlign: TextAlign.center,
-      style: context.textTheme.labelLarge!.copyWith(
-        fontWeight: FontWeight.w500,
-      ),
+      style: context.textTheme.labelLarge,
     );
   }
 }

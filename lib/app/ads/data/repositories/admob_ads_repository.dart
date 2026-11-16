@@ -17,7 +17,9 @@ class AdMobAdsRepository implements AdsRepository {
     final completer = Completer<void>();
 
     void complete() {
-      if (!completer.isCompleted) completer.complete();
+      if (!completer.isCompleted) {
+        completer.complete();
+      }
     }
 
     InterstitialAd.load(

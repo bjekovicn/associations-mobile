@@ -28,7 +28,9 @@ class _InformationScreenState extends State<InformationScreen> {
 
   void _submit() {
     final trimmedComment = _trimmedComment;
-    if (trimmedComment.isEmpty) return;
+    if (trimmedComment.isEmpty) {
+      return;
+    }
 
     context.read<FeedbackCubit>().sendGeneralFeedback(trimmedComment);
   }
@@ -39,7 +41,7 @@ class _InformationScreenState extends State<InformationScreen> {
       context.sm.showSnackBar(
         SnackBar(
           content: Text(context.l10n.successfullySent),
-          backgroundColor: Colors.green,
+          backgroundColor: context.colors.success,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -69,11 +71,11 @@ class _InformationScreenState extends State<InformationScreen> {
             leading: IconButton(
               onPressed: context.nav.pop,
               icon: const Icon(Icons.close),
-              color: const Color(0xff371F41),
+              color: context.colors.primary,
               tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
             ),
           ),
-          backgroundColor: Color(0xffead39d),
+          backgroundColor: context.colors.background,
           body: Container(
             height: double.infinity,
             width: double.infinity,
@@ -92,17 +94,13 @@ class _InformationScreenState extends State<InformationScreen> {
                   Text(
                     context.l10n.shareYourOpinion,
                     textAlign: TextAlign.center,
-                    style: context.textTheme.headlineSmall!.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: context.textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 30),
                   Text(
                     context.l10n.yourVoiceMatters,
                     textAlign: TextAlign.start,
-                    style: context.textTheme.titleMedium!.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: context.textTheme.titleSmall,
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -114,9 +112,7 @@ class _InformationScreenState extends State<InformationScreen> {
                   Text(
                     context.l10n.whatCanYouSuggest,
                     textAlign: TextAlign.center,
-                    style: context.textTheme.titleMedium!.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: context.textTheme.titleSmall,
                   ),
                   const SizedBox(height: 4),
                   Text(

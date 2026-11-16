@@ -28,14 +28,13 @@ class PlayButton extends StatelessWidget {
                 Icon(
                   Icons.play_arrow_outlined,
                   size: 40,
-                  color: Colors.amber,
+                  color: context.colors.onPrimary,
                 ),
                 Text(
                   context.l10n.startGame,
                   textAlign: TextAlign.center,
                   style: context.textTheme.titleLarge!.copyWith(
-                    color: Colors.amber,
-                    fontWeight: FontWeight.w500,
+                    color: context.colors.onPrimary,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -46,21 +45,21 @@ class PlayButton extends StatelessWidget {
             builder: (_, state) {
               if (state is CategoryLoaded && state.hasSelection) {
                 return GameTypeChip(
-                  color: Colors.amber,
+                  color: context.colors.accent,
                   child: Text(
                     context.l10n.customGame,
                     style: context.textTheme.labelMedium!.copyWith(
-                      color: Color(0xff371F41),
+                      color: context.colors.primary,
                     ),
                   ),
                 );
               }
               return GameTypeChip(
-                color: Color(0xff371F41),
+                color: context.colors.primary,
                 child: Text(
                   context.l10n.randomGame,
                   style: context.textTheme.labelMedium!.copyWith(
-                    color: Colors.amber,
+                    color: context.colors.onPrimary,
                   ),
                 ),
               );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '/core/extensions/extensions.dart';
 import '/ui/shared/common_error.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/state/game_state.dart';
@@ -13,11 +14,19 @@ class GameActiveScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: context.select((GameBloc bloc) {
-        if (bloc.state is CorrectAnswerGameState) return Colors.green[600];
-        if (bloc.state is WrongAnswerGameState) return Colors.red[800];
-        return Colors.transparent;
-      }),
+      backgroundColor: switch (context.select<GameBloc, bool?>((bloc) {
+        if (bloc.state is CorrectAnswerGameState) {
+          return true;
+        }
+        if (bloc.state is WrongAnswerGameState) {
+          return false;
+        }
+        return null;
+      })) {
+        true => context.colors.successBackground,
+        false => context.colors.errorBackground,
+        null => Colors.transparent,
+      },
       body: BlocBuilder<GameBloc, GameState>(
         builder: (_, state) {
           if (state is GameErrorState) {

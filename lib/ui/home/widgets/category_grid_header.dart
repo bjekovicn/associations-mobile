@@ -22,9 +22,7 @@ class CategoryGridHeader extends StatelessWidget {
           children: [
             Text(
               context.l10n.categories,
-              style: context.textTheme.headlineSmall!.copyWith(
-                fontWeight: FontWeight.w500,
-              ),
+              style: context.textTheme.headlineSmall,
             ),
             if (state is CategoryLoaded && state.hasSelection)
               CommonButton(

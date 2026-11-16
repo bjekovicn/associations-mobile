@@ -22,8 +22,11 @@ class ReviewCubit extends Cubit<ReviewState> {
   ) : super(ReviewIdle());
 
   Future<void> checkReviewPrompt() async {
-    if (_settings.gameReviewed) return;
-    if (_settings.gamesPlayed % AppBehaviorConfig.gamesBeforeReviewPrompt != 0) {
+    if (_settings.gameReviewed) {
+      return;
+    }
+    if (_settings.gamesPlayed % AppBehaviorConfig.gamesBeforeReviewPrompt !=
+        0) {
       return;
     }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '/core/extensions/extensions.dart';
 import '/ui/home/state/home_bloc.dart';
 import '/ui/home/state/home_event.dart';
 import '/ui/home/state/home_state.dart';
@@ -46,7 +47,7 @@ class CategoryGridView extends StatelessWidget {
                           state.isSelected(category.id)
                               ? Icons.check_box
                               : Icons.check_box_outline_blank,
-                          color: Colors.black,
+                          color: context.colors.ink,
                         )
                       : null,
                 ),

@@ -23,10 +23,10 @@ class CommonChip extends StatelessWidget {
           ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: color ?? Colors.purple,
+        color: color ?? context.colors.secondary,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
+            color: context.colors.shadow,
             blurRadius: 6,
             spreadRadius: 2,
             offset: Offset(2, 2),
@@ -36,7 +36,9 @@ class CommonChip extends StatelessWidget {
       child: Text(
         text,
         textAlign: TextAlign.center,
-        style: context.textTheme.labelLarge!.copyWith(color: Colors.white),
+        style: context.textTheme.labelLarge!.copyWith(
+          color: context.colors.onSecondary,
+        ),
       ),
     );
   }

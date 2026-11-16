@@ -17,10 +17,7 @@ class GamePrepareScreen extends StatelessWidget {
           Text(
             context.l10n.gameStartsSoon,
             textAlign: TextAlign.center,
-            style: context.textTheme.headlineSmall!.copyWith(
-              fontWeight: FontWeight.bold,
-              letterSpacing: 1.2,
-            ),
+            style: context.textTheme.headlineSmall,
           ),
           const SizedBox(height: 24),
           context.select((SettingsCubit cubit) => cubit.state.useTilt)

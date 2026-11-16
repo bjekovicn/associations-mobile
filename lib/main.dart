@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import '/ui/home/state/home_bloc.dart';
 import 'ui/home/screens/home_screen.dart';
 import 'core/config/dependencies_config.dart';
+import '/core/theme/app_theme.dart';
 import '/core/gen/l10n/app_localizations.dart';
 import '/ui/game/state/review_cubit.dart';
 import '/ui/home/state/settings_cubit.dart';
@@ -74,10 +75,7 @@ class _InitialAppState extends State<InitialApp> {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           locale: Locale(language),
-          theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-            useMaterial3: true,
-          ),
+          theme: AppTheme.light,
           home: _isDataReady
               ? UpgradeAlert(
                   child: BlocProvider(

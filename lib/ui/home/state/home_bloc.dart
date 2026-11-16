@@ -33,7 +33,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     SelectCategory event,
     Emitter<HomeState> emit,
   ) {
-    if (state is! CategoryLoaded) return;
+    if (state is! CategoryLoaded) {
+      return;
+    }
 
     final loadedState = state as CategoryLoaded;
     final selectedIds = {...loadedState.selectedIds};
@@ -47,7 +49,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     ClearSelectedCategories event,
     Emitter<HomeState> emit,
   ) {
-    if (state is! CategoryLoaded) return;
+    if (state is! CategoryLoaded) {
+      return;
+    }
     final loadedState = state as CategoryLoaded;
     emit(CategoryLoaded(loadedState.categories));
   }

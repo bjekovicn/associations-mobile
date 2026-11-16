@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '/core/extensions/extensions.dart';
+
 class CommonWrapper extends StatelessWidget {
   const CommonWrapper({
     super.key,
@@ -13,11 +15,11 @@ class CommonWrapper extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: const Color(0xff371F41),
+        color: context.colors.primary,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
+            color: context.colors.shadow,
             blurRadius: 1,
             spreadRadius: 1,
             offset: const Offset(1, 1),
@@ -32,10 +34,7 @@ class CommonWrapper extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.bottomLeft,
             end: Alignment.topLeft,
-            colors: [
-              Color(0xff371F41),
-              Colors.purple.withValues(alpha: 0.6),
-            ],
+            colors: context.colors.primaryGradientColors,
           ),
         ),
         child: child,

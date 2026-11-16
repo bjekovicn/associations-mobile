@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '/core/extensions/extensions.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/state/game_state.dart';
 import '/ui/game/state/game_event.dart';
@@ -27,10 +28,10 @@ class CorrectIncorrectButtons extends StatelessWidget {
               },
               icon: CircleAvatar(
                 radius: 24,
-                backgroundColor: Colors.green,
+                backgroundColor: context.colors.success,
                 child: Icon(
                   Icons.done,
-                  color: Colors.white,
+                  color: context.colors.onStatus,
                 ),
               ),
             ),
@@ -41,10 +42,10 @@ class CorrectIncorrectButtons extends StatelessWidget {
               },
               icon: CircleAvatar(
                 radius: 24,
-                backgroundColor: Colors.red,
+                backgroundColor: context.colors.error,
                 child: Icon(
                   Icons.close,
-                  color: Colors.white,
+                  color: context.colors.onStatus,
                 ),
               ),
             )

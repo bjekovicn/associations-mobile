@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '/core/extensions/extensions.dart';
+
 class CommonSwitch extends StatefulWidget {
   final bool initialValue;
   final ValueChanged<bool>? onChanged;
@@ -39,7 +41,8 @@ class _CommonSwitchState extends State<CommonSwitch> {
         height: 30,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: _currentValue ? Colors.amber : Colors.deepPurple,
+          color:
+              _currentValue ? context.colors.accent : context.colors.toggleOff,
         ),
         child: Row(
           mainAxisAlignment:
@@ -53,13 +56,13 @@ class _CommonSwitchState extends State<CommonSwitch> {
                 height: 24,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  color: Colors.white,
-                  boxShadow: const [
+                  color: context.colors.surface,
+                  boxShadow: [
                     BoxShadow(
-                      color: Colors.black26,
+                      color: context.colors.toggleKnobShadow,
                       blurRadius: 3,
                       spreadRadius: 1,
-                      offset: Offset(0, 2),
+                      offset: const Offset(0, 2),
                     ),
                   ],
                 ),
