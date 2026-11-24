@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:associations/app/feedback/domain/repositories/feedback_repository.dart';
 import 'package:associations/core/error_handling/failure.dart';
-import 'package:associations/ui/home/state/feedback/feedback_cubit.dart';
-import 'package:associations/ui/home/state/feedback/feedback_state.dart';
+import 'package:associations/ui/shared/state/feedback/feedback_cubit.dart';
+import 'package:associations/ui/shared/state/feedback/feedback_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 

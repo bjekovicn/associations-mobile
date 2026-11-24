@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import '/ui/home/state/feedback/feedback_state.dart';
+import '/ui/shared/state/feedback/feedback_state.dart';
 import '/app/feedback/domain/repositories/feedback_repository.dart';
 
 @injectable

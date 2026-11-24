@@ -7,7 +7,7 @@ import '/ui/shared/widgets/inputs/common_switch.dart';
 import '/ui/shared/screens/data_loading_screen.dart';
 import '/ui/shared/widgets/common_button.dart';
 import '/core/extensions/extensions.dart';
-import '/ui/home/state/settings/settings_cubit.dart';
+import '/ui/shared/state/settings/settings_cubit.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});

@@ -21,7 +21,7 @@ import '/ui/home/widgets/category/category_grid_view.dart';
 import '/ui/home/screens/information_screen.dart';
 import '/ui/game/screens/game_active_screen.dart';
 import '/ui/game/screens/game_control_screen.dart';
-import '/ui/home/state/settings/settings_cubit.dart';
+import '/ui/shared/state/settings/settings_cubit.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

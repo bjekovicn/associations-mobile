@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '/ui/shared/widgets/common_button.dart';
 import '/ui/shared/widgets/overlays/common_dialog.dart';
 import '/core/extensions/extensions.dart';
-import '/ui/home/state/feedback/feedback_cubit.dart';
-import '/ui/home/state/feedback/feedback_state.dart';
+import '/ui/shared/state/feedback/feedback_cubit.dart';
+import '/ui/shared/state/feedback/feedback_state.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 
 class ReportAssociationDialog extends StatefulWidget {
