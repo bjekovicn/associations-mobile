@@ -58,6 +58,10 @@ Feature-i u `app/`: ads, associations, categories, feedback, review, seed, setti
   `return`. Ispravno: `if (x) {\n  return;\n}`. Zabranjeno: `if (x) return;`.
   Izuzetak su collection `if`/`else` unutar lista widgeta.
 - Zabranjene su metode koje vraćaju widgete (`_buildX`). Koristi se posebna widget klasa.
+- **Nikad privatni widgeti.** Nema `class _Nesto extends StatelessWidget` ni
+  `StatefulWidget`, ni u istom fajlu sa drugim widgetom. Svaki widget je javna klasa
+  u svom fajlu (jedan widget po fajlu). Jedini izuzetak je `State` klasa
+  StatefulWidget-a (`_NestoState`), koja ostaje u fajlu svog widgeta.
 - Nema `Color(0x...)` ni `Colors.xxx` (osim `transparent`) izvan `lib/core/theme/`.
   Nema `fontSize`, `fontWeight`, `TextStyle(...)` u widgetima. Koristi `context.colors`
   i `context.textStyles`. Nove boje: `AppPalette` -> `AppColors` -> widget.
@@ -93,6 +97,8 @@ grep -rnE "/ui/|/data/|package:(flutter|dio|objectbox|cloud_firestore)" lib/app/
 grep -rnE "/ui/|app/[a-z_]*/domain" lib/core --include=*.dart | grep -vE "/gen/|\.config\.dart"
 # relativni i package:associations importi u lib
 grep -rnE "^import '(\.|package:associations)" lib | grep -v "\.config\.dart"
+# privatni widgeti (svaki widget je javna klasa u svom fajlu)
+grep -rnE "^class _[A-Za-z0-9]+ extends (StatelessWidget|StatefulWidget)" lib --include=*.dart | grep -v "/gen/"
 # if/for/while bez zagrada
 grep -rnE "^\s*(if|for|while)\s*\(.*\)\s*[^{ ].*;\s*$" lib
 # boje i tipografija
