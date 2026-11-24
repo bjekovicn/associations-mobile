@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The type scale of the app. Roles keep the Material names, only the values
 /// used by the app are customized. Widgets use `context.textTheme.<role>` and

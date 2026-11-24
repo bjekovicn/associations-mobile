@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:upgrader/upgrader.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:upgrader/upgrader.dart';
 import '/ui/home/state/home/home_bloc.dart';
 import 'ui/home/screens/home_screen.dart';
 import 'core/config/dependencies_config.dart';
@@ -68,9 +67,7 @@ class _InitialAppState extends State<InitialApp> {
           navigatorKey: navigatorKey,
           localizationsDelegates: const [
             AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           locale: Locale(language),

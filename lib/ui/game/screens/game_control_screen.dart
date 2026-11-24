@@ -1,10 +1,10 @@
 import 'dart:math';
 import 'dart:async';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'game_over_screen.dart';
 import '/core/helpers/debouncer.dart';
 import '/core/config/app_behavior_config.dart';

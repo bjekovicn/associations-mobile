@@ -40,7 +40,7 @@ Interfejs: `sr`, `en`, `de`, `es`, `fr`, `it`, `no`. Novi ključ ide u sve `.arb
 
 - Nova logika u blocu, cubit-u ili repozitoriju dolazi s testom. Test ide u `test/`.
 - Prije commita: `./guidelines/tool/check_rules.sh`, `flutter analyze` (bez primjedbi) i
-  `flutter test` (sve prolazi).
+  `flutter test` (sve prolazi). Isto pokreće CI (`.github/workflows/ci.yml`).
 
 ## Git
 

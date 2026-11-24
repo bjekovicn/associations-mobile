@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      FLUTTER_ENV_B64: ${{ secrets.FLUTTER_ENV_B64 }}
+      FIREBASE_OPTIONS_DART_B64: ${{ secrets.FIREBASE_OPTIONS_DART_B64 }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+          # flutter-guidelines je privatan: secret GUIDELINES_TOKEN (PAT sa read pristupom)
+          token: ${{ secrets.GUIDELINES_TOKEN || github.token }}
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Restore config files
+        shell: bash
+        run: |
+          echo "$FLUTTER_ENV_B64" | base64 --decode > .env
+          echo "$FIREBASE_OPTIONS_DART_B64" | base64 --decode > lib/firebase_options.dart
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Run code generation
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Check architecture rules
+        run: ./guidelines/tool/check_rules.sh
+
+      - name: Analyze project
+        run: flutter analyze
+
+      - name: Run unit tests
+        run: flutter test

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import '/core/gen/assets.gen.dart';
 import '/ui/game/state/game/game_bloc.dart';
 import '/ui/shared/widgets/common_button.dart';

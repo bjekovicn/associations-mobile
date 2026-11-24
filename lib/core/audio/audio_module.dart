@@ -1,6 +1,6 @@
 import 'dart:developer';
-import 'package:injectable/injectable.dart';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:injectable/injectable.dart';
 
 @lazySingleton
 class SoundPlayerService {

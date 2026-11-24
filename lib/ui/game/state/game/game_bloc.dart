@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 import '/ui/game/state/game/game_event.dart';
 import '/ui/game/state/game/game_state.dart';
 import '/core/config/app_behavior_config.dart';

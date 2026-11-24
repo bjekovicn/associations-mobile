@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '/ui/shared/widgets/common_button.dart';
 import '/ui/shared/widgets/overlays/common_dialog.dart';
 import '/ui/shared/widgets/overlays/common_wrapper.dart';
