@@ -1,0 +1,2 @@
+core/network/dio_network_module\.dart
+core/storage/object_box_module\.dart
