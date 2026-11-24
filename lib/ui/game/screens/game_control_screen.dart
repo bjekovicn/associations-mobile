@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
-import 'game_over_screen.dart';
+import '/ui/game/screens/game_over_screen.dart';
 import '/core/helpers/debouncer.dart';
 import '/core/config/app_behavior_config.dart';
 import '/ui/game/state/game/game_bloc.dart';

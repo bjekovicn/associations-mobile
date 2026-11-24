@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '/ui/home/state/settings/settings_cubit.dart';
 import '/ui/shared/widgets/inputs/common_chip.dart';
 import '/ui/game/state/game/game_bloc.dart';
-import 'report_association_dialog.dart';
+import '/ui/game/widgets/report_association_dialog.dart';
 import '/core/extensions/extensions.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 

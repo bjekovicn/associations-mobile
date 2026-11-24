@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'common_error_icon.dart';
+import '/ui/shared/widgets/status/common_error_icon.dart';
 import '/core/error_handling/failure.dart';
 import '/core/extensions/extensions.dart';
 
