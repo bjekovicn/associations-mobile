@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:upgrader/upgrader.dart';
 import '/ui/home/state/home/home_bloc.dart';
 import '/ui/home/screens/home_screen.dart';
+import '/app/ads/domain/repositories/ads_repository.dart';
 import '/core/config/dependencies_config.dart';
 import '/core/theme/app_theme.dart';
 import '/core/gen/l10n/app_localizations.dart';
@@ -28,6 +29,8 @@ void main() async {
       child: const InitialApp(),
     ),
   );
+  // consent first (UMP), over the first screen; ads load only when it allows them
+  getIt<AdsRepository>().initialize();
 }
 
 /// Root app that shows loading screen until database is ready.

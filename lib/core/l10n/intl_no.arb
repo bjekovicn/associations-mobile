@@ -50,5 +50,6 @@
   "noDataFound": "Ingen data funnet...",
   "loadingDataTitle": "Vennligst vent",
   "loadingDataMessage": "Vi laster inn alle assosiasjoner og kategorier. Vær tålmodig.",
-  "loadingDataDuration": "Dette kan ta opptil ett minutt."
+  "loadingDataDuration": "Dette kan ta opptil ett minutt.",
+  "adPrivacy": "Annonsepersonvern"
 }

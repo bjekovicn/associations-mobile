@@ -4,6 +4,7 @@ import 'package:injectable/injectable.dart';
 import '/ui/game/state/game/game_event.dart';
 import '/ui/game/state/game/game_state.dart';
 import '/core/config/app_behavior_config.dart';
+import '/app/ads/domain/entities/interstitial_schedule.dart';
 import '/app/ads/domain/repositories/ads_repository.dart';
 import '/app/sound/domain/repositories/sound_repository.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
@@ -52,8 +53,12 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   ) async {
     await _settings.setGamesPlayed(_settings.gamesPlayed + 1);
 
-    if (_settings.gamesPlayed % AppBehaviorConfig.gamesBeforeAd == 0) {
-      await _ads.showInterstitial();
+    const schedule = InterstitialSchedule(
+      gamesWithoutAd: AppBehaviorConfig.gamesBeforeAd,
+      gamesBetweenAds: AppBehaviorConfig.gamesBetweenAds,
+    );
+    if (schedule.isDue(_settings.gamesPlayed)) {
+      await _ads.showInterstitialIfReady();
     }
 
     if (!isClosed) {

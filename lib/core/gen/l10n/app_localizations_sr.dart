@@ -174,4 +174,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get loadingDataDuration => 'Ovo može potrajati i do jednog minuta.';
+
+  @override
+  String get adPrivacy => 'Privatnost reklama';
 }

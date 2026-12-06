@@ -1,0 +1,80 @@
+import 'dart:async';
+
+import 'package:associations/app/ads/domain/repositories/ads_repository.dart';
+import 'package:associations/app/settings/domain/repositories/settings_repository.dart';
+import 'package:associations/core/error_handling/failure.dart';
+import 'package:associations/ui/shared/state/settings/settings_cubit.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
+
+class _FakeSettingsRepository implements SettingsRepository {
+  @override
+  bool get useTilt => false;
+
+  @override
+  bool get useSound => true;
+
+  @override
+  bool get showDescription => true;
+
+  @override
+  String get language => 'sr';
+
+  @override
+  Stream<String> get languageChanges => const Stream.empty();
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeAdsRepository implements AdsRepository {
+  final StreamController<void> controller = StreamController<void>.broadcast();
+  bool privacy = false;
+  int privacyOpened = 0;
+
+  @override
+  Stream<void> get changes => controller.stream;
+
+  @override
+  bool get privacyOptionsRequired => privacy;
+
+  @override
+  Future<Either<Failure, Unit>> showPrivacyOptions() async {
+    privacyOpened++;
+    return right(unit);
+  }
+
+  @override
+  Future<Either<Failure, Unit>> initialize() async => right(unit);
+
+  @override
+  Future<void> showInterstitialIfReady() async {}
+}
+
+void main() {
+  late _FakeAdsRepository ads;
+  late SettingsCubit cubit;
+
+  setUp(() {
+    ads = _FakeAdsRepository();
+    cubit = SettingsCubit(_FakeSettingsRepository(), ads);
+  });
+
+  tearDown(() => cubit.close());
+
+  test('ad privacy appears once consent says it is required', () async {
+    expect(cubit.state.adPrivacy, isFalse);
+
+    ads.privacy = true;
+    ads.controller.add(null);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(cubit.state.adPrivacy, isTrue);
+  });
+
+  test('showAdPrivacy opens the consent form', () async {
+    await cubit.showAdPrivacy();
+
+    expect(ads.privacyOpened, 1);
+  });
+}

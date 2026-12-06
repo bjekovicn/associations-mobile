@@ -148,6 +148,19 @@ class _SettingsBodyState extends State<SettingsBody> {
                   size: DropdownSize.small,
                 ),
                 const SizedBox(height: 70),
+                if (context.watch<SettingsCubit>().state.adPrivacy) ...[
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      CommonButton(
+                        onPressed: context.read<SettingsCubit>().showAdPrivacy,
+                        text: context.l10n.adPrivacy,
+                        type: ButtonType.secondary,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                ],
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

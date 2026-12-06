@@ -172,4 +172,7 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get loadingDataDuration => 'Dette kan ta opptil ett minutt.';
+
+  @override
+  String get adPrivacy => 'Annonsepersonvern';
 }

@@ -50,5 +50,6 @@
   "noDataFound": "Nema pronađenih podataka...",
   "loadingDataTitle": "Molimo sačekajte",
   "loadingDataMessage": "Učitavamo sve asocijacije i kategorije. Budite strpljivi.",
-  "loadingDataDuration": "Ovo može potrajati i do jednog minuta."
+  "loadingDataDuration": "Ovo može potrajati i do jednog minuta.",
+  "adPrivacy": "Privatnost reklama"
 }

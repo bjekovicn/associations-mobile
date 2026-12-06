@@ -2,23 +2,31 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import '/ui/shared/state/settings/settings_state.dart';
+import '/app/ads/domain/repositories/ads_repository.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
 
 @injectable
 class SettingsCubit extends Cubit<SettingsState> {
   final SettingsRepository _repository;
+  final AdsRepository _ads;
   late final StreamSubscription<String> _languageSubscription;
+  late final StreamSubscription<void> _adsSubscription;
 
-  SettingsCubit(SettingsRepository repository)
+  SettingsCubit(SettingsRepository repository, AdsRepository ads)
       : _repository = repository,
+        _ads = ads,
         super(SettingsState(
           useTilt: repository.useTilt,
           useSound: repository.useSound,
           showDescription: repository.showDescription,
           language: repository.language,
+          adPrivacy: ads.privacyOptionsRequired,
         )) {
     _languageSubscription = _repository.languageChanges.listen(
       (language) => emit(state.copyWith(language: language)),
+    );
+    _adsSubscription = _ads.changes.listen(
+      (_) => emit(state.copyWith(adPrivacy: _ads.privacyOptionsRequired)),
     );
   }
 
@@ -43,9 +51,13 @@ class SettingsCubit extends Cubit<SettingsState> {
     return _repository.changeLanguage(language);
   }
 
+  /// Opens the ad consent form again (shown only when [SettingsState.adPrivacy]).
+  Future<void> showAdPrivacy() => _ads.showPrivacyOptions();
+
   @override
   Future<void> close() {
     _languageSubscription.cancel();
+    _adsSubscription.cancel();
     return super.close();
   }
 }

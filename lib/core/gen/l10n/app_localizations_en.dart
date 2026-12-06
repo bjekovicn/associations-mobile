@@ -172,4 +172,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loadingDataDuration => 'This may take up to a minute.';
+
+  @override
+  String get adPrivacy => 'Ad privacy';
 }
