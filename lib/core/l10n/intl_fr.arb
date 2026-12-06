@@ -50,5 +50,6 @@
   "noDataFound": "Aucune donnée trouvée...",
   "loadingDataTitle": "Veuillez patienter",
   "loadingDataMessage": "Nous chargeons toutes les associations et catégories. Soyez patient.",
-  "loadingDataDuration": "Cela peut prendre jusqu'à une minute."
+  "loadingDataDuration": "Cela peut prendre jusqu'à une minute.",
+  "adPrivacy": "Confidentialité des annonces"
 }

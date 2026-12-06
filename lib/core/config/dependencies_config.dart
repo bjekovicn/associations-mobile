@@ -2,7 +2,6 @@ import 'dart:developer';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get_it/get_it.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:injectable/injectable.dart';
 import '/firebase_options.dart';
 import 'dependencies_config.config.dart';
@@ -29,9 +28,6 @@ Future<void> configureDependencies() async {
 
   await getIt.init(environment: 'local');
   log('[CONFIG] GetIt initialized');
-
-  MobileAds.instance.initialize();
-  log('[CONFIG] AdMob initialized');
 
   final prefsService = getIt<SharedPreferencesService>();
   await prefsService.init();

@@ -175,4 +175,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get loadingDataDuration => 'Cela peut prendre jusqu\'à une minute.';
+
+  @override
+  String get adPrivacy => 'Confidentialité des annonces';
 }

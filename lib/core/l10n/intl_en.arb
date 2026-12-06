@@ -50,5 +50,6 @@
   "noDataFound": "No data found...",
   "loadingDataTitle": "Please wait",
   "loadingDataMessage": "We are loading all associations and categories. Please be patient.",
-  "loadingDataDuration": "This may take up to a minute."
+  "loadingDataDuration": "This may take up to a minute.",
+  "adPrivacy": "Ad privacy"
 }

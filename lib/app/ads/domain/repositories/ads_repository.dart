@@ -1,5 +1,22 @@
+import 'package:fpdart/fpdart.dart';
+import '/core/error_handling/failure.dart';
+
 abstract class AdsRepository {
-  /// Loads and shows an interstitial ad. Completes when the ad is dismissed,
-  /// or immediately if it fails to load or to show.
-  Future<void> showInterstitial();
+  /// Asks for consent first (UMP, required in the EU), then starts the ads SDK
+  /// and loads one interstitial in advance. Without consent no ads are shown.
+  Future<Either<Failure, Unit>> initialize();
+
+  /// Fires when [privacyOptionsRequired] may have changed.
+  Stream<void> get changes;
+
+  /// Shows the interstitial that was loaded in advance. Completes when the ad
+  /// is dismissed, or right away if no ad is ready, so the game never waits
+  /// for the network. A new ad is loaded in the background either way.
+  Future<void> showInterstitialIfReady();
+
+  /// True when AdMob requires an "Ad privacy" entry in the settings (EU).
+  bool get privacyOptionsRequired;
+
+  /// Opens the consent form again so the player can change their choice.
+  Future<Either<Failure, Unit>> showPrivacyOptions();
 }
