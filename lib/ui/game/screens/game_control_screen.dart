@@ -95,7 +95,7 @@ class _GestureScreenState extends State<GameControlScreen> {
     );
   }
 
-  void _handleChanges(_, GameState state) {
+  void _handleChanges(BuildContext _, GameState state) {
     if (state is! GameOverState) {
       return;
     }
