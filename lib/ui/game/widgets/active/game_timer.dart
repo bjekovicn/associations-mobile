@@ -26,7 +26,7 @@ class _GameTimerState extends State<GameTimer> {
     _timer = Timer.periodic(const Duration(seconds: 1), _timerCallback);
   }
 
-  void _timerCallback(timer) {
+  void _timerCallback(Timer timer) {
     if (_remainingSeconds > 0) {
       return setState(() => _remainingSeconds--);
     }
