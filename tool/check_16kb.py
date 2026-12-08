@@ -9,6 +9,8 @@ import sys
 import zipfile
 
 MIN_ALIGN = 16384
+# 16 KB pages exist only on 64-bit devices; 32-bit ABIs keep 4 KB pages.
+ABIS_64 = ("/arm64-v8a/", "/x86_64/")
 
 
 def load_alignment(data):
@@ -37,7 +39,7 @@ def main(path):
     bad = 0
     with zipfile.ZipFile(path) as bundle:
         for name in bundle.namelist():
-            if not name.endswith(".so"):
+            if not name.endswith(".so") or not any(a in name for a in ABIS_64):
                 continue
             align = load_alignment(bundle.read(name))
             ok = align is not None and align >= MIN_ALIGN
