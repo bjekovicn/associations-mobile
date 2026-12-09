@@ -2,15 +2,15 @@ import 'dart:developer';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:injectable/injectable.dart';
 
-/// Kratki zvučni efekti.
+/// Short sound effects.
 ///
-/// Igrači rade u `PlayerMode.lowLatency` (Android SoundPool), ne preko
-/// MediaPlayer-a. MediaPlayer je na nekim uređajima rušio aplikaciju kad zvuk
-/// završi (`IllegalStateException` u `prepareAsync` iz `onCompletion`), a taj
-/// izuzetak je u nativnom kodu i ne može se uhvatiti iz Darta.
+/// Players use `PlayerMode.lowLatency` (Android SoundPool) instead of
+/// MediaPlayer. On some devices MediaPlayer crashed the app when a sound
+/// finished (`IllegalStateException` in `prepareAsync` from `onCompletion`),
+/// and that exception is thrown in native code, so Dart cannot catch it.
 ///
-/// Zvuk se učita jednom, a svako puštanje je `stop` pa `resume`, uz
-/// `ReleaseMode.stop`, da SoundPool krene ispočetka.
+/// Each sound is loaded once. Every play is `stop` then `resume`, with
+/// `ReleaseMode.stop`, so SoundPool starts from the beginning.
 @lazySingleton
 class SoundPlayerService {
   final _wrongPlayer = AudioPlayer();
