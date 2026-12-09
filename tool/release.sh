@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# From flutter-guidelines templates/ci/release.sh. See guidelines/docs/ci.md.
+# Synced from flutter-guidelines (templates/ci/release.sh) by guidelines/tool/sync_ci.sh. See guidelines/docs/ci.md.
 # Starts the "Android Release Build" workflow on GitHub and prints the run's link.
 # Usage: tool/release.sh <skip|internal|closed-testing|open-testing|production> [completed|draft|inProgress] [user_fraction]
 # Example: tool/release.sh production inProgress 0.2   (staged rollout to 20 %)
