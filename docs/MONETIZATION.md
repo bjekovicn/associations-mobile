@@ -82,16 +82,13 @@ Svojstvo korisnika `games_bucket`: `1-5`, `6-20`, `21-100`, `100+`.
 3. **A/B test učestalosti:** `inter_every_games` 1 naspram 2. Cilj je prihod, a D7 je
    zaštita. Traje cijele sedmice (najmanje 3), jer igra živi vikendom. Sa ≈ 1.300 MAU
    vidi se samo razlika od ≈ 30% ili više.
-4. **„Ukloni reklame" kao jednokratna kupovina** (npr. 1,99 €). Igrač danas donese
-   par centi mjesečno, pa svaka kupovina vrijedi više nego godina reklama tog
-   uređaja. Društvo koje često igra rado plati jednom. Traži `in_app_purchase` i
-   proizvod u Play Consoleu. Odluka o cijeni je tvoja.
-5. **Rewarded, tek uz tvoje odobrenje** (prototip prvo, po pravilima):
-   - „▶ 3 runde bez reklama" na ekranu rezultata, kad bi sljedeći izlazak imao
-     reklamu. Zamjenjuje do 3 interstitiala jednom rewarded reklamom, pa ide samo kao
-     A/B test sa ukupnim prihodom kao ciljem.
-   - „▶ Nova kategorija do kraja dana", ali samo za kategorije koje tek dodamo.
-     Zaključavanje postojećih besplatnih kategorija bi donijelo loše ocjene.
+4. **Rewarded, tek uz odobrenje** (prototip prvo, po pravilima): „▶ 3 runde bez
+   reklama" na ekranu rezultata, kad bi sljedeći izlazak imao reklamu. Zamjenjuje do 3
+   interstitiala jednom rewarded reklamom, pa ide samo kao A/B test sa ukupnim
+   prihodom kao ciljem.
+5. **Odloženo (odluka 9. 12. 2026):** kupovina u aplikaciji („Premium" bez reklama, sa
+   svim kategorijama) i zaključane kategorije. Igra ostaje besplatna, a sve kategorije
+   ostaju otključane.
 6. **Ne radimo:** baner (eCPM 0,14 USD, već isproban), app open reklame (društvo
    se vraća telefonu usred večeri), reklame na startu ili tokom runde, i više
    podsjetnika od formule.
