@@ -1,52 +1,52 @@
+# From flutter-guidelines templates/ci/ci.yml. See guidelines/docs/ci.md.
 name: CI
 
 on:
   push:
+    branches: [main, develop]
+    paths-ignore: ["**.md", "docs/**", "whatsnew/**"]
   pull_request:
+    paths-ignore: ["**.md", "docs/**", "whatsnew/**"]
 
 permissions:
   contents: read
 
+# A new push to the same branch or pull request cancels the run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.1 # the same version as in the release workflow and on the developers' machines
+
 jobs:
   checks:
+    name: Rules, analyze and tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       FLUTTER_ENV_B64: ${{ secrets.FLUTTER_ENV_B64 }}
       FIREBASE_OPTIONS_DART_B64: ${{ secrets.FIREBASE_OPTIONS_DART_B64 }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
+      # flutter-guidelines is private: GUIDELINES_TOKEN (PAT with read access) reads the submodule.
+      - uses: actions/checkout@v5
         with:
-          submodules: recursive
-          # flutter-guidelines je privatan: secret GUIDELINES_TOKEN (PAT sa read pristupom)
+          submodules: true
           token: ${{ secrets.GUIDELINES_TOKEN || github.token }}
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
+      # cache: true keeps the Flutter SDK and the pub cache between runs.
+      - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
-
       - name: Restore config files
         shell: bash
         run: |
           echo "$FLUTTER_ENV_B64" | base64 --decode > .env
           echo "$FIREBASE_OPTIONS_DART_B64" | base64 --decode > lib/firebase_options.dart
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Generate localizations
-        run: flutter gen-l10n
-
-      - name: Run code generation
-        run: dart run build_runner build --delete-conflicting-outputs
-
-      - name: Check architecture rules
-        run: ./guidelines/tool/check_rules.sh
-
-      - name: Analyze project
-        run: flutter analyze
-
-      - name: Run unit tests
-        run: flutter test
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: ./guidelines/tool/check_rules.sh
+      - run: flutter analyze
+      - run: flutter test

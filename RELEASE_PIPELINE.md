@@ -4,69 +4,46 @@ Ovaj dokument opisuje kako da ručno pokrenete build i publish aplikacije na Goo
 
 ## Automatske CI provere
 
-Pored ručnog release workflow-a, projekat sada ima i poseban `Mobile CI` workflow koji se pokreće na svaki `push` i `pull_request`. On pre release-a proverava `flutter analyze`, regularne testove i Android integration testove, tako da probleme možete uhvatiti ranije, pre nego što uopšte pokrenete publish.
+`.github/workflows/ci.yml` se pokreće na push na `main`/`develop` i na svaki pull request: pravila, `flutter analyze` i `flutter test`. Izmjene samo u `*.md`, `docs/` i `whatsnew/` ga ne pokreću.
 
-## Arhitektura workflow-a
+## Workflow
 
-Release workflow koristi **4 joba** koji rade paralelno radi maksimalne brzine:
+Workflow je iz šablona `guidelines/templates/ci/android-release.yml`. Pravila za brzinu i
+sigurnost su u `guidelines/docs/ci.md`.
 
+- **guard** (sekunde): provjerava ulaze. Closed testing, open testing i production idu
+  samo sa `main` ili `develop`.
+- **quality-checks**: pravila, `flutter analyze` i `flutter test`. Ide paralelno sa buildom,
+  pa ne produžava release.
+- **build**: potpisani AAB samo za telefone (arm, arm64), sa provjerom 16 KB poravnanja.
+  NDK, CMake, Gradle, Flutter i pub su keširani.
+- **deploy**: šalje AAB i release notes iz `whatsnew/` na Play.
+- **tag**: poslije uspješnog deploya pravi tag `v<verzija>+<build>` i GitHub Release.
+
+Gradle i NDK keš se upisuju samo sa `main`, zato release pokreći sa `main`.
+
+## Kako pokrenuti release
+
+Iz terminala, sa `main` koji je isti kao na GitHub-u:
+
+```sh
+tool/release.sh internal
+tool/release.sh closed-testing
+tool/release.sh production inProgress 0.2   # postepeni rollout na 20 %
 ```
-┌─────────────────────┐  ┌──────────────────┐  ┌──────────────────────┐
-│ integration-tests   │  │ quality-checks   │  │ build-android-release│
-│ (emulator, ~10 min) │  │ (analyze + test) │  │ (AAB build, ~8 min)  │
-│ OPCIONI (default ON)│  │ OPCIONI          │  │ OBAVEZAN             │
-└────────┬────────────┘  └────────┬─────────┘  └───────────┬──────────┘
-         │                        │                        │
-         └────────────────────────┼────────────────────────┘
-                                  ▼
-                     ┌────────────────────────┐
-                     │ deploy-to-play         │
-                     │ (upload AAB + notes)   │
-                     │ OPCIONI                │
-                     └────────────────────────┘
-```
 
-- **integration-tests** — Pokreće Android emulator i integration testove. Uključen po defaultu, može se isključiti kvačicom.
-- **quality-checks** — Pokreće `flutter analyze` i `flutter test`. Kontroliše se opcijom `Run analyze and tests`.
-- **build-android-release** — Gradi release AAB i čuva ga kao artifact.
-- **deploy-to-play** — Preuzima AAB artifact, čita release notes iz `whatsnew/` direktorijuma i šalje sve na Google Play.
+Ili na GitHub-u: **Actions → Android Release Build → Run workflow**.
 
-## Kako pokrenuti Release
+| Ulaz | Vrijednosti | Default |
+|------|-------------|---------|
+| `track` | `skip`, `internal`, `closed-testing`, `open-testing`, `production` | `internal` |
+| `release_status` | `completed`, `draft`, `inProgress` (postepeni rollout) | `completed` |
+| `user_fraction` | `0.01`–`0.99`, samo uz `inProgress` | prazno |
+| `version` | naziv verzije, prazno = iz `pubspec.yaml` | prazno |
+| `run_checks` | `true`/`false` | `true` |
 
-1. Ažurirajte release notes u `whatsnew/` direktorijumu (videti sekciju ispod).
-2. Otvorite vaš GitHub repozitorijum u browseru.
-3. Kliknite na tab **Actions** u gornjem meniju.
-4. Sa leve strane, u listi Workflows, kliknite na **Android Release Build**.
-5. Sa desne strane videćete dugme **Run workflow**. Kliknite na njega.
-
-## Opcije za Publish
-
-Kada kliknete na **Run workflow**, otvoriće se meni sa sledećim opcijama:
-
-- **App version (e.g. 2.2.0):**
-  - Unesite verziju aplikacije koja će biti vidljiva korisnicima na Google Play-u (npr. `2.2.0`).
-  - Ostavite prazno da se koristi verzija iz `pubspec.yaml`.
-  - Interni `versionCode` se automatski izračunava iz GitHub run broja + offset i ne može se ručno menjati.
-
-- **Run Android integration tests (emulator):**
-  - `Check` (štiklirano, default): Pokreće integration testove na Android emulatoru paralelno sa build-om.
-  - `Uncheck`: Preskače integration testove. Korisno kada želite brz release bez čekanja na emulator (~10 min uštede).
-
-- **Run analyze and tests:**
-  - `Check` (štiklirano, default): Pokreće `quality-checks` job (`flutter analyze` + `flutter test`) paralelno sa ostalim jobovima.
-  - `Uncheck`: Preskače quality-checks job.
-
-- **Deploy to Google Play:**
-  - Izaberite track na koji želite da pošaljete aplikaciju, ili `none` da preskočite deploy:
-    - `none` (Default - samo pravi AAB artifact, ne šalje na Store)
-    - `internal` (Interno testiranje - Najbrže, za vas i tim)
-    - `closed-testing` (Zatvoreno testiranje - samo pozvani testeri / email lista)
-    - `open-testing` (Otvoreno testiranje - javno testiranje preko Play Store-a)
-    - `production` (Produkcija - Live verzija za sve korisnike)
-
-## Pokretanje
-
-Nakon što podesite opcije, kliknite na zeleno dugme **Run workflow**.
+`closed-testing` je Play track `alpha`, `open-testing` je `beta`. versionCode je
+GitHub run broj + `ANDROID_BUILD_NUMBER_OFFSET`.
 
 ---
 
