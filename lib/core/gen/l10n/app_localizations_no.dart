@@ -175,4 +175,32 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get adPrivacy => 'Annonsepersonvern';
+
+  @override
+  String get gameReminders => 'Påminnelser om å spille';
+
+  @override
+  String get reminderChannelName => 'Påminnelser';
+
+  @override
+  String get reminderChannelDescription =>
+      'En påminnelse etter noen dager uten å spille';
+
+  @override
+  String get reminderTitle1 => 'Tid for Associations?';
+
+  @override
+  String get reminderBody1 => 'Samle vennene og spill en runde.';
+
+  @override
+  String get reminderTitle2 => 'Klar for en rask runde?';
+
+  @override
+  String get reminderBody2 => 'Alt du trenger er mobilen og noen venner.';
+
+  @override
+  String get reminderTitle3 => 'Associations er klar når du er';
+
+  @override
+  String get reminderBody3 => 'Velg kategorier og start en runde når du vil.';
 }

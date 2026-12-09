@@ -52,7 +52,13 @@ class _FakeAdsRepository implements AdsRepository {
   Future<Either<Failure, Unit>> initialize() async => right(unit);
 
   @override
-  Future<void> showInterstitialIfReady() async {}
+  Future<bool> showInterstitialIfReady() async => false;
+
+  @override
+  bool get enabled => true;
+
+  @override
+  DateTime? get lastInterstitialAt => null;
 }
 
 void main() {

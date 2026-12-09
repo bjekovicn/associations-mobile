@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import '/ui/game/state/game/game_event.dart';
 import '/ui/game/state/game/game_state.dart';
-import '/core/config/app_behavior_config.dart';
-import '/app/ads/domain/entities/interstitial_schedule.dart';
-import '/app/ads/domain/repositories/ads_repository.dart';
+import '/app/ads/domain/use_cases/show_interstitial_after_game.dart';
+import '/app/analytics/domain/entities/analytics_event.dart';
+import '/app/analytics/domain/repositories/analytics_repository.dart';
 import '/app/sound/domain/repositories/sound_repository.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
 import '/app/associations/domain/entities/association_entity.dart';
@@ -18,7 +18,8 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   final AssociationsRepository repository;
   final List<int> categoriesIdList;
   final SettingsRepository _settings;
-  final AdsRepository _ads;
+  final ShowInterstitialAfterGame _showInterstitial;
+  final AnalyticsRepository _analytics;
   final SoundRepository _sound;
 
   final _temporaryAnswersCollector = AssociationAnswersCollector();
@@ -32,7 +33,8 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     @factoryParam this.categoriesIdList,
     this.repository,
     this._settings,
-    this._ads,
+    this._showInterstitial,
+    this._analytics,
     this._sound,
   ) : super(InitialGameState()) {
     on<StartGameEvent>(_onStartGame);
@@ -52,15 +54,18 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     Emitter<GameState> emit,
   ) async {
     await _settings.setGamesPlayed(_settings.gamesPlayed + 1);
-
-    const schedule = InterstitialSchedule(
-      gamesWithoutAd: AppBehaviorConfig.gamesBeforeAd,
-      gamesBetweenAds: AppBehaviorConfig.gamesBetweenAds,
+    final games = _settings.gamesPlayed;
+    _analytics.log(AnalyticsEvent.gameStart(
+      gameN: games,
+      seconds: seconds,
+      categories: categoriesIdList.length,
+    ));
+    _analytics.setUserProperty(
+      'games_bucket',
+      AnalyticsEvent.gamesBucket(games),
     );
-    if (schedule.isDue(_settings.gamesPlayed)) {
-      await _ads.showInterstitialIfReady();
-    }
 
+    // no ad on the way into a game: the group is waiting for it to start
     if (!isClosed) {
       add(FetchAssociationsEvent());
     }
@@ -168,10 +173,20 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     Emitter<GameState> emit,
   ) {
     add(UpdateAssociationsHistoryEvent());
+    _analytics.log(AnalyticsEvent.gameEnd(
+      gameN: _settings.gamesPlayed,
+      durationS: seconds,
+      correct: state.correctCount,
+      incorrect: state.incorrectCount,
+    ));
 
     emit(GameOverState(
       correctCount: state.correctCount,
       incorrectCount: state.incorrectCount,
     ));
   }
+
+  /// Called when the group leaves the results screen: the natural break for an
+  /// interstitial. Completes when the ad is closed (or right away).
+  Future<void> leaveResults() => _showInterstitial();
 }

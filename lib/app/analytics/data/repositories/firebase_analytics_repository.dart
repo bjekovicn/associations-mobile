@@ -16,4 +16,11 @@ class FirebaseAnalyticsRepository implements AnalyticsRepository {
         .logEvent(name: event.name, parameters: event.params)
         .catchError((Object e) => developer.log('[ANALYTICS ERROR] $e'));
   }
+
+  @override
+  void setUserProperty(String name, String value) {
+    _analytics
+        .setUserProperty(name: name, value: value)
+        .catchError((Object e) => developer.log('[ANALYTICS ERROR] $e'));
+  }
 }

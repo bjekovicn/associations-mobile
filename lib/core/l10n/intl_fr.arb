@@ -51,5 +51,14 @@
   "loadingDataTitle": "Veuillez patienter",
   "loadingDataMessage": "Nous chargeons toutes les associations et catégories. Soyez patient.",
   "loadingDataDuration": "Cela peut prendre jusqu'à une minute.",
-  "adPrivacy": "Confidentialité des annonces"
+  "adPrivacy": "Confidentialité des annonces",
+  "gameReminders": "Rappels pour jouer",
+  "reminderChannelName": "Rappels",
+  "reminderChannelDescription": "Un rappel après quelques jours sans jouer",
+  "reminderTitle1": "C'est l'heure d'Associations ?",
+  "reminderBody1": "Réunissez vos amis et jouez une partie.",
+  "reminderTitle2": "Une partie rapide ?",
+  "reminderBody2": "Il vous suffit de votre téléphone et de quelques amis.",
+  "reminderTitle3": "Associations est prêt quand vous l'êtes",
+  "reminderBody3": "Choisissez vos catégories et lancez une partie quand vous voulez."
 }

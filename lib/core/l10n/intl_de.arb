@@ -51,5 +51,14 @@
   "loadingDataTitle": "Bitte warten",
   "loadingDataMessage": "Wir laden alle Assoziationen und Kategorien. Bitte haben Sie Geduld.",
   "loadingDataDuration": "Dies kann bis zu einer Minute dauern.",
-  "adPrivacy": "Werbe-Datenschutz"
+  "adPrivacy": "Werbe-Datenschutz",
+  "gameReminders": "Erinnerungen ans Spielen",
+  "reminderChannelName": "Erinnerungen",
+  "reminderChannelDescription": "Eine Erinnerung nach ein paar Tagen ohne Spiel",
+  "reminderTitle1": "Zeit für Assoziationen?",
+  "reminderBody1": "Holen Sie Ihre Freunde zusammen und spielen Sie eine Runde.",
+  "reminderTitle2": "Lust auf eine schnelle Runde?",
+  "reminderBody2": "Sie brauchen nur Ihr Handy und ein paar Freunde.",
+  "reminderTitle3": "Assoziationen ist bereit, wenn Sie es sind",
+  "reminderBody3": "Wählen Sie Ihre Kategorien und starten Sie eine Runde, wann immer Sie möchten."
 }

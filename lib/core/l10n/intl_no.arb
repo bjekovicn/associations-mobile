@@ -51,5 +51,14 @@
   "loadingDataTitle": "Vennligst vent",
   "loadingDataMessage": "Vi laster inn alle assosiasjoner og kategorier. Vær tålmodig.",
   "loadingDataDuration": "Dette kan ta opptil ett minutt.",
-  "adPrivacy": "Annonsepersonvern"
+  "adPrivacy": "Annonsepersonvern",
+  "gameReminders": "Påminnelser om å spille",
+  "reminderChannelName": "Påminnelser",
+  "reminderChannelDescription": "En påminnelse etter noen dager uten å spille",
+  "reminderTitle1": "Tid for Associations?",
+  "reminderBody1": "Samle vennene og spill en runde.",
+  "reminderTitle2": "Klar for en rask runde?",
+  "reminderBody2": "Alt du trenger er mobilen og noen venner.",
+  "reminderTitle3": "Associations er klar når du er",
+  "reminderBody3": "Velg kategorier og start en runde når du vil."
 }
