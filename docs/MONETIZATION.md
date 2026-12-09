@@ -1,0 +1,94 @@
+# Monetizacija Asocijacija: odluke i plan (Faza 3)
+
+Opšta pravila su u `guidelines/docs/monetization.md` i `monetization-playbook.md`.
+Ovdje su samo odluke za Asocijacije: šta je u kodu, sa kojim vrijednostima i šta
+slijedi. Prethodne faze (UMP, preload, bez reklame u prvoj partiji) su u dokumentu
+„Monetizacija Asocijacija i Train Switchera — Faze 1–2".
+
+## Polazni brojevi (novembar 2026)
+
+| Metrika | Vrijednost |
+|---|---|
+| DAU | ≈ 76 (vikend ≈ 101, radni dan ≈ 66) |
+| MAU | ≈ 1.300, raste |
+| Prihod po DAU | ≈ 0,005 USD dnevno |
+| Interstitiala po DAU | ≈ 2,8 dnevno |
+| eCPM interstitial / baner | ≈ 1,3 USD / 0,14 USD |
+| Zarada po zemljama | Srbija 70%, BiH 18%, Crna Gora 4%, EEA ≈ 7% |
+| Vikend naspram radnog dana | ≈ 2,2× |
+
+Zaključak: igra živi od interstitiala i od društava vikendom. Igrač vrijedi par
+centi mjesečno, pa je zadržavanje (da se društvo vrati sljedeći vikend) vrjednije
+od još jedne reklame večeras.
+
+## U kodu (verzija 2.2.0)
+
+### Interstitial
+
+- Prikazuje se kad društvo **napusti ekran rezultata** (dugme „Nazad" ili sistemsko
+  nazad), nikad na „Start" i nikad usred runde. Prekinuta runda nema reklamu.
+- Učestalost je ista kao do sada, a razlika je samo u trenutku: bez reklame poslije
+  prve partije, zatim poslije svake, uz najmanje 120 s razmaka.
+- Sve tri vrijednosti su u Remote Configu:
+
+| Ključ | Podrazumijevano | Dozvoljeno |
+|---|---|---|
+| `inter_first_after_games` | 1 | 1–10 |
+| `inter_every_games` | 1 | 1–4 |
+| `inter_min_gap_s` | 120 | 60–600 |
+
+### Podsjetnici
+
+- Dolaze samo igraču koji ne otvara igru, u 18h po lokalnom vremenu, poslije
+  **3, 7, 14, 20, 28, 39, 55, 77, 108, 151…** dana. Prva tri se udvostručavaju, a
+  svaki sljedeći je ×1,4 od prethodnog. Broj nije ograničen; unaprijed se planira
+  sve što pada u naredne 2 godine (14 podsjetnika).
+- Svaka posjeta (start ili povratak u aplikaciju) briše sve i planira ponovo od tog
+  dana. Igrač koji redovno igra nikad ne dobije podsjetnik.
+- Dozvola za obavještenja (Android 13+) se traži jednom, kad društvo izađe sa
+  rezultata 3. partije, ili kad igrač uključi podsjetnike u podešavanjima. Nikad se
+  ne traži u partiji u kojoj se nudi ocjena igre.
+- Prekidač „Podsetnici za igru" u podešavanjima je podrazumijevano uključen.
+- Tekstovi su na jeziku igre: tri poziva na igru koji se smjenjuju, bez lažne hitnosti.
+
+| Ključ | Podrazumijevano | Dozvoljeno |
+|---|---|---|
+| `reminder_first_after_days` | 3 | 2–7 |
+| `reminder_growth_pct` | 140 | 125–200 |
+| `reminder_hour` | 18 | 10–21 |
+| `reminders_on` | 1 | 0–1 |
+
+### Mjerenje
+
+| Događaj | Kada | Parametri |
+|---|---|---|
+| `game_start` | runda počinje | `game_n`, `seconds`, `categories` |
+| `game_end` | runda istekne | `game_n`, `duration_s`, `correct`, `incorrect` |
+| `inter_result` | izlazak sa rezultata | `result`: shown, not_due, not_ready, off |
+| `ad_paid` | prihod svakog prikaza | `format`, `place` (`game_end`), `value_micros`, … |
+| `app_open_source` | start ili dodir podsjetnika | `source`: icon, reminder |
+| `notification_permission` | odgovor na dozvolu | `granted` |
+
+Svojstvo korisnika `games_bucket`: `1-5`, `6-20`, `21-100`, `100+`.
+
+## Sljedeći koraci, po vrijednosti
+
+1. **Četiri sedmice samo mjeriti.** Bez novih izmjena reklama, da dobijemo osnovu:
+   prihod po DAU, `not_ready` udio, D1/D7 i koliko igrača vrati podsjetnik.
+2. **Medijacija: Unity adapter.** Unity je već izvor u AdMob medijaciji, ali bez
+   adaptera u aplikaciji nikad ne pobjeđuje (145 zahtjeva, 0 prikaza). Dodati
+   `gma_mediation_unity` i porediti eCPM 2 sedmice prije i poslije. Ovo je jedina
+   stavka koja diže cijenu svakog prikaza bez ijedne reklame više.
+3. **A/B test učestalosti:** `inter_every_games` 1 naspram 2. Cilj je prihod, a D7 je
+   zaštita. Traje cijele sedmice (najmanje 3), jer igra živi vikendom. Sa ≈ 1.300 MAU
+   vidi se samo razlika od ≈ 30% ili više.
+4. **Rewarded, tek uz odobrenje** (prototip prvo, po pravilima): „▶ 3 runde bez
+   reklama" na ekranu rezultata, kad bi sljedeći izlazak imao reklamu. Zamjenjuje do 3
+   interstitiala jednom rewarded reklamom, pa ide samo kao A/B test sa ukupnim
+   prihodom kao ciljem.
+5. **Odloženo (odluka 9. 12. 2026):** kupovina u aplikaciji („Premium" bez reklama, sa
+   svim kategorijama) i zaključane kategorije. Igra ostaje besplatna, a sve kategorije
+   ostaju otključane.
+6. **Ne radimo:** baner (eCPM 0,14 USD, već isproban), app open reklame (društvo
+   se vraća telefonu usred večeri), reklame na startu ili tokom runde, i više
+   podsjetnika od formule.

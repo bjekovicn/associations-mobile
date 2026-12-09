@@ -10,7 +10,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 
 class _FakeAdsRepository implements AdsRepository {
-  final StreamController<AdPaid> controller = StreamController<AdPaid>.broadcast();
+  final StreamController<AdPaid> controller =
+      StreamController<AdPaid>.broadcast();
 
   @override
   Stream<AdPaid> get paid => controller.stream;
@@ -25,7 +26,13 @@ class _FakeAdsRepository implements AdsRepository {
   Future<Either<Failure, Unit>> initialize() async => right(unit);
 
   @override
-  Future<void> showInterstitialIfReady() async {}
+  Future<bool> showInterstitialIfReady() async => false;
+
+  @override
+  bool get enabled => true;
+
+  @override
+  DateTime? get lastInterstitialAt => null;
 
   @override
   Future<Either<Failure, Unit>> showPrivacyOptions() async => right(unit);
@@ -36,6 +43,9 @@ class _FakeAnalyticsRepository implements AnalyticsRepository {
 
   @override
   void log(AnalyticsEvent event) => events.add(event);
+
+  @override
+  void setUserProperty(String name, String value) {}
 }
 
 void main() {

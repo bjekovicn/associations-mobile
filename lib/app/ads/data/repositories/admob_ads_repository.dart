@@ -33,6 +33,13 @@ class AdMobAdsRepository implements AdsRepository {
   DateTime? _loadedAt;
   bool _loading = false;
   int _retries = 0;
+  DateTime? _lastInterstitialAt;
+
+  @override
+  bool get enabled => _enabled;
+
+  @override
+  DateTime? get lastInterstitialAt => _lastInterstitialAt;
 
   @override
   Stream<void> get changes => _changes.stream;
@@ -86,11 +93,11 @@ class AdMobAdsRepository implements AdsRepository {
       request: const AdRequest(),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
-          // the interstitial is shown when a game starts
+          // the interstitial is shown when the group leaves the results screen
           ad.onPaidEvent = (_, valueMicros, precision, currency) => _paid.add(
                 AdPaid(
                   format: 'interstitial',
-                  place: 'game_start',
+                  place: 'game_end',
                   valueMicros: valueMicros.round(),
                   currency: currency,
                   precision: precision.name,
@@ -118,9 +125,9 @@ class AdMobAdsRepository implements AdsRepository {
   }
 
   @override
-  Future<void> showInterstitialIfReady() async {
+  Future<bool> showInterstitialIfReady() async {
     if (!_enabled) {
-      return;
+      return false;
     }
     final ad = _interstitial;
     if (ad != null && _expired) {
@@ -131,10 +138,11 @@ class AdMobAdsRepository implements AdsRepository {
     if (ready == null) {
       _retries = 0;
       _load();
-      return;
+      return false;
     }
     _interstitial = null;
     _loadedAt = null;
+    _lastInterstitialAt = DateTime.now();
     final closed = Completer<void>();
     void done(InterstitialAd shown) {
       shown.dispose();
@@ -150,6 +158,7 @@ class AdMobAdsRepository implements AdsRepository {
     await ready.show();
     await closed.future;
     _load();
+    return true;
   }
 
   @override

@@ -178,4 +178,35 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get adPrivacy => 'Werbe-Datenschutz';
+
+  @override
+  String get gameReminders => 'Erinnerungen ans Spielen';
+
+  @override
+  String get reminderChannelName => 'Erinnerungen';
+
+  @override
+  String get reminderChannelDescription =>
+      'Eine Erinnerung nach ein paar Tagen ohne Spiel';
+
+  @override
+  String get reminderTitle1 => 'Zeit für Assoziationen?';
+
+  @override
+  String get reminderBody1 =>
+      'Holen Sie Ihre Freunde zusammen und spielen Sie eine Runde.';
+
+  @override
+  String get reminderTitle2 => 'Lust auf eine schnelle Runde?';
+
+  @override
+  String get reminderBody2 =>
+      'Sie brauchen nur Ihr Handy und ein paar Freunde.';
+
+  @override
+  String get reminderTitle3 => 'Assoziationen ist bereit, wenn Sie es sind';
+
+  @override
+  String get reminderBody3 =>
+      'Wählen Sie Ihre Kategorien und starten Sie eine Runde, wann immer Sie möchten.';
 }

@@ -178,4 +178,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get adPrivacy => 'Confidentialité des annonces';
+
+  @override
+  String get gameReminders => 'Rappels pour jouer';
+
+  @override
+  String get reminderChannelName => 'Rappels';
+
+  @override
+  String get reminderChannelDescription =>
+      'Un rappel après quelques jours sans jouer';
+
+  @override
+  String get reminderTitle1 => 'C\'est l\'heure d\'Associations ?';
+
+  @override
+  String get reminderBody1 => 'Réunissez vos amis et jouez une partie.';
+
+  @override
+  String get reminderTitle2 => 'Une partie rapide ?';
+
+  @override
+  String get reminderBody2 =>
+      'Il vous suffit de votre téléphone et de quelques amis.';
+
+  @override
+  String get reminderTitle3 => 'Associations est prêt quand vous l\'êtes';
+
+  @override
+  String get reminderBody3 =>
+      'Choisissez vos catégories et lancez une partie quand vous voulez.';
 }

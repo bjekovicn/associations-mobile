@@ -1,31 +1,183 @@
+import 'dart:async';
+
+import 'package:associations/app/ads/domain/entities/ad_paid.dart';
 import 'package:associations/app/ads/domain/entities/interstitial_schedule.dart';
+import 'package:associations/app/ads/domain/repositories/ads_repository.dart';
+import 'package:associations/app/ads/domain/use_cases/show_interstitial_after_game.dart';
+import 'package:associations/app/analytics/domain/entities/analytics_event.dart';
+import 'package:associations/app/analytics/domain/repositories/analytics_repository.dart';
+import 'package:associations/app/policy/domain/entities/interstitial_policy.dart';
+import 'package:associations/app/policy/domain/entities/reminder_policy.dart';
+import 'package:associations/app/policy/domain/repositories/policy_repository.dart';
+import 'package:associations/app/settings/domain/repositories/settings_repository.dart';
+import 'package:associations/core/error_handling/failure.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
+
+class _FakeAds implements AdsRepository {
+  bool ready = true;
+  bool on = true;
+  int shown = 0;
+  DateTime? last;
+
+  @override
+  bool get enabled => on;
+
+  @override
+  DateTime? get lastInterstitialAt => last;
+
+  @override
+  Future<bool> showInterstitialIfReady() async {
+    if (!ready) {
+      return false;
+    }
+    shown++;
+    last = DateTime(2026, 12, 9, 20);
+    return true;
+  }
+
+  @override
+  Stream<void> get changes => const Stream.empty();
+
+  @override
+  Stream<AdPaid> get paid => const Stream.empty();
+
+  @override
+  bool get privacyOptionsRequired => false;
+
+  @override
+  Future<Either<Failure, Unit>> initialize() async => right(unit);
+
+  @override
+  Future<Either<Failure, Unit>> showPrivacyOptions() async => right(unit);
+}
+
+class _FakePolicy implements PolicyRepository {
+  @override
+  InterstitialPolicy interstitial = const InterstitialPolicy(
+    firstAfterGames: 1,
+    everyGames: 1,
+    minGap: Duration(seconds: 120),
+  );
+
+  @override
+  ReminderPolicy get reminder => throw UnimplementedError();
+
+  @override
+  Future<void> initialize() async {}
+}
+
+class _FakeSettings implements SettingsRepository {
+  @override
+  int gamesPlayed = 1;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeAnalytics implements AnalyticsRepository {
+  final List<AnalyticsEvent> events = [];
+
+  @override
+  void log(AnalyticsEvent event) => events.add(event);
+
+  @override
+  void setUserProperty(String name, String value) {}
+}
 
 void main() {
-  test('no interstitial in the first game, then before every game', () {
-    const schedule =
-        InterstitialSchedule(gamesWithoutAd: 1, gamesBetweenAds: 1);
+  group('InterstitialSchedule', () {
+    test('no interstitial after the first game, then after every game', () {
+      const schedule =
+          InterstitialSchedule(gamesWithoutAd: 1, gamesBetweenAds: 1);
 
-    expect(schedule.isDue(1), isFalse);
-    expect([2, 3, 4, 5].every(schedule.isDue), isTrue);
+      expect(schedule.isDue(1), isFalse);
+      expect([2, 3, 4, 5].every(schedule.isDue), isTrue);
+    });
+
+    test('every n-th game after the games without an ad', () {
+      const schedule =
+          InterstitialSchedule(gamesWithoutAd: 2, gamesBetweenAds: 3);
+
+      final due = [
+        for (var game = 1; game <= 10; game++)
+          if (schedule.isDue(game)) game,
+      ];
+
+      expect(due, [5, 8]);
+    });
+
+    test('never due when the interval is not positive', () {
+      const schedule =
+          InterstitialSchedule(gamesWithoutAd: 0, gamesBetweenAds: 0);
+
+      expect(schedule.isDue(5), isFalse);
+    });
+
+    test('waits for the minimum gap after the last interstitial', () {
+      const schedule = InterstitialSchedule(
+        gamesWithoutAd: 1,
+        gamesBetweenAds: 1,
+        minGap: Duration(seconds: 120),
+      );
+      final last = DateTime(2026, 12, 9, 20);
+
+      expect(
+        schedule.isDue(3,
+            lastShownAt: last, now: last.add(const Duration(seconds: 90))),
+        isFalse,
+      );
+      expect(
+        schedule.isDue(3,
+            lastShownAt: last, now: last.add(const Duration(seconds: 120))),
+        isTrue,
+      );
+    });
   });
 
-  test('every n-th game after the games without an ad', () {
-    const schedule =
-        InterstitialSchedule(gamesWithoutAd: 2, gamesBetweenAds: 3);
+  group('ShowInterstitialAfterGame', () {
+    late _FakeAds ads;
+    late _FakeSettings settings;
+    late _FakeAnalytics analytics;
+    late ShowInterstitialAfterGame show;
 
-    final due = [
-      for (var game = 1; game <= 10; game++)
-        if (schedule.isDue(game)) game
-    ];
+    setUp(() {
+      ads = _FakeAds();
+      settings = _FakeSettings();
+      analytics = _FakeAnalytics();
+      show = ShowInterstitialAfterGame(ads, _FakePolicy(), settings, analytics);
+    });
 
-    expect(due, [5, 8]);
-  });
+    List<Object?> results() =>
+        analytics.events.map((e) => e.params['result']).toList();
 
-  test('never due when the interval is not positive', () {
-    const schedule =
-        InterstitialSchedule(gamesWithoutAd: 0, gamesBetweenAds: 0);
+    test('no ad after the first game, one after the second', () async {
+      await show();
+      settings.gamesPlayed = 2;
+      await show();
 
-    expect(schedule.isDue(5), isFalse);
+      expect(ads.shown, 1);
+      expect(results(), ['not_due', 'shown']);
+    });
+
+    test('a short game right after an ad gets none (120 s gap)', () async {
+      settings.gamesPlayed = 3;
+      ads.last = DateTime(2026, 12, 9, 20);
+
+      await show(now: DateTime(2026, 12, 9, 20, 1));
+
+      expect(ads.shown, 0);
+      expect(results(), ['not_due']);
+    });
+
+    test('logs not_ready when no ad is loaded, off without consent', () async {
+      settings.gamesPlayed = 2;
+      ads.ready = false;
+      await show();
+      ads.on = false;
+      await show();
+
+      expect(results(), ['not_ready', 'off']);
+    });
   });
 }

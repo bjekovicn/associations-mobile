@@ -5,6 +5,7 @@ import '/core/extensions/extensions.dart';
 import '/core/gen/assets.gen.dart';
 import '/ui/home/widgets/settings/settings_toggle_row.dart';
 import '/ui/shared/screens/data_loading_screen.dart';
+import '/ui/shared/state/reminder/reminder_cubit.dart';
 import '/ui/shared/state/settings/settings_cubit.dart';
 import '/ui/shared/widgets/common_button.dart';
 import '/ui/shared/widgets/inputs/common_dropdown.dart';
@@ -121,6 +122,25 @@ class _SettingsBodyState extends State<SettingsBody> {
                   initialValue:
                       context.watch<SettingsCubit>().state.showDescription,
                   onChanged: context.read<SettingsCubit>().setShowDescription,
+                ),
+                const SizedBox(height: 40),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Align(
+                    alignment: Alignment.center,
+                    child: Text(
+                      context.l10n.gameReminders,
+                      style: context.textTheme.titleSmall,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SettingsToggleRow(
+                  leftLabel: context.l10n.off,
+                  rightLabel: context.l10n.on,
+                  initialValue: context.watch<ReminderCubit>().state.enabled,
+                  onChanged: context.read<ReminderCubit>().setEnabled,
                 ),
                 const SizedBox(height: 40),
                 Padding(

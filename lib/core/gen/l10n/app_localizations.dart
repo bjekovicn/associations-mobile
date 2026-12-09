@@ -416,6 +416,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ad privacy'**
   String get adPrivacy;
+
+  /// No description provided for @gameReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders to play'**
+  String get gameReminders;
+
+  /// No description provided for @reminderChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminderChannelName;
+
+  /// No description provided for @reminderChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder after a few days without playing'**
+  String get reminderChannelDescription;
+
+  /// No description provided for @reminderTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for Associations?'**
+  String get reminderTitle1;
+
+  /// No description provided for @reminderBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'Gather your friends and play a round.'**
+  String get reminderBody1;
+
+  /// No description provided for @reminderTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Up for a quick round?'**
+  String get reminderTitle2;
+
+  /// No description provided for @reminderBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'All you need is your phone and a few friends.'**
+  String get reminderBody2;
+
+  /// No description provided for @reminderTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Associations is ready when you are'**
+  String get reminderTitle3;
+
+  /// No description provided for @reminderBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your categories and start a round whenever you like.'**
+  String get reminderBody3;
 }
 
 class _AppLocalizationsDelegate

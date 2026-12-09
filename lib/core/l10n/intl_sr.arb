@@ -51,5 +51,14 @@
   "loadingDataTitle": "Molimo sačekajte",
   "loadingDataMessage": "Učitavamo sve asocijacije i kategorije. Budite strpljivi.",
   "loadingDataDuration": "Ovo može potrajati i do jednog minuta.",
-  "adPrivacy": "Privatnost reklama"
+  "adPrivacy": "Privatnost reklama",
+  "gameReminders": "Podsetnici za igru",
+  "reminderChannelName": "Podsetnici",
+  "reminderChannelDescription": "Podsetnik posle nekoliko dana bez igre",
+  "reminderTitle1": "Vreme je za Asocijacije?",
+  "reminderBody1": "Okupi društvo i odigrajte jednu rundu.",
+  "reminderTitle2": "Jedna brza runda?",
+  "reminderBody2": "Treba ti samo telefon i par prijatelja.",
+  "reminderTitle3": "Asocijacije su spremne kad i ti",
+  "reminderBody3": "Izaberi kategorije i pokreni rundu kad god poželiš."
 }

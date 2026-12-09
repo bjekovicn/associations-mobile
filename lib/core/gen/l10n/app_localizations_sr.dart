@@ -177,4 +177,33 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get adPrivacy => 'Privatnost reklama';
+
+  @override
+  String get gameReminders => 'Podsetnici za igru';
+
+  @override
+  String get reminderChannelName => 'Podsetnici';
+
+  @override
+  String get reminderChannelDescription =>
+      'Podsetnik posle nekoliko dana bez igre';
+
+  @override
+  String get reminderTitle1 => 'Vreme je za Asocijacije?';
+
+  @override
+  String get reminderBody1 => 'Okupi društvo i odigrajte jednu rundu.';
+
+  @override
+  String get reminderTitle2 => 'Jedna brza runda?';
+
+  @override
+  String get reminderBody2 => 'Treba ti samo telefon i par prijatelja.';
+
+  @override
+  String get reminderTitle3 => 'Asocijacije su spremne kad i ti';
+
+  @override
+  String get reminderBody3 =>
+      'Izaberi kategorije i pokreni rundu kad god poželiš.';
 }

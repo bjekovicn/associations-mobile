@@ -16,4 +16,56 @@ class AnalyticsEvent {
         'currency': paid.currency,
         'precision': paid.precision,
       });
+
+  /// A game starts. [gameN] counts it (1 for the first game on this phone).
+  factory AnalyticsEvent.gameStart({
+    required int gameN,
+    required int seconds,
+    required int categories,
+  }) =>
+      AnalyticsEvent('game_start', {
+        'game_n': gameN,
+        'seconds': seconds,
+        'categories': categories,
+      });
+
+  /// A game ran to the end of its time.
+  factory AnalyticsEvent.gameEnd({
+    required int gameN,
+    required int durationS,
+    required int correct,
+    required int incorrect,
+  }) =>
+      AnalyticsEvent('game_end', {
+        'game_n': gameN,
+        'duration_s': durationS,
+        'correct': correct,
+        'incorrect': incorrect,
+      });
+
+  /// Every chance to show an interstitial: `shown`, `not_due`, `not_ready` or `off`.
+  factory AnalyticsEvent.interResult(String result) =>
+      AnalyticsEvent('inter_result', {'result': result});
+
+  /// Where the app was opened from: `icon` or `reminder`.
+  factory AnalyticsEvent.appOpenSource(String source) =>
+      AnalyticsEvent('app_open_source', {'source': source});
+
+  /// The answer to the notification permission request (1 = granted).
+  factory AnalyticsEvent.notificationPermission({required bool granted}) =>
+      AnalyticsEvent('notification_permission', {'granted': granted ? 1 : 0});
+
+  /// User property value for the number of games played on this phone.
+  static String gamesBucket(int games) {
+    if (games <= 5) {
+      return '1-5';
+    }
+    if (games <= 20) {
+      return '6-20';
+    }
+    if (games <= 100) {
+      return '21-100';
+    }
+    return '100+';
+  }
 }

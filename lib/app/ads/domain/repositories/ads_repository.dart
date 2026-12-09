@@ -13,10 +13,17 @@ abstract class AdsRepository {
   /// Revenue of every shown ad (AdMob `onPaidEvent`).
   Stream<AdPaid> get paid;
 
+  /// False when ads cannot be shown at all (no consent, SDK not started).
+  bool get enabled;
+
   /// Shows the interstitial that was loaded in advance. Completes when the ad
   /// is dismissed, or right away if no ad is ready, so the game never waits
   /// for the network. A new ad is loaded in the background either way.
-  Future<void> showInterstitialIfReady();
+  /// Returns true when an ad was shown.
+  Future<bool> showInterstitialIfReady();
+
+  /// When the last interstitial was shown in this session, if any.
+  DateTime? get lastInterstitialAt;
 
   /// True when AdMob requires an "Ad privacy" entry in the settings (EU).
   bool get privacyOptionsRequired;
