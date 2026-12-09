@@ -4,17 +4,18 @@
 
 Mobilna igra asocijacija. Ove instrukcije su obavezne. Kad se pravilo ne može
 ispoštovati, stani i pitaj, ne zaobilazi ga. Zajednička pravila (arhitektura, kod,
-dizajn sistem) su u `guidelines/ARCHITECTURE.md` (git submodule `flutter-guidelines`,
-poslije kloniranja `git submodule update --init`). Ovdje su samo pravila specifična
+dizajn sistem) su u `guidelines/ARCHITECTURE.md` (git submodule `flutter-guidelines`).
+Na početku svake sesije: `git submodule update --init --remote guidelines`; ako se
+pomjerio, projekat se prvo uskladi s novim pravilima (CI pada dok je submodule iza `main`). Ovdje su samo pravila specifična
 za Asocijacije. Detalji: `docs/ARCHITECTURE_REVIEW.md` (istorija popravki slojeva) i
 `docs/DESIGN_SYSTEM.md` (paleta i napomene o temi).
 
 ## Feature-i i servisi
 
-Feature-i u `app/`: ads, associations, categories, feedback, review, seed, settings, sound.
+Feature-i u `app/`: ads, analytics, associations, categories, feedback, review, seed, settings, sound.
 
 Podaci su u lokalnoj **ObjectBox** bazi. Remote sloj (`dio`) i Firebase (prijave i
-feedback) postoje. Remote repozitoriji ostaju svjesno, kao dokaz rada sa backendom.
+feedback, Analytics za `ad_paid`) postoje. Remote repozitoriji ostaju svjesno, kao dokaz rada sa backendom.
 Feature-i sa oba izvora koriste `data/local/` i `data/remote/`.
 
 ### Izuzeci za `core`

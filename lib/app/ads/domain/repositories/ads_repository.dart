@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import '/core/error_handling/failure.dart';
+import '/app/ads/domain/entities/ad_paid.dart';
 
 abstract class AdsRepository {
   /// Asks for consent first (UMP, required in the EU), then starts the ads SDK
@@ -8,6 +9,9 @@ abstract class AdsRepository {
 
   /// Fires when [privacyOptionsRequired] may have changed.
   Stream<void> get changes;
+
+  /// Revenue of every shown ad (AdMob `onPaidEvent`).
+  Stream<AdPaid> get paid;
 
   /// Shows the interstitial that was loaded in advance. Completes when the ad
   /// is dismissed, or right away if no ad is ready, so the game never waits

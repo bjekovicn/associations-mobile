@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:associations/app/ads/domain/entities/ad_paid.dart';
 import 'package:associations/app/ads/domain/repositories/ads_repository.dart';
 import 'package:associations/app/settings/domain/repositories/settings_repository.dart';
 import 'package:associations/core/error_handling/failure.dart';
@@ -34,6 +35,9 @@ class _FakeAdsRepository implements AdsRepository {
 
   @override
   Stream<void> get changes => controller.stream;
+
+  @override
+  Stream<AdPaid> get paid => const Stream.empty();
 
   @override
   bool get privacyOptionsRequired => privacy;
