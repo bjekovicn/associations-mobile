@@ -2,34 +2,44 @@ import 'dart:developer';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:injectable/injectable.dart';
 
+/// Kratki zvučni efekti.
+///
+/// Igrači rade u `PlayerMode.lowLatency` (Android SoundPool), ne preko
+/// MediaPlayer-a. MediaPlayer je na nekim uređajima rušio aplikaciju kad zvuk
+/// završi (`IllegalStateException` u `prepareAsync` iz `onCompletion`), a taj
+/// izuzetak je u nativnom kodu i ne može se uhvatiti iz Darta.
+///
+/// Zvuk se učita jednom, a svako puštanje je `stop` pa `resume`, uz
+/// `ReleaseMode.stop`, da SoundPool krene ispočetka.
 @lazySingleton
 class SoundPlayerService {
   final _wrongPlayer = AudioPlayer();
   final _swipePlayer = AudioPlayer();
   final _correctPlayer = AudioPlayer();
 
-  Future<void> playCorrect() async {
+  final Map<AudioPlayer, Future<void>> _ready = {};
+
+  Future<void> playCorrect() => _play(_correctPlayer, 'sounds/correct.mp3');
+
+  Future<void> playIncorrect() => _play(_wrongPlayer, 'sounds/incorrect.mp3');
+
+  Future<void> playSwipe() => _play(_swipePlayer, 'sounds/swipe.mp3');
+
+  Future<void> _play(AudioPlayer player, String asset) async {
     try {
-      await _correctPlayer.play(AssetSource('sounds/correct.mp3'));
+      await (_ready[player] ??= _prepare(player, asset));
+      await player.stop();
+      await player.resume();
     } catch (e) {
-      log('Error playing correct sound: $e');
+      _ready.remove(player);
+      log('Error playing $asset: $e');
     }
   }
 
-  Future<void> playIncorrect() async {
-    try {
-      await _wrongPlayer.play(AssetSource('sounds/incorrect.mp3'));
-    } catch (e) {
-      log('Error playing incorrect sound: $e');
-    }
-  }
-
-  Future<void> playSwipe() async {
-    try {
-      await _swipePlayer.play(AssetSource('sounds/swipe.mp3'));
-    } catch (e) {
-      log('Error playing swipe sound: $e');
-    }
+  Future<void> _prepare(AudioPlayer player, String asset) async {
+    await player.setPlayerMode(PlayerMode.lowLatency);
+    await player.setReleaseMode(ReleaseMode.stop);
+    await player.setSource(AssetSource(asset));
   }
 
   @disposeMethod
