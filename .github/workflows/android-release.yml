@@ -1,12 +1,6 @@
 # From flutter-guidelines templates/ci/android-release.yml. See guidelines/docs/ci.md.
-#
-# Builds a signed app bundle and (optionally) uploads it to a Google Play track. Started by hand (Actions → Run
-# workflow), by tool/release.sh, or by an agent through the GitHub API.
-#
-# Secrets: ANDROID_KEYSTORE_B64, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD, ANDROID_STORE_PASSWORD,
-# FLUTTER_ENV_B64 (.env with the AdMob IDs), FIREBASE_OPTIONS_DART_B64, GOOGLE_SERVICES_JSON_B64,
-# GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64 (only for a deploy), GUIDELINES_TOKEN.
-# Variable (optional): ANDROID_BUILD_NUMBER_OFFSET.
+# The build lives in flutter-guidelines (.github/workflows/android-release.yml), so every release uses the newest
+# caches and checks; check_rules.sh fails when a project's workflow does not call it.
 name: Android Release Build
 run-name: "Android ${{ inputs.track }} (${{ inputs.release_status }}) from ${{ github.ref_name }}"
 
@@ -30,7 +24,7 @@ on:
         required: false
         type: string
       version:
-        description: "Version name (e.g. 2.2.0). Empty = from pubspec.yaml"
+        description: "Version name (e.g. 1.0.1). Empty = from pubspec.yaml"
         required: false
         type: string
       run_checks:
@@ -39,294 +33,22 @@ on:
         default: true
         type: boolean
 
-permissions:
-  contents: read
-
 # One release at a time: a second run waits instead of uploading next to the first.
 concurrency:
   group: android-release
   cancel-in-progress: false
 
-env:
-  FLUTTER_VERSION: 3.50.1 # same as ci.yml
-  PACKAGE_NAME: com.nb.associations
-  # The versions the build downloads (look for "Installing NDK" / "Installing CMake" in a build log).
-  # The NDK version follows flutter.ndkVersion, so check it after every Flutter upgrade.
-  NDK_VERSION: 28.2.13676358
-  CMAKE_VERSION: 3.22.1
-  ANDROID_SDK: /usr/local/lib/android/sdk
-
 jobs:
-  # Seconds long, and stops a wrong request before 10 minutes of build.
-  guard:
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - name: Check the inputs
-        shell: bash
-        env:
-          TRACK: ${{ inputs.track }}
-          STATUS: ${{ inputs.release_status }}
-          FRACTION: ${{ inputs.user_fraction }}
-          BRANCH: ${{ github.ref_name }}
-        run: |
-          case "$TRACK" in
-            closed-testing | open-testing | production)
-              if [ "$BRANCH" != "develop" ] && [ "$BRANCH" != "main" ]; then
-                echo "::error::'$TRACK' is published only from develop or main, not from '$BRANCH'."
-                exit 1
-              fi ;;
-          esac
-          if [ "$STATUS" = "inProgress" ]; then
-            if ! [[ "$FRACTION" =~ ^0\.[0-9]+$ ]] || [ "$FRACTION" = "0.0" ]; then
-              echo "::error::inProgress needs user_fraction between 0.01 and 0.99, got '$FRACTION'." && exit 1
-            fi
-          elif [ -n "$FRACTION" ]; then
-            echo "::error::user_fraction is only used with release_status inProgress." && exit 1
-          fi
-
-  # Runs next to the build, so it costs no wall time. The deploy waits for both.
-  quality-checks:
-    needs: guard
-    if: ${{ inputs.run_checks }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      FLUTTER_ENV_B64: ${{ secrets.FLUTTER_ENV_B64 }}
-      FIREBASE_OPTIONS_DART_B64: ${{ secrets.FIREBASE_OPTIONS_DART_B64 }}
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          submodules: true
-          token: ${{ secrets.GUIDELINES_TOKEN || github.token }}
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          cache: true
-      - name: Restore config files
-        shell: bash
-        run: |
-          echo "$FLUTTER_ENV_B64" | base64 --decode > .env
-          echo "$FIREBASE_OPTIONS_DART_B64" | base64 --decode > lib/firebase_options.dart
-      - run: flutter pub get
-      - run: flutter gen-l10n
-      - run: dart run build_runner build --delete-conflicting-outputs
-      - run: ./guidelines/tool/check_rules.sh
-      - run: flutter analyze
-      - run: flutter test
-
-  build:
-    needs: guard
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    outputs:
-      build_number: ${{ steps.meta.outputs.build_number }}
-      version: ${{ steps.meta.outputs.version }}
-    env:
-      BUILD_NUMBER_OFFSET: ${{ vars.ANDROID_BUILD_NUMBER_OFFSET || '0' }}
-      FLUTTER_ENV_B64: ${{ secrets.FLUTTER_ENV_B64 }}
-      FIREBASE_OPTIONS_DART_B64: ${{ secrets.FIREBASE_OPTIONS_DART_B64 }}
-      GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
-      ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
-      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-      ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
-    steps:
-      # Cheap checks first: a missing secret fails in seconds, not after the build.
-      - name: Validate required secrets
-        shell: bash
-        run: |
-          for var in FLUTTER_ENV_B64 FIREBASE_OPTIONS_DART_B64 GOOGLE_SERVICES_JSON_B64 \
-                     ANDROID_KEYSTORE_B64 ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD ANDROID_STORE_PASSWORD; do
-            [ -n "${!var}" ] || { echo "::error::Missing secret $var"; exit 1; }
-          done
-
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "21"
-
-      # Gradle dependencies, wrapper and build cache. Written only from the default branch, read everywhere.
-      - uses: gradle/actions/setup-gradle@v5
-
-      # The runner image lacks this NDK and CMake: without the cache Gradle downloads about 1 GB on every run.
-      - name: Restore Android NDK and CMake
-        id: ndk_cache
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            ${{ env.ANDROID_SDK }}/ndk/${{ env.NDK_VERSION }}
-            ${{ env.ANDROID_SDK }}/cmake/${{ env.CMAKE_VERSION }}
-          key: android-ndk-${{ env.NDK_VERSION }}-cmake-${{ env.CMAKE_VERSION }}
-
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          cache: true
-
-      - name: Resolve version and build number
-        id: meta
-        shell: bash
-        env:
-          INPUT_VERSION: ${{ inputs.version }}
-        run: |
-          build_number=$((GITHUB_RUN_NUMBER + BUILD_NUMBER_OFFSET))
-          version="${INPUT_VERSION:-$(grep '^version:' pubspec.yaml | sed 's/version: *//;s/+.*//')}"
-          echo "build_number=$build_number" >> "$GITHUB_OUTPUT"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "Version $version ($build_number)"
-
-      # android/app/build.gradle reads android/key.properties; storeFile is relative to android/app.
-      - name: Restore signing and config files
-        shell: bash
-        run: |
-          echo "$FLUTTER_ENV_B64" | base64 --decode > .env
-          echo "$FIREBASE_OPTIONS_DART_B64" | base64 --decode > lib/firebase_options.dart
-          echo "$GOOGLE_SERVICES_JSON_B64" | base64 --decode > android/app/google-services.json
-          echo "$ANDROID_KEYSTORE_B64" | base64 --decode > android/app/upload-keystore.jks
-          cat > android/key.properties <<PROPS
-          storePassword=$ANDROID_STORE_PASSWORD
-          keyPassword=$ANDROID_KEY_PASSWORD
-          keyAlias=$ANDROID_KEY_ALIAS
-          storeFile=upload-keystore.jks
-          PROPS
-
-      - run: flutter pub get
-      - run: flutter gen-l10n
-      - run: dart run build_runner build --delete-conflicting-outputs
-
-      # Phones only (arm, arm64): no x86_64, so the Dart code is compiled twice instead of three times.
-      - name: Build release app bundle
-        run: >
-          flutter build appbundle --release
-          --target-platform android-arm,android-arm64
-          --build-name=${{ steps.meta.outputs.version }}
-          --build-number=${{ steps.meta.outputs.build_number }}
-
-      - name: Check 16 KB page size alignment
-        run: python3 tool/check_16kb.py build/app/outputs/bundle/release/app-release.aab
-
-      # Save the NDK only when it was missing and is now complete (a cut download must not be cached).
-      - name: Check that NDK and CMake are fully installed
-        id: ndk_ready
-        if: always() && steps.ndk_cache.outputs.cache-hit != 'true'
-        shell: bash
-        run: |
-          if [ -f "$ANDROID_SDK/ndk/$NDK_VERSION/source.properties" ] && [ -x "$ANDROID_SDK/cmake/$CMAKE_VERSION/bin/cmake" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Save Android NDK and CMake
-        if: always() && steps.ndk_ready.outputs.ready == 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            ${{ env.ANDROID_SDK }}/ndk/${{ env.NDK_VERSION }}
-            ${{ env.ANDROID_SDK }}/cmake/${{ env.CMAKE_VERSION }}
-          key: android-ndk-${{ env.NDK_VERSION }}-cmake-${{ env.CMAKE_VERSION }}
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: app-release-${{ steps.meta.outputs.build_number }}
-          path: build/app/outputs/bundle/release/app-release.aab
-          if-no-files-found: error
-          compression-level: 0 # an .aab is already a zip
-
-      - name: Summary
-        shell: bash
-        env:
-          VERSION: ${{ steps.meta.outputs.version }}
-          BUILD: ${{ steps.meta.outputs.build_number }}
-          TRACK: ${{ inputs.track }}
-        run: |
-          size="$(du -h build/app/outputs/bundle/release/app-release.aab | cut -f1)"
-          {
-            echo "## Android release"
-            echo "| | |"
-            echo "|---|---|"
-            echo "| Version | $VERSION ($BUILD) |"
-            echo "| Play track | $TRACK |"
-            echo "| Branch | $GITHUB_REF_NAME |"
-            echo "| Commit | \`${GITHUB_SHA::7}\` |"
-            echo "| Bundle size | $size |"
-          } >> "$GITHUB_STEP_SUMMARY"
-
-  deploy:
-    needs: [quality-checks, build]
-    if: |
-      always() && inputs.track != 'skip' &&
-      needs.build.result == 'success' &&
-      (needs.quality-checks.result == 'success' || needs.quality-checks.result == 'skipped')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64 }}
-    steps:
-      # Only the release notes (whatsnew/whatsnew-<locale>), not the whole repository.
-      - uses: actions/checkout@v5
-        with:
-          sparse-checkout: whatsnew
-
-      - uses: actions/download-artifact@v7
-        with:
-          name: app-release-${{ needs.build.outputs.build_number }}
-          path: build/
-
-      - name: Resolve Play track and credentials
-        id: play
-        shell: bash
-        env:
-          TRACK: ${{ inputs.track }}
-        run: |
-          [ -n "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64" ] || { echo "::error::Missing secret GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64"; exit 1; }
-          echo "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64" | base64 --decode > play-service-account.json
-          case "$TRACK" in
-            closed-testing) track=alpha ;;
-            open-testing) track=beta ;;
-            *) track="$TRACK" ;;
-          esac
-          echo "track=$track" >> "$GITHUB_OUTPUT"
-
-      - uses: r0adkll/upload-google-play@v1
-        with:
-          serviceAccountJson: play-service-account.json
-          packageName: ${{ env.PACKAGE_NAME }}
-          releaseFiles: build/app-release.aab
-          releaseName: "${{ needs.build.outputs.version }} (${{ needs.build.outputs.build_number }})"
-          track: ${{ steps.play.outputs.track }}
-          status: ${{ inputs.release_status }}
-          userFraction: ${{ inputs.user_fraction }}
-          whatsNewDirectory: whatsnew
-
-  # Every build on Play maps to one commit: tag v<version>+<build> and a GitHub Release with the bundle.
-  tag:
-    needs: [build, deploy]
-    if: needs.deploy.result == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+  release:
+    uses: bjekovicn/flutter-guidelines/.github/workflows/android-release.yml@main
     permissions:
-      contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      VERSION: ${{ needs.build.outputs.version }}
-      BUILD: ${{ needs.build.outputs.build_number }}
-      TRACK: ${{ inputs.track }}
-    steps:
-      - uses: actions/download-artifact@v7
-        with:
-          name: app-release-${{ needs.build.outputs.build_number }}
-          path: build/
-      - name: Create the tag and the release
-        shell: bash
-        run: |
-          tag="v${VERSION}+${BUILD}"
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            echo "Release $tag already exists." && exit 0
-          fi
-          pre="--prerelease"
-          [ "$TRACK" = "production" ] && pre=""
-          gh release create "$tag" build/app-release.aab --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "$VERSION ($BUILD), $TRACK" --generate-notes $pre
+      contents: write # the tag and GitHub Release after a deploy
+    with:
+      package_name: com.nb.associations
+      admob_env_json: false # AdMob IDs come from .env (tool/ci/restore_config.sh)
+      track: ${{ inputs.track }}
+      release_status: ${{ inputs.release_status }}
+      user_fraction: ${{ inputs.user_fraction }}
+      version: ${{ inputs.version }}
+      run_checks: ${{ inputs.run_checks }}
+    secrets: inherit

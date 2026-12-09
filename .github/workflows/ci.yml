@@ -1,4 +1,6 @@
 # From flutter-guidelines templates/ci/ci.yml. See guidelines/docs/ci.md.
+# The steps live in flutter-guidelines (.github/workflows/flutter-ci.yml), so every project always runs the newest
+# checks; check_rules.sh fails when a project's workflow does not call it.
 name: CI
 
 on:
@@ -16,37 +18,7 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  FLUTTER_VERSION: 3.50.1 # the same version as in the release workflow and on the developers' machines
-
 jobs:
   checks:
-    name: Rules, analyze and tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      FLUTTER_ENV_B64: ${{ secrets.FLUTTER_ENV_B64 }}
-      FIREBASE_OPTIONS_DART_B64: ${{ secrets.FIREBASE_OPTIONS_DART_B64 }}
-    steps:
-      # flutter-guidelines is private: GUIDELINES_TOKEN (PAT with read access) reads the submodule.
-      - uses: actions/checkout@v5
-        with:
-          submodules: true
-          token: ${{ secrets.GUIDELINES_TOKEN || github.token }}
-      # cache: true keeps the Flutter SDK and the pub cache between runs.
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          cache: true
-      - name: Restore config files
-        shell: bash
-        run: |
-          echo "$FLUTTER_ENV_B64" | base64 --decode > .env
-          echo "$FIREBASE_OPTIONS_DART_B64" | base64 --decode > lib/firebase_options.dart
-      - run: flutter pub get
-      - run: flutter gen-l10n
-      - run: dart run build_runner build --delete-conflicting-outputs
-      - run: ./guidelines/tool/check_rules.sh
-      - run: flutter analyze
-      - run: flutter test
+    uses: bjekovicn/flutter-guidelines/.github/workflows/flutter-ci.yml@main
+    secrets: inherit

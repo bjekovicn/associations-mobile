@@ -8,15 +8,17 @@ Ovaj dokument opisuje kako da ručno pokrenete build i publish aplikacije na Goo
 
 ## Workflow
 
-Workflow je iz šablona `guidelines/templates/ci/android-release.yml`. Pravila za brzinu i
-sigurnost su u `guidelines/docs/ci.md`.
+Koraci nisu u ovom repozitorijumu: `.github/workflows/ci.yml` i `android-release.yml` samo
+pozivaju dijeljene workflow-e iz `flutter-guidelines` (`@main`), pa svaka izmjena tamo
+odmah važi i ovdje. Pravila za brzinu i sigurnost su u `guidelines/docs/ci.md`.
 
 - **guard** (sekunde): provjerava ulaze. Closed testing, open testing i production idu
   samo sa `main` ili `develop`.
-- **quality-checks**: pravila, `flutter analyze` i `flutter test`. Ide paralelno sa buildom,
-  pa ne produžava release.
+- **quality-checks**: guidelines najnoviji, pravila, `flutter analyze`, `flutter test`.
+  Ide paralelno sa buildom.
 - **build**: potpisani AAB samo za telefone (arm, arm64), sa provjerom 16 KB poravnanja.
-  NDK, CMake, Gradle, Flutter i pub su keširani.
+  NDK, CMake, Gradle, Flutter i pub su keširani. Fajlovi van gita (`.env`, Firebase)
+  dolaze iz `tool/ci/restore_config.sh`.
 - **deploy**: šalje AAB i release notes iz `whatsnew/` na Play.
 - **tag**: poslije uspješnog deploya pravi tag `v<verzija>+<build>` i GitHub Release.
 
