@@ -30,10 +30,13 @@ class ReviewCubit extends Cubit<ReviewState> {
     }
 
     try {
-      if (AppBehaviorConfig.reviewFlow == ReviewFlow.customDialog) {
-        emit(ReviewDialogRequested());
-      } else {
-        await _reviewRepository.requestStoreReview();
+      switch (AppBehaviorConfig.reviewFlow) {
+        case ReviewFlow.customDialog:
+          emit(ReviewDialogRequested());
+        case ReviewFlow.nativeStore:
+          await _reviewRepository.requestStoreReview();
+        case ReviewFlow.inAppRating:
+          await _reviewRepository.requestInAppRating();
       }
     } catch (e) {
       log('Review flow failed: $e');

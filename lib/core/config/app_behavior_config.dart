@@ -1,6 +1,14 @@
 enum ReviewFlow {
+  /// Own star dialog: 1-3 stars send feedback, 4-5 go to the store.
   customDialog,
+
+  /// Native prompt once, then the store listing on every later prompt.
   nativeStore,
+
+  /// Google's in-app rating sheet on every prompt, no gating: whatever the
+  /// player rates goes to Google Play as given. The store listing opens
+  /// only when the sheet is not available on the device.
+  inAppRating,
 }
 
 class AppBehaviorConfig {
@@ -21,7 +29,7 @@ class AppBehaviorConfig {
   /// At least this long between two interstitials.
   static const Duration adMinGap = Duration(seconds: 120);
   static const int gamesBeforeReviewPrompt = 2;
-  static const ReviewFlow reviewFlow = ReviewFlow.customDialog;
+  static const ReviewFlow reviewFlow = ReviewFlow.inAppRating;
 
   /// Reminders for players who stay away (Remote Config defaults, see
   /// RemoteConfigPolicyRepository): after 3, 7, 14 days, then ×1.4 each time.
