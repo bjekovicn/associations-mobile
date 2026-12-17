@@ -20,7 +20,8 @@ on:
         required: true
         default: internal
         type: choice
-        options: [skip, internal, closed-testing, open-testing, production]
+        # internal+closed-testing: one build, the same bundle on both tracks (seconds more than one track).
+        options: [skip, internal, internal+closed-testing, closed-testing, open-testing, production]
       release_status:
         description: "completed, draft (until the app's first release is published) or inProgress (staged rollout)"
         required: true
@@ -72,7 +73,7 @@ jobs:
           BRANCH: ${{ github.ref_name }}
         run: |
           case "$TRACK" in
-            closed-testing | open-testing | production)
+            internal+closed-testing | closed-testing | open-testing | production)
               if [ "$BRANCH" != "develop" ] && [ "$BRANCH" != "main" ]; then
                 echo "::error::'$TRACK' is published only from develop or main, not from '$BRANCH'."
                 exit 1
@@ -133,6 +134,13 @@ jobs:
       - run: flutter pub get
       - if: hashFiles('l10n.yaml') != ''
         run: flutter gen-l10n
+      # build_runner spends most of its minute compiling its own build script; keep that between runs.
+      - name: Cache build_runner
+        if: hashFiles('pubspec.lock') != ''
+        uses: actions/cache@v4
+        with:
+          path: .dart_tool/build
+          key: build-runner-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
       - name: Code generation
         shell: bash
         run: |
@@ -148,6 +156,8 @@ jobs:
     needs: guard
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write # the bundle goes to a draft GitHub Release (see below)
     outputs:
       package: ${{ steps.meta.outputs.package }}
       build_number: ${{ steps.meta.outputs.build_number }}
@@ -261,6 +271,13 @@ jobs:
       - run: flutter pub get
       - if: hashFiles('l10n.yaml') != ''
         run: flutter gen-l10n
+      # build_runner spends most of its minute compiling its own build script; keep that between runs.
+      - name: Cache build_runner
+        if: hashFiles('pubspec.lock') != ''
+        uses: actions/cache@v4
+        with:
+          path: .dart_tool/build
+          key: build-runner-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
       - name: Code generation
         shell: bash
         run: |
@@ -299,12 +316,25 @@ jobs:
             ${{ env.ANDROID_SDK }}/cmake/${{ env.CMAKE_VERSION }}
           key: android-ndk-${{ env.NDK_VERSION }}-cmake-${{ env.CMAKE_VERSION }}
 
-      - uses: actions/upload-artifact@v6
-        with:
-          name: app-release-${{ steps.meta.outputs.build_number }}
-          path: build/app/outputs/bundle/release/app-release.aab
-          if-no-files-found: error
-          compression-level: 0 # an .aab is already a zip
+      # The bundle travels to deploy and tag as an asset of a draft GitHub Release, not as an Actions artifact:
+      # artifacts count against the account's monthly Actions storage (500 MB on GitHub Free), which a few
+      # dozen bundles fill until the next month, and release assets do not. The tag job publishes the draft.
+      - name: Keep the bundle on a draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          BUILD: ${{ steps.meta.outputs.build_number }}
+          TRACK: ${{ inputs.track }}
+        run: |
+          tag="v${VERSION}+${BUILD}"
+          aab=build/app/outputs/bundle/release/app-release.aab
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$tag" "$aab" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" "$aab" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft \
+              --title "$VERSION ($BUILD), $TRACK"
+          fi
 
       - name: Summary
         shell: bash
@@ -324,6 +354,12 @@ jobs:
             echo "| Commit | \`${GITHUB_SHA::7}\` |"
             echo "| Bundle size | $size |"
           } >> "$GITHUB_STEP_SUMMARY"
+          # Projects with docs/TODO.html: open high-priority items do not block the release, they are only shown.
+          if [ -f docs/TODO.html ]; then
+            open_high="$(awk '/data-status="open" data-prio="high"/ { f = 1; next } f && /class="what"/ { gsub(/<span class="tag">[^<]*<\/span>/, ""); gsub(/<[^>]*>/, ""); sub(/^[ \t]+/, ""); print "- " $0; f = 0 }' docs/TODO.html)"
+            printf '\n### Open high-priority items (docs/TODO.html)\n\n%s\n' "${open_high:-None.}" >> "$GITHUB_STEP_SUMMARY"
+            [ -z "$open_high" ] || echo "::warning::Open high-priority items in docs/TODO.html, see the summary."
+          fi
 
   deploy:
     needs: [quality-checks, build]
@@ -333,44 +369,45 @@ jobs:
       (needs.quality-checks.result == 'success' || needs.quality-checks.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write # only users with push access see draft releases
     env:
       GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64 }}
     steps:
-      # Only the release notes (whatsnew/whatsnew-<locale>), not the whole repository.
+      # Release notes (whatsnew/whatsnew-<locale>) and the guidelines' upload script; a checkout takes seconds.
       - uses: actions/checkout@v5
         with:
-          sparse-checkout: whatsnew
+          submodules: true
+          token: ${{ secrets.GUIDELINES_TOKEN || github.token }}
 
-      - uses: actions/download-artifact@v7
-        with:
-          name: app-release-${{ needs.build.outputs.build_number }}
-          path: build/
+      - name: Download the bundle
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.build.outputs.version }}+${{ needs.build.outputs.build_number }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern app-release.aab --dir build/
 
-      - name: Resolve Play track and credentials
-        id: play
+      # One upload, then the same version code on every track named (guidelines/tool/play_upload.py).
+      - name: Upload to Google Play
         shell: bash
         env:
           TRACK: ${{ inputs.track }}
+          STATUS: ${{ inputs.release_status }}
+          FRACTION: ${{ inputs.user_fraction }}
+          PACKAGE: ${{ needs.build.outputs.package }}
+          NAME: "${{ needs.build.outputs.version }} (${{ needs.build.outputs.build_number }})"
+          PLAY_SERVICE_ACCOUNT_JSON: play-service-account.json
         run: |
           [ -n "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64" ] || { echo "::error::Missing secret GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64"; exit 1; }
-          echo "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64" | base64 --decode > play-service-account.json
+          echo "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64" | base64 --decode > "$PLAY_SERVICE_ACCOUNT_JSON"
           case "$TRACK" in
-            closed-testing) track=alpha ;;
-            open-testing) track=beta ;;
-            *) track="$TRACK" ;;
+            internal+closed-testing) tracks=internal,alpha ;;
+            closed-testing) tracks=alpha ;;
+            open-testing) tracks=beta ;;
+            *) tracks="$TRACK" ;;
           esac
-          echo "track=$track" >> "$GITHUB_OUTPUT"
-
-      - uses: r0adkll/upload-google-play@v1
-        with:
-          serviceAccountJson: play-service-account.json
-          packageName: ${{ needs.build.outputs.package }}
-          releaseFiles: build/app-release.aab
-          releaseName: "${{ needs.build.outputs.version }} (${{ needs.build.outputs.build_number }})"
-          track: ${{ steps.play.outputs.track }}
-          status: ${{ inputs.release_status }}
-          userFraction: ${{ inputs.user_fraction }}
-          whatsNewDirectory: whatsnew
+          python3 guidelines/tool/play_upload.py --package "$PACKAGE" --aab build/app-release.aab \
+            --tracks "$tracks" --status "$STATUS" --fraction "$FRACTION" --name "$NAME" --whatsnew whatsnew
 
   # Every build on Play maps to one commit: tag v<version>+<build> and a GitHub Release with the bundle.
   tag:
@@ -386,18 +423,17 @@ jobs:
       BUILD: ${{ needs.build.outputs.build_number }}
       TRACK: ${{ inputs.track }}
     steps:
-      - uses: actions/download-artifact@v7
-        with:
-          name: app-release-${{ needs.build.outputs.build_number }}
-          path: build/
-      - name: Create the tag and the release
+      # The build job left the bundle on a draft release; publishing it creates the tag.
+      - name: Publish the tag and the release
         shell: bash
         run: |
           tag="v${VERSION}+${BUILD}"
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            echo "Release $tag already exists." && exit 0
+          pre=true
+          [ "$TRACK" = "production" ] && pre=false
+          if [ "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" != "true" ]; then
+            echo "Release $tag is already published." && exit 0
           fi
-          pre="--prerelease"
-          [ "$TRACK" = "production" ] && pre=""
-          gh release create "$tag" build/app-release.aab --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "$VERSION ($BUILD), $TRACK" --generate-notes $pre
+          notes="$(gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" -f tag_name="$tag" \
+            -f target_commitish="$GITHUB_SHA" --jq .body || true)"
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease="$pre" \
+            --title "$VERSION ($BUILD), $TRACK" --notes "$notes"

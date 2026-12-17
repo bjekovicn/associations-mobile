@@ -65,6 +65,13 @@ jobs:
       - run: flutter pub get
       - if: hashFiles('l10n.yaml') != ''
         run: flutter gen-l10n
+      # build_runner spends most of its minute compiling its own build script; keep that between runs.
+      - name: Cache build_runner
+        if: hashFiles('pubspec.lock') != ''
+        uses: actions/cache@v4
+        with:
+          path: .dart_tool/build
+          key: build-runner-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
       - name: Code generation
         shell: bash
         run: |
