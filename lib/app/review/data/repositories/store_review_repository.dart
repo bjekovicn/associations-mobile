@@ -34,6 +34,34 @@ class StoreReviewRepository implements ReviewRepository {
     }
   }
 
+  @override
+  Future<void> requestInAppRating() async {
+    final inAppReview = InAppReview.instance;
+
+    var sheetAvailable = false;
+    try {
+      sheetAvailable = await inAppReview.isAvailable();
+    } catch (e) {
+      log('In-app review availability check failed: $e');
+    }
+
+    if (sheetAvailable) {
+      try {
+        await inAppReview.requestReview();
+        await _settings.setReviewPromptAttempted(true);
+      } catch (e) {
+        log('In-app review failed: $e');
+      }
+      return;
+    }
+
+    final reviewOpened = await _openStoreListing(inAppReview);
+    if (reviewOpened) {
+      await _settings.setReviewPromptAttempted(true);
+      await _settings.setGameReviewed(true);
+    }
+  }
+
   Future<bool> _openStoreListing(InAppReview inAppReview) async {
     try {
       await inAppReview.openStoreListing();
