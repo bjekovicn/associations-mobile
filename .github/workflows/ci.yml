@@ -65,13 +65,15 @@ jobs:
       - run: flutter pub get
       - if: hashFiles('l10n.yaml') != ''
         run: flutter gen-l10n
-      # build_runner spends most of its minute compiling its own build script; keep that between runs.
+      # build_runner spends most of its minute compiling its own build script; keep only that between runs.
+      # Never cache the asset graph: it says outputs written into lib/ (flutter_gen) already exist,
+      # so a fresh checkout builds without them.
       - name: Cache build_runner
         if: hashFiles('pubspec.lock') != ''
         uses: actions/cache@v4
         with:
-          path: .dart_tool/build
-          key: build-runner-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
+          path: .dart_tool/build/entrypoint
+          key: build-runner-entrypoint-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
       - name: Code generation
         shell: bash
         run: |
