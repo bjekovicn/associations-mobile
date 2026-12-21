@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import '/ui/game/state/review/review_cubit.dart';
-import '/ui/game/state/review/review_state.dart';
+import '/ui/shared/state/review/review_cubit.dart';
+import '/ui/shared/state/review/review_state.dart';
 import '/ui/game/widgets/review/rate_game_dialog.dart';
 
 class ReviewWrapper extends StatefulWidget {

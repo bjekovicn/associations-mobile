@@ -1,16 +1,15 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:upgrader/upgrader.dart';
-import '/ui/home/state/home/home_bloc.dart';
-import '/ui/home/screens/home_screen.dart';
 import '/app/ads/domain/repositories/ads_repository.dart';
 import '/app/ads/domain/logic/log_ad_revenue.dart';
 import '/app/reminder/domain/logic/log_app_open_source.dart';
 import '/app/policy/domain/repositories/policy_repository.dart';
+import '/core/config/app_router.dart';
 import '/core/config/dependencies_config.dart';
 import '/core/theme/app_theme.dart';
 import '/core/gen/l10n/app_localizations.dart';
-import '/ui/game/state/review/review_cubit.dart';
+import '/ui/shared/state/review/review_cubit.dart';
 import '/ui/shared/state/settings/settings_cubit.dart';
 import '/ui/shared/state/settings/settings_state.dart';
 import '/ui/shared/state/feedback/feedback_cubit.dart';
@@ -102,13 +101,9 @@ class _InitialAppState extends State<InitialApp> with WidgetsBindingObserver {
           supportedLocales: AppLocalizations.supportedLocales,
           locale: Locale(language),
           theme: AppTheme.light,
+          onGenerateRoute: AppRouter.onGenerateRoute,
           home: _isDataReady
-              ? UpgradeAlert(
-                  child: BlocProvider(
-                    create: (_) => getIt<HomeBloc>(),
-                    child: HomeScreen(),
-                  ),
-                )
+              ? UpgradeAlert(child: AppRouter.home())
               : const DataLoadingScreen(),
           builder: (_, child) {
             return MediaQuery(

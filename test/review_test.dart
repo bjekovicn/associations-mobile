@@ -5,8 +5,8 @@ import 'package:associations/app/review/domain/repositories/review_repository.da
 import 'package:associations/app/stats/domain/repositories/stats_repository.dart';
 import 'package:associations/core/config/app_behavior_config.dart';
 import 'package:associations/core/config/app_config.dart';
-import 'package:associations/ui/game/state/review/review_cubit.dart';
-import 'package:associations/ui/game/state/review/review_state.dart';
+import 'package:associations/ui/shared/state/review/review_cubit.dart';
+import 'package:associations/ui/shared/state/review/review_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_review_platform_interface/in_app_review_platform_interface.dart';
 

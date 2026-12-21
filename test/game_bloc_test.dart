@@ -8,9 +8,9 @@ import 'package:associations/app/settings/domain/repositories/settings_repositor
 import 'package:associations/app/sound/domain/repositories/sound_repository.dart';
 import 'package:associations/app/stats/domain/repositories/stats_repository.dart';
 import 'package:associations/core/error_handling/failure.dart';
-import 'package:associations/ui/game/state/game/game_bloc.dart';
-import 'package:associations/ui/game/state/game/game_event.dart';
-import 'package:associations/ui/game/state/game/game_state.dart';
+import 'package:associations/ui/game/state/game_bloc.dart';
+import 'package:associations/ui/game/state/game_event.dart';
+import 'package:associations/ui/game/state/game_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 

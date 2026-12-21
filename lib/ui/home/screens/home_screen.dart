@@ -5,22 +5,18 @@ import '/core/gen/assets.gen.dart';
 import '/ui/shared/widgets/status/common_error.dart';
 import '/ui/shared/widgets/common_button.dart';
 import '/ui/shared/widgets/status/common_loading.dart';
-import '/ui/home/state/home/home_bloc.dart';
-import '/ui/game/state/game/game_bloc.dart';
+import '/ui/home/state/home_bloc.dart';
 import '/core/config/app_behavior_config.dart';
 import '/ui/shared/widgets/status/common_no_data.dart';
-import '/ui/home/state/home/home_state.dart';
-import '/ui/home/state/home/home_event.dart';
+import '/ui/home/state/home_state.dart';
+import '/ui/home/state/home_event.dart';
 import '/core/extensions/extensions.dart';
 import '/ui/home/widgets/game_setup/play_button.dart';
 import '/ui/shared/widgets/overlays/common_bottom_sheet.dart';
-import '/core/config/dependencies_config.dart';
-import '/ui/home/screens/settings_screen.dart';
 import '/ui/home/widgets/category/categories_info.dart';
 import '/ui/home/widgets/category/category_grid_view.dart';
-import '/ui/home/screens/information_screen.dart';
-import '/ui/game/screens/game_active_screen.dart';
-import '/ui/game/screens/game_control_screen.dart';
+import '/ui/shared/navigation/app_navigation.dart';
+import '/ui/shared/navigation/app_route.dart';
 import '/ui/shared/state/settings/settings_cubit.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -72,9 +68,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     IconButton(
-                      onPressed: () => context.nav.push(
-                        MaterialPageRoute(builder: (_) => InformationScreen()),
-                      ),
+                      onPressed: () =>
+                          context.nav.go(const InformationRoute()),
                       icon: Icon(
                         size: 28,
                         Icons.info,
@@ -83,9 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     IconButton(
                       onPressed: () async {
-                        await context.nav.push(
-                          MaterialPageRoute(builder: (_) => SettingsScreen()),
-                        );
+                        await context.nav.go(const SettingsRoute());
                         if (!context.mounted) {
                           return;
                         }
@@ -175,18 +168,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
     final useTilt = context.read<SettingsCubit>().state.useTilt;
 
-    context.nav.push(
-      MaterialPageRoute(
-        builder: (_) => BlocProvider(
-          create: (_) => getIt<GameBloc>(
-            param1: selectedTime,
-            param2: state.selectedIds.toList(),
-          ),
-          child: GameControlScreen(
-            useTilt: useTilt,
-            child: GameActiveScreen(),
-          ),
-        ),
+    context.nav.go(
+      GameRoute(
+        seconds: selectedTime,
+        categoryIds: state.selectedIds.toList(),
+        useTilt: useTilt,
       ),
     );
   }

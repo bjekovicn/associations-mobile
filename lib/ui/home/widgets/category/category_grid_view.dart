@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import '/core/extensions/extensions.dart';
-import '/ui/home/state/home/home_bloc.dart';
-import '/ui/home/state/home/home_event.dart';
-import '/ui/home/state/home/home_state.dart';
+import '/ui/home/state/home_bloc.dart';
+import '/ui/home/state/home_event.dart';
+import '/ui/home/state/home_state.dart';
 import '/ui/home/widgets/category/category_list_tile.dart';
 import '/ui/home/widgets/category/category_grid_header.dart';
 import '/app/associations/domain/entities/category_entity.dart';

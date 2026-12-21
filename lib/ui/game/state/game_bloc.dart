@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import '/ui/game/state/game/game_event.dart';
-import '/ui/game/state/game/game_state.dart';
+import '/ui/game/state/game_event.dart';
+import '/ui/game/state/game_state.dart';
 import '/app/ads/domain/logic/show_interstitial_after_game.dart';
 import '/app/analytics/domain/entities/analytics_event_entity.dart';
 import '/app/analytics/domain/repositories/analytics_repository.dart';
