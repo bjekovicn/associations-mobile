@@ -1,7 +1,8 @@
 import 'dart:async';
 
-import 'package:associations/app/ads/domain/entities/ad_paid.dart';
+import 'package:associations/app/ads/domain/entities/ad_paid_entity.dart';
 import 'package:associations/app/ads/domain/repositories/ads_repository.dart';
+import 'package:associations/app/associations/domain/logic/change_language.dart';
 import 'package:associations/app/settings/domain/repositories/settings_repository.dart';
 import 'package:associations/core/error_handling/failure.dart';
 import 'package:associations/ui/shared/state/settings/settings_cubit.dart';
@@ -37,7 +38,7 @@ class _FakeAdsRepository implements AdsRepository {
   Stream<void> get changes => controller.stream;
 
   @override
-  Stream<AdPaid> get paid => const Stream.empty();
+  Stream<AdPaidEntity> get paid => const Stream.empty();
 
   @override
   bool get privacyOptionsRequired => privacy;
@@ -61,13 +62,22 @@ class _FakeAdsRepository implements AdsRepository {
   DateTime? get lastInterstitialAt => null;
 }
 
+class _FakeChangeLanguage implements ChangeLanguage {
+  @override
+  Future<void> call(String language) async {}
+}
+
 void main() {
   late _FakeAdsRepository ads;
   late SettingsCubit cubit;
 
   setUp(() {
     ads = _FakeAdsRepository();
-    cubit = SettingsCubit(_FakeSettingsRepository(), ads);
+    cubit = SettingsCubit(
+      _FakeSettingsRepository(),
+      ads,
+      _FakeChangeLanguage(),
+    );
   });
 
   tearDown(() => cubit.close());

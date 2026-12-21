@@ -3,17 +3,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import '/ui/shared/state/settings/settings_state.dart';
 import '/app/ads/domain/repositories/ads_repository.dart';
+import '/app/associations/domain/logic/change_language.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
 
 @injectable
 class SettingsCubit extends Cubit<SettingsState> {
   final SettingsRepository _repository;
   final AdsRepository _ads;
+  final ChangeLanguage _changeLanguage;
   late final StreamSubscription<String> _languageSubscription;
   late final StreamSubscription<void> _adsSubscription;
 
-  SettingsCubit(SettingsRepository repository, AdsRepository ads)
-      : _repository = repository,
+  SettingsCubit(
+    SettingsRepository repository,
+    AdsRepository ads,
+    this._changeLanguage,
+  )  : _repository = repository,
         _ads = ads,
         super(SettingsState(
           useTilt: repository.useTilt,
@@ -45,10 +50,10 @@ class SettingsCubit extends Cubit<SettingsState> {
     emit(state.copyWith(showDescription: value));
   }
 
-  /// Reseeds the data for [language]. The new language is emitted through the
+  /// Replaces the words with those of [language]. The new language is emitted through the
   /// repository's language stream once it is applied.
   Future<void> changeLanguage(String language) {
-    return _repository.changeLanguage(language);
+    return _changeLanguage(language);
   }
 
   /// Opens the ad consent form again (shown only when [SettingsState.adPrivacy]).

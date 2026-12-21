@@ -1,0 +1,24 @@
+import 'package:json_annotation/json_annotation.dart';
+import '/app/associations/data/models/category_remote_model.dart';
+
+part 'association_remote_model.g.dart';
+
+@JsonSerializable()
+class AssociationRemoteModel {
+  final int id;
+  final String name;
+  final String? description;
+  final CategoryRemoteModel category;
+
+  AssociationRemoteModel({
+    required this.id,
+    required this.name,
+    this.description,
+    required this.category,
+  });
+
+  factory AssociationRemoteModel.fromJson(Map<String, dynamic> json) =>
+      _$AssociationRemoteModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$AssociationRemoteModelToJson(this);
+}

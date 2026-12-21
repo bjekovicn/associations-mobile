@@ -1,33 +1,19 @@
 import 'package:injectable/injectable.dart';
 import '/app/sound/data/sources/sound_player_service.dart';
 import '/app/sound/domain/repositories/sound_repository.dart';
-import '/app/settings/domain/repositories/settings_repository.dart';
 
 @LazySingleton(as: SoundRepository)
 class SoundRepositoryImpl implements SoundRepository {
   final SoundPlayerService _player;
-  final SettingsRepository _settings;
 
-  SoundRepositoryImpl(this._player, this._settings);
-
-  @override
-  Future<void> playSwipe() async {
-    if (_settings.useSound) {
-      await _player.playSwipe();
-    }
-  }
+  SoundRepositoryImpl(this._player);
 
   @override
-  Future<void> playCorrect() async {
-    if (_settings.useSound) {
-      await _player.playCorrect();
-    }
-  }
+  Future<void> playSwipe() => _player.playSwipe();
 
   @override
-  Future<void> playIncorrect() async {
-    if (_settings.useSound) {
-      await _player.playIncorrect();
-    }
-  }
+  Future<void> playCorrect() => _player.playCorrect();
+
+  @override
+  Future<void> playIncorrect() => _player.playIncorrect();
 }

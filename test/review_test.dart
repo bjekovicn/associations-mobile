@@ -1,7 +1,8 @@
 import 'package:associations/app/feedback/domain/repositories/feedback_repository.dart';
 import 'package:associations/app/review/data/repositories/review_repository_impl.dart';
+import 'package:associations/app/review/data/sources/review_storage_service.dart';
 import 'package:associations/app/review/domain/repositories/review_repository.dart';
-import 'package:associations/app/settings/domain/repositories/settings_repository.dart';
+import 'package:associations/app/stats/domain/repositories/stats_repository.dart';
 import 'package:associations/core/config/app_behavior_config.dart';
 import 'package:associations/core/config/app_config.dart';
 import 'package:associations/ui/game/state/review/review_cubit.dart';
@@ -9,10 +10,15 @@ import 'package:associations/ui/game/state/review/review_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_review_platform_interface/in_app_review_platform_interface.dart';
 
-class _FakeSettingsRepository implements SettingsRepository {
+class _FakeStats implements StatsRepository {
   @override
   int gamesPlayed = 0;
 
+  @override
+  Future<void> setGamesPlayed(int value) async => gamesPlayed = value;
+}
+
+class _FakeReviewStorage implements ReviewStorageService {
   @override
   bool gameReviewed = false;
 
@@ -20,19 +26,22 @@ class _FakeSettingsRepository implements SettingsRepository {
   bool reviewPromptAttempted = false;
 
   @override
+  Future<void> init() async {}
+
+  @override
   Future<void> setGameReviewed(bool value) async => gameReviewed = value;
 
   @override
   Future<void> setReviewPromptAttempted(bool value) async =>
       reviewPromptAttempted = value;
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 class _FakeReviewRepository implements ReviewRepository {
   int storeReviewCalls = 0;
   int inAppRatingCalls = 0;
+
+  @override
+  bool gameReviewed = false;
 
   @override
   Future<void> requestStoreReview() async => storeReviewCalls++;
@@ -67,15 +76,15 @@ class _FakeInAppReviewPlatform extends InAppReviewPlatform {
 
 void main() {
   group('ReviewCubit with the in-app rating flow', () {
-    late _FakeSettingsRepository settings;
+    late _FakeStats stats;
     late _FakeReviewRepository reviews;
     late ReviewCubit cubit;
     final emitted = <ReviewState>[];
 
     setUp(() {
-      settings = _FakeSettingsRepository();
+      stats = _FakeStats();
       reviews = _FakeReviewRepository();
-      cubit = ReviewCubit(settings, reviews, _FakeFeedbackRepository());
+      cubit = ReviewCubit(stats, reviews, _FakeFeedbackRepository());
       emitted.clear();
       cubit.stream.listen(emitted.add);
     });
@@ -87,7 +96,7 @@ void main() {
     });
 
     test('asks for the in-app rating, without the custom dialog', () async {
-      settings.gamesPlayed = AppBehaviorConfig.gamesBeforeReviewPrompt;
+      stats.gamesPlayed = AppBehaviorConfig.gamesBeforeReviewPrompt;
 
       await cubit.checkReviewPrompt();
       await Future<void>.delayed(Duration.zero);
@@ -98,7 +107,7 @@ void main() {
     });
 
     test('does not ask between prompt games', () async {
-      settings.gamesPlayed = AppBehaviorConfig.gamesBeforeReviewPrompt + 1;
+      stats.gamesPlayed = AppBehaviorConfig.gamesBeforeReviewPrompt + 1;
 
       await cubit.checkReviewPrompt();
 
@@ -106,9 +115,8 @@ void main() {
     });
 
     test('does not ask after the game was reviewed', () async {
-      settings
-        ..gamesPlayed = AppBehaviorConfig.gamesBeforeReviewPrompt
-        ..gameReviewed = true;
+      stats.gamesPlayed = AppBehaviorConfig.gamesBeforeReviewPrompt;
+      reviews.gameReviewed = true;
 
       await cubit.checkReviewPrompt();
 
@@ -117,12 +125,12 @@ void main() {
   });
 
   group('ReviewRepositoryImpl.requestInAppRating', () {
-    late _FakeSettingsRepository settings;
+    late _FakeReviewStorage storage;
     late _FakeInAppReviewPlatform platform;
     late ReviewRepositoryImpl repository;
 
     setUp(() {
-      settings = _FakeSettingsRepository();
+      storage = _FakeReviewStorage();
       platform = _FakeInAppReviewPlatform();
       InAppReviewPlatform.instance = platform;
       repository = ReviewRepositoryImpl(
@@ -132,7 +140,7 @@ void main() {
           interstitialId: '',
           bannerId: '',
         ),
-        settings,
+        storage,
       );
     });
 
@@ -142,8 +150,8 @@ void main() {
 
       expect(platform.reviewRequests, 2);
       expect(platform.storeListingOpens, 0);
-      expect(settings.reviewPromptAttempted, isTrue);
-      expect(settings.gameReviewed, isFalse);
+      expect(storage.reviewPromptAttempted, isTrue);
+      expect(storage.gameReviewed, isFalse);
     });
 
     test('opens the store listing when the sheet is not available', () async {
@@ -153,7 +161,7 @@ void main() {
 
       expect(platform.reviewRequests, 0);
       expect(platform.storeListingOpens, 1);
-      expect(settings.gameReviewed, isTrue);
+      expect(storage.gameReviewed, isTrue);
     });
   });
 }

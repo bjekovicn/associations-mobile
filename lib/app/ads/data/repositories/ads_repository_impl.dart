@@ -5,7 +5,7 @@ import 'package:injectable/injectable.dart';
 import '/core/config/app_config.dart';
 import '/core/error_handling/failure.dart';
 import '/core/error_handling/failure_mapper.dart';
-import '/app/ads/domain/entities/ad_paid.dart';
+import '/app/ads/domain/entities/ad_paid_entity.dart';
 import '/app/ads/domain/repositories/ads_repository.dart';
 
 /// AdMob. Consent first (UMP), then the SDK; one interstitial is kept loaded
@@ -26,7 +26,7 @@ class AdsRepositoryImpl implements AdsRepository {
   static const Duration _maxAge = Duration(minutes: 55);
 
   final StreamController<void> _changes = StreamController<void>.broadcast();
-  final StreamController<AdPaid> _paid = StreamController<AdPaid>.broadcast();
+  final StreamController<AdPaidEntity> _paid = StreamController<AdPaidEntity>.broadcast();
   bool _enabled = false;
   bool _privacy = false;
   InterstitialAd? _interstitial;
@@ -45,7 +45,7 @@ class AdsRepositoryImpl implements AdsRepository {
   Stream<void> get changes => _changes.stream;
 
   @override
-  Stream<AdPaid> get paid => _paid.stream;
+  Stream<AdPaidEntity> get paid => _paid.stream;
 
   @override
   bool get privacyOptionsRequired => _privacy;
@@ -95,7 +95,7 @@ class AdsRepositoryImpl implements AdsRepository {
         onAdLoaded: (ad) {
           // the interstitial is shown when the group leaves the results screen
           ad.onPaidEvent = (_, valueMicros, precision, currency) => _paid.add(
-                AdPaid(
+                AdPaidEntity(
                   format: 'interstitial',
                   place: 'game_end',
                   valueMicros: valueMicros.round(),

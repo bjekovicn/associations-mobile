@@ -1,6 +1,6 @@
-import 'package:associations/app/associations/domain/entities/association_answers_collector.dart';
+import 'package:associations/app/associations/domain/logic/association_answers_collector.dart';
 import 'package:associations/app/associations/domain/entities/association_entity.dart';
-import 'package:associations/app/categories/domain/entities/category_entity.dart';
+import 'package:associations/app/associations/domain/entities/category_entity.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

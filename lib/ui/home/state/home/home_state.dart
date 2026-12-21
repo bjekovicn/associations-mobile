@@ -1,5 +1,5 @@
 import '/core/error_handling/failure.dart';
-import '/app/categories/domain/entities/category_entity.dart';
+import '/app/associations/domain/entities/category_entity.dart';
 
 abstract class HomeState {}
 

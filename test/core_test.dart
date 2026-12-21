@@ -1,6 +1,6 @@
 import 'package:associations/core/config/supported_languages.dart';
-import 'package:associations/core/enumerations/response_codes.dart';
-import 'package:associations/core/storage/database_version_manager.dart';
+import 'package:associations/core/error_handling/response_code.dart';
+import 'package:associations/app/associations/data/local/sources/database_version_storage_service.dart';
 import 'package:associations/app/settings/data/sources/settings_storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -8,15 +8,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('DatabaseVersionManager', () {
+  group('DatabaseVersionStorageService', () {
     test('needsLanguageReseed returns true when seeded language differs from current', () async {
       SharedPreferences.setMockInitialValues({
         'seeded_language': 'en',
-        'data_version': DatabaseVersionManager.CURRENT_DATA_VERSION,
+        'data_version': DatabaseVersionStorageService.CURRENT_DATA_VERSION,
         'database_seeded': true,
       });
       final prefs = await SharedPreferences.getInstance();
-      final manager = DatabaseVersionManager(prefs);
+      final manager = DatabaseVersionStorageService(prefs);
 
       expect(manager.needsLanguageReseed('de'), isTrue);
       expect(manager.needsLanguageReseed('sr'), isTrue);
@@ -30,12 +30,12 @@ void main() {
         'database_seeded': true,
       });
       final prefs = await SharedPreferences.getInstance();
-      final manager = DatabaseVersionManager(prefs);
+      final manager = DatabaseVersionStorageService(prefs);
 
       expect(manager.getCurrentVersion(), 1);
       expect(manager.needsDataUpdate(), isTrue);
 
-      await manager.setCurrentVersion(DatabaseVersionManager.CURRENT_DATA_VERSION);
+      await manager.setCurrentVersion(DatabaseVersionStorageService.CURRENT_DATA_VERSION);
       expect(manager.needsDataUpdate(), isFalse);
 
       await manager.resetAllFlags();

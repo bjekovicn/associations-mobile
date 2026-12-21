@@ -1,20 +1,20 @@
 import 'dart:async';
 
-import 'package:associations/app/ads/domain/entities/ad_paid.dart';
+import 'package:associations/app/ads/domain/entities/ad_paid_entity.dart';
 import 'package:associations/app/ads/domain/repositories/ads_repository.dart';
-import 'package:associations/app/analytics/domain/entities/analytics_event.dart';
+import 'package:associations/app/analytics/domain/entities/analytics_event_entity.dart';
 import 'package:associations/app/analytics/domain/repositories/analytics_repository.dart';
-import 'package:associations/app/analytics/domain/use_cases/log_ad_revenue.dart';
+import 'package:associations/app/ads/domain/logic/log_ad_revenue.dart';
 import 'package:associations/core/error_handling/failure.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 
 class _FakeAdsRepository implements AdsRepository {
-  final StreamController<AdPaid> controller =
-      StreamController<AdPaid>.broadcast();
+  final StreamController<AdPaidEntity> controller =
+      StreamController<AdPaidEntity>.broadcast();
 
   @override
-  Stream<AdPaid> get paid => controller.stream;
+  Stream<AdPaidEntity> get paid => controller.stream;
 
   @override
   Stream<void> get changes => const Stream.empty();
@@ -39,17 +39,17 @@ class _FakeAdsRepository implements AdsRepository {
 }
 
 class _FakeAnalyticsRepository implements AnalyticsRepository {
-  final List<AnalyticsEvent> events = [];
+  final List<AnalyticsEventEntity> events = [];
 
   @override
-  void log(AnalyticsEvent event) => events.add(event);
+  void log(AnalyticsEventEntity event) => events.add(event);
 
   @override
   void setUserProperty(String name, String value) {}
 }
 
 void main() {
-  const paid = AdPaid(
+  const paid = AdPaidEntity(
     format: 'interstitial',
     place: 'game_start',
     valueMicros: 1250,
@@ -58,7 +58,13 @@ void main() {
   );
 
   test('ad_paid carries format, place, value, currency and precision', () {
-    final event = AnalyticsEvent.adPaid(paid);
+    final event = AnalyticsEventEntity.adPaid(
+      format: paid.format,
+      place: paid.place,
+      valueMicros: paid.valueMicros,
+      currency: paid.currency,
+      precision: paid.precision,
+    );
 
     expect(event.name, 'ad_paid');
     expect(event.params, {
@@ -82,5 +88,12 @@ void main() {
     await Future<void>.delayed(Duration.zero);
 
     expect(analytics.events.map((e) => e.name), ['ad_paid', 'ad_paid']);
+    expect(analytics.events.first.params, {
+      'format': 'interstitial',
+      'place': 'game_start',
+      'value_micros': 1250,
+      'currency': 'EUR',
+      'precision': 'precise',
+    });
   });
 }

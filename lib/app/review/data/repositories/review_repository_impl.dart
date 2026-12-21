@@ -4,23 +4,26 @@ import 'package:injectable/injectable.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '/core/config/app_config.dart';
 import '/app/review/domain/repositories/review_repository.dart';
-import '/app/settings/domain/repositories/settings_repository.dart';
+import '/app/review/data/sources/review_storage_service.dart';
 
 @LazySingleton(as: ReviewRepository)
 class ReviewRepositoryImpl implements ReviewRepository {
   final AppConfig _config;
-  final SettingsRepository _settings;
+  final ReviewStorageService _storage;
 
-  ReviewRepositoryImpl(this._config, this._settings);
+  ReviewRepositoryImpl(this._config, this._storage);
+
+  @override
+  bool get gameReviewed => _storage.gameReviewed;
 
   @override
   Future<void> requestStoreReview() async {
     final inAppReview = InAppReview.instance;
 
     try {
-      if (!_settings.reviewPromptAttempted && await inAppReview.isAvailable()) {
+      if (!_storage.reviewPromptAttempted && await inAppReview.isAvailable()) {
         await inAppReview.requestReview();
-        await _settings.setReviewPromptAttempted(true);
+        await _storage.setReviewPromptAttempted(true);
         return;
       }
     } catch (e) {
@@ -29,8 +32,8 @@ class ReviewRepositoryImpl implements ReviewRepository {
 
     final reviewOpened = await _openStoreListing(inAppReview);
     if (reviewOpened) {
-      await _settings.setReviewPromptAttempted(true);
-      await _settings.setGameReviewed(true);
+      await _storage.setReviewPromptAttempted(true);
+      await _storage.setGameReviewed(true);
     }
   }
 
@@ -48,7 +51,7 @@ class ReviewRepositoryImpl implements ReviewRepository {
     if (sheetAvailable) {
       try {
         await inAppReview.requestReview();
-        await _settings.setReviewPromptAttempted(true);
+        await _storage.setReviewPromptAttempted(true);
       } catch (e) {
         log('In-app review failed: $e');
       }
@@ -57,8 +60,8 @@ class ReviewRepositoryImpl implements ReviewRepository {
 
     final reviewOpened = await _openStoreListing(inAppReview);
     if (reviewOpened) {
-      await _settings.setReviewPromptAttempted(true);
-      await _settings.setGameReviewed(true);
+      await _storage.setReviewPromptAttempted(true);
+      await _storage.setGameReviewed(true);
     }
   }
 

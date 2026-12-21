@@ -1,4 +1,4 @@
-import '/app/categories/domain/entities/category_entity.dart';
+import '/app/associations/domain/entities/category_entity.dart';
 
 class AssociationEntity {
   final int id;
@@ -6,7 +6,7 @@ class AssociationEntity {
   final CategoryEntity category;
   final String? description;
 
-  AssociationEntity({
+  const AssociationEntity({
     required this.id,
     required this.name,
     required this.category,

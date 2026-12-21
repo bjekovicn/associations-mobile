@@ -1,5 +1,5 @@
-import 'package:associations/app/associations/data/local/migrations/answered_progress_migration.dart';
-import 'package:associations/app/associations/data/local/models/answered_association_local_model.dart';
+import 'package:associations/app/associations/data/local/answered_progress_migration.dart';
+import 'package:associations/app/associations/data/models/answered_association_local_model.dart';
 import 'package:associations/app/settings/data/sources/settings_storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

@@ -1,15 +1,15 @@
 import 'dart:async';
 
-import 'package:associations/app/ads/domain/entities/ad_paid.dart';
-import 'package:associations/app/ads/domain/entities/interstitial_schedule.dart';
+import 'package:associations/app/ads/domain/entities/ad_paid_entity.dart';
+import 'package:associations/app/ads/domain/logic/interstitial_schedule.dart';
 import 'package:associations/app/ads/domain/repositories/ads_repository.dart';
-import 'package:associations/app/ads/domain/use_cases/show_interstitial_after_game.dart';
-import 'package:associations/app/analytics/domain/entities/analytics_event.dart';
+import 'package:associations/app/ads/domain/logic/show_interstitial_after_game.dart';
+import 'package:associations/app/analytics/domain/entities/analytics_event_entity.dart';
 import 'package:associations/app/analytics/domain/repositories/analytics_repository.dart';
-import 'package:associations/app/policy/domain/entities/interstitial_policy.dart';
-import 'package:associations/app/policy/domain/entities/reminder_policy.dart';
+import 'package:associations/app/policy/domain/entities/interstitial_policy_entity.dart';
+import 'package:associations/app/policy/domain/entities/reminder_policy_entity.dart';
 import 'package:associations/app/policy/domain/repositories/policy_repository.dart';
-import 'package:associations/app/settings/domain/repositories/settings_repository.dart';
+import 'package:associations/app/stats/domain/repositories/stats_repository.dart';
 import 'package:associations/core/error_handling/failure.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
@@ -40,7 +40,7 @@ class _FakeAds implements AdsRepository {
   Stream<void> get changes => const Stream.empty();
 
   @override
-  Stream<AdPaid> get paid => const Stream.empty();
+  Stream<AdPaidEntity> get paid => const Stream.empty();
 
   @override
   bool get privacyOptionsRequired => false;
@@ -54,32 +54,32 @@ class _FakeAds implements AdsRepository {
 
 class _FakePolicy implements PolicyRepository {
   @override
-  InterstitialPolicy interstitial = const InterstitialPolicy(
+  InterstitialPolicyEntity interstitial = const InterstitialPolicyEntity(
     firstAfterGames: 1,
     everyGames: 1,
     minGap: Duration(seconds: 120),
   );
 
   @override
-  ReminderPolicy get reminder => throw UnimplementedError();
+  ReminderPolicyEntity get reminder => throw UnimplementedError();
 
   @override
   Future<void> initialize() async {}
 }
 
-class _FakeSettings implements SettingsRepository {
+class _FakeStats implements StatsRepository {
   @override
   int gamesPlayed = 1;
 
   @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+  Future<void> setGamesPlayed(int value) async => gamesPlayed = value;
 }
 
 class _FakeAnalytics implements AnalyticsRepository {
-  final List<AnalyticsEvent> events = [];
+  final List<AnalyticsEventEntity> events = [];
 
   @override
-  void log(AnalyticsEvent event) => events.add(event);
+  void log(AnalyticsEventEntity event) => events.add(event);
 
   @override
   void setUserProperty(String name, String value) {}
@@ -137,15 +137,15 @@ void main() {
 
   group('ShowInterstitialAfterGame', () {
     late _FakeAds ads;
-    late _FakeSettings settings;
+    late _FakeStats stats;
     late _FakeAnalytics analytics;
     late ShowInterstitialAfterGame show;
 
     setUp(() {
       ads = _FakeAds();
-      settings = _FakeSettings();
+      stats = _FakeStats();
       analytics = _FakeAnalytics();
-      show = ShowInterstitialAfterGame(ads, _FakePolicy(), settings, analytics);
+      show = ShowInterstitialAfterGame(ads, _FakePolicy(), stats, analytics);
     });
 
     List<Object?> results() =>
@@ -153,7 +153,7 @@ void main() {
 
     test('no ad after the first game, one after the second', () async {
       await show();
-      settings.gamesPlayed = 2;
+      stats.gamesPlayed = 2;
       await show();
 
       expect(ads.shown, 1);
@@ -161,7 +161,7 @@ void main() {
     });
 
     test('a short game right after an ad gets none (120 s gap)', () async {
-      settings.gamesPlayed = 3;
+      stats.gamesPlayed = 3;
       ads.last = DateTime(2026, 12, 9, 20);
 
       await show(now: DateTime(2026, 12, 9, 20, 1));
@@ -171,7 +171,7 @@ void main() {
     });
 
     test('logs not_ready when no ad is loaded, off without consent', () async {
-      settings.gamesPlayed = 2;
+      stats.gamesPlayed = 2;
       ads.ready = false;
       await show();
       ads.on = false;

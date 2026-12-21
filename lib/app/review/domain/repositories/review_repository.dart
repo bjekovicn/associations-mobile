@@ -1,4 +1,7 @@
 abstract class ReviewRepository {
+  /// True once the player was sent to the store listing: never ask again.
+  bool get gameReviewed;
+
   /// Asks the user to review the app: native in-app prompt first, store
   /// listing as a fallback. Remembers that the prompt has been attempted.
   Future<void> requestStoreReview();

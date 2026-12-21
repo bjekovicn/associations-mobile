@@ -6,7 +6,7 @@ import '/ui/home/state/home/home_event.dart';
 import '/ui/home/state/home/home_state.dart';
 import '/ui/home/widgets/category/category_list_tile.dart';
 import '/ui/home/widgets/category/category_grid_header.dart';
-import '/app/categories/domain/entities/category_entity.dart';
+import '/app/associations/domain/entities/category_entity.dart';
 
 class CategoryGridView extends StatelessWidget {
   const CategoryGridView({super.key, required this.categories});

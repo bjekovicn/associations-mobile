@@ -1,9 +1,8 @@
 import 'dart:developer';
 import 'package:dio/dio.dart';
 import '/core/error_handling/failure.dart';
-import '/core/enumerations/response_codes.dart';
-import '/core/extensions/response_statuses.dart';
-import '/core/enumerations/response_statuses.dart';
+import '/core/error_handling/response_code.dart';
+import '/core/error_handling/response_status.dart';
 
 /// Maps exceptions thrown by the data layer to a [Failure].
 /// Only the data layer should use this, so that domain and UI do not depend

@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:developer' as developer;
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:injectable/injectable.dart';
-import '/app/policy/domain/entities/interstitial_policy.dart';
-import '/app/policy/domain/entities/reminder_policy.dart';
+import '/app/policy/domain/entities/interstitial_policy_entity.dart';
+import '/app/policy/domain/entities/reminder_policy_entity.dart';
 import '/app/policy/domain/repositories/policy_repository.dart';
 import '/core/config/app_behavior_config.dart';
 
@@ -25,14 +25,14 @@ class PolicyRepositoryImpl implements PolicyRepository {
     'reminders_on': (AppBehaviorConfig.remindersOn ? 1 : 0, 0, 1),
   };
 
-  InterstitialPolicy _interstitial = buildInterstitial(_defaults);
-  ReminderPolicy _reminder = buildReminder(_defaults);
+  InterstitialPolicyEntity _interstitial = buildInterstitial(_defaults);
+  ReminderPolicyEntity _reminder = buildReminder(_defaults);
 
   @override
-  InterstitialPolicy get interstitial => _interstitial;
+  InterstitialPolicyEntity get interstitial => _interstitial;
 
   @override
-  ReminderPolicy get reminder => _reminder;
+  ReminderPolicyEntity get reminder => _reminder;
 
   static int _defaults(String key) => params[key]!.$1;
 
@@ -43,18 +43,18 @@ class PolicyRepositoryImpl implements PolicyRepository {
     };
   }
 
-  static InterstitialPolicy buildInterstitial(int Function(String key) read) {
+  static InterstitialPolicyEntity buildInterstitial(int Function(String key) read) {
     final value = _clamped(read);
-    return InterstitialPolicy(
+    return InterstitialPolicyEntity(
       firstAfterGames: value('inter_first_after_games'),
       everyGames: value('inter_every_games'),
       minGap: Duration(seconds: value('inter_min_gap_s')),
     );
   }
 
-  static ReminderPolicy buildReminder(int Function(String key) read) {
+  static ReminderPolicyEntity buildReminder(int Function(String key) read) {
     final value = _clamped(read);
-    return ReminderPolicy(
+    return ReminderPolicyEntity(
       firstAfterDays: value('reminder_first_after_days'),
       growthPercent: value('reminder_growth_pct'),
       hour: value('reminder_hour'),

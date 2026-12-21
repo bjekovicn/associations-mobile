@@ -5,26 +5,26 @@ import '/ui/game/state/review/review_state.dart';
 import '/core/config/app_behavior_config.dart';
 import '/app/review/domain/repositories/review_repository.dart';
 import '/app/feedback/domain/repositories/feedback_repository.dart';
-import '/app/settings/domain/repositories/settings_repository.dart';
+import '/app/stats/domain/repositories/stats_repository.dart';
 
 @injectable
 class ReviewCubit extends Cubit<ReviewState> {
-  final SettingsRepository _settings;
+  final StatsRepository _stats;
   final ReviewRepository _reviewRepository;
   final FeedbackRepository _feedbackRepository;
   bool _isSubmitting = false;
 
   ReviewCubit(
-    this._settings,
+    this._stats,
     this._reviewRepository,
     this._feedbackRepository,
   ) : super(ReviewIdle());
 
   Future<void> checkReviewPrompt() async {
-    if (_settings.gameReviewed) {
+    if (_reviewRepository.gameReviewed) {
       return;
     }
-    if (_settings.gamesPlayed % AppBehaviorConfig.gamesBeforeReviewPrompt !=
+    if (_stats.gamesPlayed % AppBehaviorConfig.gamesBeforeReviewPrompt !=
         0) {
       return;
     }

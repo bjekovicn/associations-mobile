@@ -3,14 +3,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import '/ui/game/state/game/game_event.dart';
 import '/ui/game/state/game/game_state.dart';
-import '/app/ads/domain/use_cases/show_interstitial_after_game.dart';
-import '/app/analytics/domain/entities/analytics_event.dart';
+import '/app/ads/domain/logic/show_interstitial_after_game.dart';
+import '/app/analytics/domain/entities/analytics_event_entity.dart';
 import '/app/analytics/domain/repositories/analytics_repository.dart';
 import '/app/sound/domain/repositories/sound_repository.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
+import '/app/stats/domain/repositories/stats_repository.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
-import '/app/associations/domain/entities/association_answers_collector.dart';
+import '/app/associations/domain/logic/association_answers_collector.dart';
 
 @injectable
 class GameBloc extends Bloc<GameEvent, GameState> {
@@ -18,6 +19,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   final AssociationsRepository repository;
   final List<int> categoriesIdList;
   final SettingsRepository _settings;
+  final StatsRepository _stats;
   final ShowInterstitialAfterGame _showInterstitial;
   final AnalyticsRepository _analytics;
   final SoundRepository _sound;
@@ -33,6 +35,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     @factoryParam this.categoriesIdList,
     this.repository,
     this._settings,
+    this._stats,
     this._showInterstitial,
     this._analytics,
     this._sound,
@@ -53,16 +56,16 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     StartGameEvent event,
     Emitter<GameState> emit,
   ) async {
-    await _settings.setGamesPlayed(_settings.gamesPlayed + 1);
-    final games = _settings.gamesPlayed;
-    _analytics.log(AnalyticsEvent.gameStart(
+    await _stats.setGamesPlayed(_stats.gamesPlayed + 1);
+    final games = _stats.gamesPlayed;
+    _analytics.log(AnalyticsEventEntity.gameStart(
       gameN: games,
       seconds: seconds,
       categories: categoriesIdList.length,
     ));
     _analytics.setUserProperty(
       'games_bucket',
-      AnalyticsEvent.gamesBucket(games),
+      AnalyticsEventEntity.gamesBucket(games),
     );
 
     // no ad on the way into a game: the group is waiting for it to start
@@ -75,8 +78,10 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     FetchAssociationsEvent event,
     Emitter<GameState> emit,
   ) async {
-    final result =
-        await repository.getRandomAssociationsByCategories(categoriesIdList);
+    final result = await repository.getRandomAssociationsByCategories(
+      categoriesIdList,
+      language: _settings.language,
+    );
 
     result.fold(
       (failure) => emit(GameErrorState(failure: failure)),
@@ -97,6 +102,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
     await repository.addManyAssociationHistories(
       _temporaryAnswersCollector.answersFormattedMap,
+      language: _settings.language,
     );
     _temporaryAnswersCollector.clear();
   }
@@ -123,7 +129,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       correctCount: state.correctCount,
       incorrectCount: state.incorrectCount,
     ));
-    unawaited(_sound.playSwipe());
+    _play(_sound.playSwipe);
   }
 
   void _onAnswerCorrect(
@@ -144,7 +150,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       correctCount: state.correctCount + 1,
       incorrectCount: state.incorrectCount,
     ));
-    unawaited(_sound.playCorrect());
+    _play(_sound.playCorrect);
   }
 
   void _onAnswerWrong(
@@ -165,7 +171,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       correctCount: state.correctCount,
       incorrectCount: state.incorrectCount + 1,
     ));
-    unawaited(_sound.playIncorrect());
+    _play(_sound.playIncorrect);
   }
 
   void _onGameEnd(
@@ -173,8 +179,8 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     Emitter<GameState> emit,
   ) {
     add(UpdateAssociationsHistoryEvent());
-    _analytics.log(AnalyticsEvent.gameEnd(
-      gameN: _settings.gamesPlayed,
+    _analytics.log(AnalyticsEventEntity.gameEnd(
+      gameN: _stats.gamesPlayed,
       durationS: seconds,
       correct: state.correctCount,
       incorrect: state.incorrectCount,
@@ -184,6 +190,13 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       correctCount: state.correctCount,
       incorrectCount: state.incorrectCount,
     ));
+  }
+
+  /// Plays [sound] in the background, only when the player has sound on.
+  void _play(Future<void> Function() sound) {
+    if (_settings.useSound) {
+      unawaited(sound());
+    }
   }
 
   /// Called when the group leaves the results screen: the natural break for an

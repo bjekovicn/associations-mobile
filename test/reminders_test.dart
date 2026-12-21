@@ -1,15 +1,16 @@
 import 'dart:async';
 
-import 'package:associations/app/analytics/domain/entities/analytics_event.dart';
+import 'package:associations/app/analytics/domain/entities/analytics_event_entity.dart';
 import 'package:associations/app/analytics/domain/repositories/analytics_repository.dart';
-import 'package:associations/app/analytics/domain/use_cases/log_app_open_source.dart';
-import 'package:associations/app/policy/domain/entities/interstitial_policy.dart';
-import 'package:associations/app/policy/domain/entities/reminder_policy.dart';
+import 'package:associations/app/reminder/domain/logic/log_app_open_source.dart';
+import 'package:associations/app/policy/domain/entities/interstitial_policy_entity.dart';
+import 'package:associations/app/policy/domain/entities/reminder_policy_entity.dart';
 import 'package:associations/app/policy/domain/repositories/policy_repository.dart';
-import 'package:associations/app/reminder/domain/entities/reminder_schedule.dart';
+import 'package:associations/app/reminder/domain/logic/reminder_schedule.dart';
 import 'package:associations/app/reminder/domain/repositories/reminder_repository.dart';
-import 'package:associations/app/reminder/domain/use_cases/plan_reminders.dart';
+import 'package:associations/app/reminder/domain/logic/plan_reminders.dart';
 import 'package:associations/app/settings/domain/repositories/settings_repository.dart';
+import 'package:associations/app/stats/domain/repositories/stats_repository.dart';
 import 'package:associations/core/error_handling/failure.dart';
 import 'package:associations/ui/shared/state/reminder/reminder_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -67,7 +68,7 @@ class _FakeReminders implements ReminderRepository {
 
 class _FakePolicy implements PolicyRepository {
   @override
-  ReminderPolicy reminder = const ReminderPolicy(
+  ReminderPolicyEntity reminder = const ReminderPolicyEntity(
     firstAfterDays: 3,
     growthPercent: 140,
     hour: 18,
@@ -75,16 +76,13 @@ class _FakePolicy implements PolicyRepository {
   );
 
   @override
-  InterstitialPolicy get interstitial => throw UnimplementedError();
+  InterstitialPolicyEntity get interstitial => throw UnimplementedError();
 
   @override
   Future<void> initialize() async {}
 }
 
 class _FakeSettings implements SettingsRepository {
-  @override
-  int gamesPlayed = 0;
-
   @override
   String get language => 'sr';
 
@@ -95,11 +93,19 @@ class _FakeSettings implements SettingsRepository {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-class _FakeAnalytics implements AnalyticsRepository {
-  final List<AnalyticsEvent> events = [];
+class _FakeStats implements StatsRepository {
+  @override
+  int gamesPlayed = 0;
 
   @override
-  void log(AnalyticsEvent event) => events.add(event);
+  Future<void> setGamesPlayed(int value) async => gamesPlayed = value;
+}
+
+class _FakeAnalytics implements AnalyticsRepository {
+  final List<AnalyticsEventEntity> events = [];
+
+  @override
+  void log(AnalyticsEventEntity event) => events.add(event);
 
   @override
   void setUserProperty(String name, String value) {}
@@ -169,7 +175,7 @@ void main() {
       reminders.on = false;
       await plan();
       reminders.on = true;
-      policy.reminder = const ReminderPolicy(
+      policy.reminder = const ReminderPolicyEntity(
         firstAfterDays: 3,
         growthPercent: 140,
         hour: 18,
@@ -184,17 +190,19 @@ void main() {
 
   group('ReminderCubit', () {
     late _FakeReminders reminders;
-    late _FakeSettings settings;
+    late _FakeStats stats;
     late _FakeAnalytics analytics;
     late ReminderCubit cubit;
 
     setUp(() {
       reminders = _FakeReminders();
-      settings = _FakeSettings();
+      final settings = _FakeSettings();
+      stats = _FakeStats();
       analytics = _FakeAnalytics();
       cubit = ReminderCubit(
         reminders,
         settings,
+        stats,
         PlanReminders(_FakePolicy(), reminders, settings),
         analytics,
       );
@@ -204,7 +212,7 @@ void main() {
 
     test('asks for permission once, after the third game', () async {
       for (final games in [1, 2, 3, 5]) {
-        settings.gamesPlayed = games;
+        stats.gamesPlayed = games;
         await cubit.afterGame();
       }
 
@@ -213,7 +221,7 @@ void main() {
     });
 
     test('never on a game that shows the review prompt', () async {
-      settings.gamesPlayed = 4;
+      stats.gamesPlayed = 4;
       await cubit.afterGame();
 
       expect(reminders.permissionRequests, 0);

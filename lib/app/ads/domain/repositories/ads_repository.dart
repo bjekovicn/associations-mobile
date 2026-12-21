@@ -1,6 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import '/core/error_handling/failure.dart';
-import '/app/ads/domain/entities/ad_paid.dart';
+import '/app/ads/domain/entities/ad_paid_entity.dart';
 
 abstract class AdsRepository {
   /// Asks for consent first (UMP, required in the EU), then starts the ads SDK
@@ -11,7 +11,7 @@ abstract class AdsRepository {
   Stream<void> get changes;
 
   /// Revenue of every shown ad (AdMob `onPaidEvent`).
-  Stream<AdPaid> get paid;
+  Stream<AdPaidEntity> get paid;
 
   /// False when ads cannot be shown at all (no consent, SDK not started).
   bool get enabled;

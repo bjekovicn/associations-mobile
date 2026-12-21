@@ -5,8 +5,12 @@ import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
 import '/firebase_options.dart';
 import 'dependencies_config.config.dart';
-import '/app/seed/data/local/seed_service.dart';
+import '/app/associations/data/remote/sources/player_id_storage_service.dart';
+import '/app/associations/domain/repositories/seed_repository.dart';
+import '/app/review/data/sources/review_storage_service.dart';
 import '/app/settings/data/sources/settings_storage_service.dart';
+import '/app/settings/domain/repositories/settings_repository.dart';
+import '/app/stats/data/sources/stats_storage_service.dart';
 
 final getIt = GetIt.instance;
 
@@ -29,8 +33,11 @@ Future<void> configureDependencies() async {
   await getIt.init(environment: 'local');
   log('[CONFIG] GetIt initialized');
 
-  final prefsService = getIt<SettingsStorageService>();
-  await prefsService.init();
+  // first-start defaults, before anything reads them
+  await getIt<PlayerIdStorageService>().init();
+  await getIt<SettingsStorageService>().init();
+  await getIt<ReviewStorageService>().init();
+  await getIt<StatsStorageService>().init();
   log('[CONFIG] SharedPreferences initialized');
 
   log('[CONFIG] Configuration completed (database will load on startup)');
@@ -40,7 +47,8 @@ Future<void> configureDependencies() async {
 /// so the loading screen can be displayed during the potentially long operation.
 Future<void> initializeDatabase() async {
   log('[CONFIG] Starting database initialization');
-  final seedService = getIt<SeedService>();
-  await seedService.initializeDatabase();
+  await getIt<SeedRepository>().initialize(
+    language: getIt<SettingsRepository>().language,
+  );
   log('[CONFIG] Database initialization completed');
 }

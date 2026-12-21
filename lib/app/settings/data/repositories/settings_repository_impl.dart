@@ -1,34 +1,29 @@
 import 'dart:async';
 import 'package:injectable/injectable.dart';
-import '/app/seed/data/local/seed_service.dart';
 import '/app/settings/data/sources/settings_storage_service.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
 
 @LazySingleton(as: SettingsRepository)
 class SettingsRepositoryImpl implements SettingsRepository {
-  final SettingsStorageService _prefs;
-  final SeedService _seedService;
+  final SettingsStorageService _storage;
 
-  SettingsRepositoryImpl(this._prefs, this._seedService);
-
-  @override
-  String get userUuid => _prefs.userUuid;
+  SettingsRepositoryImpl(this._storage);
 
   @override
-  bool get useTilt => _prefs.useTilt;
+  bool get useTilt => _storage.useTilt;
 
   @override
-  bool get useSound => _prefs.useSound;
+  bool get useSound => _storage.useSound;
 
   @override
-  bool get showDescription => _prefs.showDescription;
+  bool get showDescription => _storage.showDescription;
 
   @override
-  String get language => _prefs.language;
+  String get language => _storage.language;
 
   @override
   Stream<String> get languageChanges {
-    final notifier = _prefs.languageNotifier;
+    final notifier = _storage.languageNotifier;
     late final StreamController<String> controller;
 
     void onChanged() => controller.add(notifier.value);
@@ -45,40 +40,15 @@ class SettingsRepositoryImpl implements SettingsRepository {
   }
 
   @override
-  int get gamesPlayed => _prefs.gamesPlayed;
+  Future<void> setTilt(bool value) => _storage.setTilt(value);
 
   @override
-  bool get gameReviewed => _prefs.gameReviewed;
-
-  @override
-  bool get reviewPromptAttempted => _prefs.reviewPromptAttempted;
-
-  @override
-  Future<void> setTilt(bool value) => _prefs.setTilt(value);
-
-  @override
-  Future<void> setSound(bool value) => _prefs.setSound(value);
+  Future<void> setSound(bool value) => _storage.setSound(value);
 
   @override
   Future<void> setShowDescription(bool value) =>
-      _prefs.setShowDescription(value);
+      _storage.setShowDescription(value);
 
   @override
-  Future<void> setGamesPlayed(int value) => _prefs.setGamesPlayed(value);
-
-  @override
-  Future<void> setGameReviewed(bool value) => _prefs.setGameReviewed(value);
-
-  @override
-  Future<void> setReviewPromptAttempted(bool value) =>
-      _prefs.setReviewPromptAttempted(value);
-
-  @override
-  Future<void> changeLanguage(String language) async {
-    if (language == _prefs.language) {
-      return;
-    }
-
-    await _seedService.reseedForLanguageChange(language: language);
-  }
+  Future<void> setLanguage(String language) => _storage.setLanguage(language);
 }

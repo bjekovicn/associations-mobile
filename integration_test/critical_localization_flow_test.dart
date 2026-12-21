@@ -1,14 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:associations/app/associations/data/local/mappers/associations_local_mapper.dart';
-import 'package:associations/app/associations/data/local/models/answered_association_local_model.dart';
-import 'package:associations/app/associations/data/local/models/associations_local_model.dart';
-import 'package:associations/app/associations/data/local/sources/associations_local_service.dart';
-import 'package:associations/app/categories/data/local/models/category_local_model.dart';
+import 'package:associations/app/associations/data/mappers/association_local_mapper.dart';
+import 'package:associations/app/associations/data/models/answered_association_local_model.dart';
+import 'package:associations/app/associations/data/models/association_local_model.dart';
+import 'package:associations/app/associations/data/local/sources/associations_storage_service.dart';
+import 'package:associations/app/associations/data/models/category_local_model.dart';
 import 'package:associations/core/config/supported_languages.dart';
-import 'package:associations/core/storage/database_version_manager.dart';
-import 'package:associations/app/seed/data/local/seed_service.dart';
+import 'package:associations/app/associations/data/local/sources/database_version_storage_service.dart';
+import 'package:associations/app/associations/data/local/repositories/seed_repository_impl.dart';
 import 'package:associations/app/settings/data/sources/settings_storage_service.dart';
 import 'package:associations/objectbox.g.dart';
 import 'package:flutter/services.dart';
@@ -27,7 +27,7 @@ void main() {
     addTearDown(harness.dispose);
     final expected = await _SeedFixture.load('en');
 
-    await harness.seedService.initializeDatabase();
+    await harness.initializeDatabase();
 
     expect(harness.categoryBox.count(), expected.categories.length);
     expect(harness.associationBox.count(), expected.associations.length);
@@ -36,7 +36,7 @@ void main() {
     expect(harness.versionManager.isDatabaseSeeded(), isTrue);
     expect(
       harness.versionManager.getCurrentVersion(),
-      DatabaseVersionManager.CURRENT_DATA_VERSION,
+      DatabaseVersionStorageService.CURRENT_DATA_VERSION,
     );
     expect(harness.versionManager.getSeededLanguage(), 'en');
   });
@@ -47,9 +47,9 @@ void main() {
     final harness = await _TestHarness.create(language: 'en');
     addTearDown(harness.dispose);
 
-    await harness.seedService.initializeDatabase();
+    await harness.initializeDatabase();
     await harness.prefsService.setLanguage('de');
-    await harness.seedService.initializeDatabase();
+    await harness.initializeDatabase();
 
     expect(harness.versionManager.getSeededLanguage(), 'de');
     expect(harness.categoryName(1), 'Geschichte');
@@ -62,14 +62,17 @@ void main() {
     final harness = await _TestHarness.create(language: 'en');
     addTearDown(harness.dispose);
 
-    await harness.seedService.initializeDatabase();
-    await harness.associationsLocalService.addAnsweredAssociations([1, 2]);
+    await harness.initializeDatabase();
+    await harness.associationsStorage.addAnsweredAssociations(
+      [1, 2],
+      language: harness.prefsService.language,
+    );
     final categoryCountBefore = harness.categoryBox.count();
     final associationCountBefore = harness.associationBox.count();
     final categoryNameBefore = harness.categoryName(1);
     final associationNameBefore = harness.associationName(1);
 
-    await harness.seedService.initializeDatabase();
+    await harness.initializeDatabase();
 
     expect(harness.categoryBox.count(), categoryCountBefore);
     expect(harness.associationBox.count(), associationCountBefore);
@@ -146,15 +149,16 @@ void main() {
     final harness = await _TestHarness.create(language: 'en');
     addTearDown(harness.dispose);
 
-    await harness.seedService.initializeDatabase();
+    await harness.initializeDatabase();
     final catMap = harness.categoryMap;
     expect(harness.associationByBusinessId(1).toEntity(catMap).name, 'World War II');
     expect(harness.associationByBusinessId(1).toEntity(catMap).category.name, 'History');
 
-    await harness.seedService.reseedForLanguageChange(language: 'de');
+    await harness.reseedForLanguageChange(language: 'de');
 
-    final gameCandidates = await harness.associationsLocalService
-        .getUnansweredAssociations(limit: 10, categoryIds: const [1]);
+    final gameCandidates = await harness.associationsStorage
+        .getUnansweredAssociations(
+              language: harness.prefsService.language, limit: 10, categoryIds: const [1]);
     final catMapDe = harness.categoryMap;
     final mappedNames = gameCandidates
         .map((association) => association.toEntity(catMapDe).category.name)
@@ -174,18 +178,24 @@ void main() {
     final harness = await _TestHarness.create(language: 'en');
     addTearDown(harness.dispose);
 
-    await harness.seedService.initializeDatabase();
-    await harness.associationsLocalService.addAnsweredAssociations([1, 2]);
+    await harness.initializeDatabase();
+    await harness.associationsStorage.addAnsweredAssociations(
+      [1, 2],
+      language: harness.prefsService.language,
+    );
 
-    await harness.seedService.reseedForLanguageChange(language: 'de');
-    await harness.associationsLocalService.addAnsweredAssociations([1]);
+    await harness.reseedForLanguageChange(language: 'de');
+    await harness.associationsStorage.addAnsweredAssociations(
+      [1],
+      language: harness.prefsService.language,
+    );
 
     expect(harness.progressKeys(), unorderedEquals(['en:1', 'en:2', 'de:1']));
 
-    await harness.seedService.reseedForLanguageChange(language: 'en');
+    await harness.reseedForLanguageChange(language: 'en');
     expect(harness.progressKeys(), unorderedEquals(['en:1', 'en:2', 'de:1']));
 
-    await harness.seedService.reseedForLanguageChange(language: 'de');
+    await harness.reseedForLanguageChange(language: 'de');
     expect(harness.progressKeys(), unorderedEquals(['en:1', 'en:2', 'de:1']));
   });
 
@@ -195,7 +205,7 @@ void main() {
     final harness = await _TestHarness.create(language: 'en');
     addTearDown(harness.dispose);
 
-    await harness.seedService.initializeDatabase();
+    await harness.initializeDatabase();
     harness.answeredBox.putMany([
       AnsweredAssociationLocalModel(
         associationBusinessId: 999999,
@@ -211,7 +221,7 @@ void main() {
       ),
     ]);
 
-    await harness.seedService.reseedForLanguageChange(language: 'en');
+    await harness.reseedForLanguageChange(language: 'en');
 
     expect(harness.progressKeys(), isNot(contains('en:999999')));
     expect(harness.progressKeys(), contains('de:999999'));
@@ -225,7 +235,7 @@ void main() {
       language: 'sr',
       initialPrefs: {
         'database_seeded': true,
-        'data_version': DatabaseVersionManager.CURRENT_DATA_VERSION,
+        'data_version': DatabaseVersionStorageService.CURRENT_DATA_VERSION,
       },
     );
     addTearDown(harness.dispose);
@@ -241,7 +251,7 @@ void main() {
       ),
     ]);
 
-    await harness.seedService.initializeDatabase();
+    await harness.initializeDatabase();
 
     expect(harness.progressKeys(), ['sr:2000']);
     expect(harness.versionManager.getSeededLanguage(), 'sr');
@@ -308,9 +318,9 @@ class _TestHarness {
   final Store store;
   final SharedPreferences prefs;
   final SettingsStorageService prefsService;
-  final DatabaseVersionManager versionManager;
-  final SeedService seedService;
-  final AssociationsLocalService associationsLocalService;
+  final DatabaseVersionStorageService versionManager;
+  final SeedRepositoryImpl seedRepository;
+  final AssociationsStorageService associationsStorage;
 
   _TestHarness._({
     required this.tempDir,
@@ -318,8 +328,8 @@ class _TestHarness {
     required this.prefs,
     required this.prefsService,
     required this.versionManager,
-    required this.seedService,
-    required this.associationsLocalService,
+    required this.seedRepository,
+    required this.associationsStorage,
   });
 
   static Future<_TestHarness> create({
@@ -340,7 +350,7 @@ class _TestHarness {
     final store = await openStore(
       directory: p.join(tempDir.path, 'objectbox'),
     );
-    final versionManager = DatabaseVersionManager(prefs);
+    final versionManager = DatabaseVersionStorageService(prefs);
 
     return _TestHarness._(
       tempDir: tempDir,
@@ -348,9 +358,20 @@ class _TestHarness {
       prefs: prefs,
       prefsService: prefsService,
       versionManager: versionManager,
-      seedService: SeedService(store, versionManager, prefsService),
-      associationsLocalService: AssociationsLocalService(store, prefsService),
+      seedRepository: SeedRepositoryImpl(store, versionManager),
+      associationsStorage: AssociationsStorageService(store),
     );
+  }
+
+  /// What the app does at every start.
+  Future<void> initializeDatabase() =>
+      seedRepository.initialize(language: prefsService.language);
+
+  /// The steps of `ChangeLanguage`, also for the current language.
+  Future<void> reseedForLanguageChange({required String language}) async {
+    await seedRepository.replaceData(language: language);
+    await prefsService.setLanguage(language);
+    await seedRepository.markSeeded(language: language);
   }
 
   Box<CategoryLocalModel> get categoryBox => store.box<CategoryLocalModel>();

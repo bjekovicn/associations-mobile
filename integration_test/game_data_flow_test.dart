@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:associations/app/associations/data/local/models/answered_association_local_model.dart';
-import 'package:associations/app/associations/data/local/models/associations_local_model.dart';
-import 'package:associations/app/associations/data/local/sources/associations_local_service.dart';
-import 'package:associations/app/categories/data/local/models/category_local_model.dart';
-import 'package:associations/core/storage/database_version_manager.dart';
-import 'package:associations/app/seed/data/local/seed_service.dart';
+import 'package:associations/app/associations/data/models/answered_association_local_model.dart';
+import 'package:associations/app/associations/data/models/association_local_model.dart';
+import 'package:associations/app/associations/data/local/sources/associations_storage_service.dart';
+import 'package:associations/app/associations/data/models/category_local_model.dart';
+import 'package:associations/app/associations/data/local/sources/database_version_storage_service.dart';
+import 'package:associations/app/associations/data/local/repositories/seed_repository_impl.dart';
 import 'package:associations/app/settings/data/sources/settings_storage_service.dart';
 import 'package:associations/objectbox.g.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,22 +22,27 @@ void main() {
       final harness = await _TestHarness.create(language: 'en');
       addTearDown(harness.dispose);
 
-      await harness.seedService.initializeDatabase();
+      await harness.initializeDatabase();
 
       final totalCount = harness.store.box<AssociationLocalModel>().count();
 
-      final allBefore = await harness.associationsLocalService
-          .getUnansweredAssociations(limit: totalCount);
+      final allBefore = await harness.associationsStorage
+          .getUnansweredAssociations(
+              language: harness.prefsService.language, limit: totalCount);
       expect(allBefore.length, totalCount);
 
       final first3Ids = allBefore.take(3).map((a) => a.businessId).toList();
-      await harness.associationsLocalService.addAnsweredAssociations(first3Ids);
+      await harness.associationsStorage.addAnsweredAssociations(
+      first3Ids,
+      language: harness.prefsService.language,
+    );
 
       expect(harness.answeredBox.count(), 3);
 
       final expectedUnanswered = totalCount - 3;
-      final afterAnswering = await harness.associationsLocalService
-          .getUnansweredAssociations(limit: expectedUnanswered);
+      final afterAnswering = await harness.associationsStorage
+          .getUnansweredAssociations(
+              language: harness.prefsService.language, limit: expectedUnanswered);
 
       final returnedIds = afterAnswering.map((a) => a.businessId).toSet();
       for (final answeredId in first3Ids) {
@@ -54,22 +59,27 @@ void main() {
       final harness = await _TestHarness.create(language: 'en');
       addTearDown(harness.dispose);
 
-      await harness.seedService.initializeDatabase();
+      await harness.initializeDatabase();
 
       final totalCount = harness.store.box<AssociationLocalModel>().count();
 
-      final all = await harness.associationsLocalService
-          .getUnansweredAssociations(limit: totalCount);
+      final all = await harness.associationsStorage
+          .getUnansweredAssociations(
+              language: harness.prefsService.language, limit: totalCount);
       expect(all.length, totalCount);
       final allIds = all.map((a) => a.businessId).toList();
 
-      await harness.associationsLocalService.addAnsweredAssociations(allIds);
+      await harness.associationsStorage.addAnsweredAssociations(
+      allIds,
+      language: harness.prefsService.language,
+    );
 
       expect(harness.answeredBox.count(), totalCount,
           reason: 'All associations should be marked as answered');
 
-      final recycled = await harness.associationsLocalService
-          .getUnansweredAssociations(limit: 5);
+      final recycled = await harness.associationsStorage
+          .getUnansweredAssociations(
+              language: harness.prefsService.language, limit: 5);
 
       expect(recycled, isNotEmpty,
           reason: 'Should recycle oldest answered associations');
@@ -87,9 +97,9 @@ class _TestHarness {
   final Store store;
   final SharedPreferences prefs;
   final SettingsStorageService prefsService;
-  final DatabaseVersionManager versionManager;
-  final SeedService seedService;
-  final AssociationsLocalService associationsLocalService;
+  final DatabaseVersionStorageService versionManager;
+  final SeedRepositoryImpl seedRepository;
+  final AssociationsStorageService associationsStorage;
 
   _TestHarness._({
     required this.tempDir,
@@ -97,8 +107,8 @@ class _TestHarness {
     required this.prefs,
     required this.prefsService,
     required this.versionManager,
-    required this.seedService,
-    required this.associationsLocalService,
+    required this.seedRepository,
+    required this.associationsStorage,
   });
 
   static Future<_TestHarness> create({required String language}) async {
@@ -115,7 +125,7 @@ class _TestHarness {
     final store = await openStore(
       directory: p.join(tempDir.path, 'objectbox'),
     );
-    final versionManager = DatabaseVersionManager(prefs);
+    final versionManager = DatabaseVersionStorageService(prefs);
 
     return _TestHarness._(
       tempDir: tempDir,
@@ -123,10 +133,14 @@ class _TestHarness {
       prefs: prefs,
       prefsService: prefsService,
       versionManager: versionManager,
-      seedService: SeedService(store, versionManager, prefsService),
-      associationsLocalService: AssociationsLocalService(store, prefsService),
+      seedRepository: SeedRepositoryImpl(store, versionManager),
+      associationsStorage: AssociationsStorageService(store),
     );
   }
+
+  /// What the app does at every start.
+  Future<void> initializeDatabase() =>
+      seedRepository.initialize(language: prefsService.language);
 
   Box<CategoryLocalModel> get categoryBox => store.box<CategoryLocalModel>();
 
