@@ -6,7 +6,7 @@ import 'package:associations/app/associations/data/local/sources/associations_lo
 import 'package:associations/app/categories/data/local/models/category_local_model.dart';
 import 'package:associations/core/storage/database_version_manager.dart';
 import 'package:associations/app/seed/data/local/seed_service.dart';
-import 'package:associations/core/storage/shared_preferences_module.dart';
+import 'package:associations/app/settings/data/sources/settings_storage_service.dart';
 import 'package:associations/objectbox.g.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -86,7 +86,7 @@ class _TestHarness {
   final Directory tempDir;
   final Store store;
   final SharedPreferences prefs;
-  final SharedPreferencesService prefsService;
+  final SettingsStorageService prefsService;
   final DatabaseVersionManager versionManager;
   final SeedService seedService;
   final AssociationsLocalService associationsLocalService;
@@ -108,7 +108,7 @@ class _TestHarness {
     });
 
     final prefs = await SharedPreferences.getInstance();
-    final prefsService = SharedPreferencesService(prefs);
+    final prefsService = SettingsStorageService(prefs);
     await prefsService.init();
 
     final tempDir = await Directory.systemTemp.createTemp('associations_gdf_');

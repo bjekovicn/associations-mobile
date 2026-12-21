@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 import '/firebase_options.dart';
 import 'dependencies_config.config.dart';
 import '/app/seed/data/local/seed_service.dart';
-import '/core/storage/shared_preferences_module.dart';
+import '/app/settings/data/sources/settings_storage_service.dart';
 
 final getIt = GetIt.instance;
 
@@ -29,7 +29,7 @@ Future<void> configureDependencies() async {
   await getIt.init(environment: 'local');
   log('[CONFIG] GetIt initialized');
 
-  final prefsService = getIt<SharedPreferencesService>();
+  final prefsService = getIt<SettingsStorageService>();
   await prefsService.init();
   log('[CONFIG] SharedPreferences initialized');
 

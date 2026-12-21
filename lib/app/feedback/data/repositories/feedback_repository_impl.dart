@@ -2,14 +2,14 @@ import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 import '/core/error_handling/failure.dart';
 import '/core/error_handling/failure_mapper.dart';
-import '/core/firebase/firebase_service.dart';
+import '/app/feedback/data/sources/firebase_report_service.dart';
 import '/app/feedback/domain/repositories/feedback_repository.dart';
 
 @LazySingleton(as: FeedbackRepository)
-class FeedbackFirebaseRepository implements FeedbackRepository {
+class FeedbackRepositoryImpl implements FeedbackRepository {
   final FirebaseReportService _firebaseService;
 
-  FeedbackFirebaseRepository(this._firebaseService);
+  FeedbackRepositoryImpl(this._firebaseService);
 
   @override
   Future<Either<Failure, void>> reportAssociation({

@@ -5,10 +5,10 @@ import '/app/analytics/domain/entities/analytics_event.dart';
 import '/app/analytics/domain/repositories/analytics_repository.dart';
 
 @LazySingleton(as: AnalyticsRepository)
-class FirebaseAnalyticsRepository implements AnalyticsRepository {
+class AnalyticsRepositoryImpl implements AnalyticsRepository {
   final FirebaseAnalytics _analytics = FirebaseAnalytics.instance;
 
-  FirebaseAnalyticsRepository();
+  AnalyticsRepositoryImpl();
 
   @override
   void log(AnalyticsEvent event) {

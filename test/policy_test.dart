@@ -1,12 +1,12 @@
-import 'package:associations/app/policy/data/repositories/remote_config_policy_repository.dart';
+import 'package:associations/app/policy/data/repositories/policy_repository_impl.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('defaults: ad after every game but the first, reminders at 3 days', () {
-    int defaults(String key) => RemoteConfigPolicyRepository.params[key]!.$1;
+    int defaults(String key) => PolicyRepositoryImpl.params[key]!.$1;
 
-    final inter = RemoteConfigPolicyRepository.buildInterstitial(defaults);
-    final reminder = RemoteConfigPolicyRepository.buildReminder(defaults);
+    final inter = PolicyRepositoryImpl.buildInterstitial(defaults);
+    final reminder = PolicyRepositoryImpl.buildReminder(defaults);
 
     expect(inter.firstAfterGames, 1);
     expect(inter.everyGames, 1);
@@ -18,8 +18,8 @@ void main() {
   });
 
   test('a console typo is clamped to the allowed range', () {
-    final inter = RemoteConfigPolicyRepository.buildInterstitial((_) => 0);
-    final reminder = RemoteConfigPolicyRepository.buildReminder((_) => 9999);
+    final inter = PolicyRepositoryImpl.buildInterstitial((_) => 0);
+    final reminder = PolicyRepositoryImpl.buildReminder((_) => 9999);
 
     expect(inter.firstAfterGames, 1);
     expect(inter.everyGames, 1);

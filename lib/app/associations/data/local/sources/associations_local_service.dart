@@ -2,14 +2,14 @@ import 'dart:math';
 import 'package:injectable/injectable.dart';
 import 'package:objectbox/objectbox.dart';
 import '/app/associations/data/local/models/associations_local_model.dart';
-import '/core/storage/shared_preferences_module.dart';
+import '/app/settings/data/sources/settings_storage_service.dart';
 import '/app/associations/data/local/models/answered_association_local_model.dart';
 
 @lazySingleton
 class AssociationsLocalService {
   final Box<AssociationLocalModel> _associationBox;
   final Box<AnsweredAssociationLocalModel> _answeredBox;
-  final SharedPreferencesService _prefsService;
+  final SettingsStorageService _prefsService;
   final Random _random = Random();
 
   AssociationsLocalService(Store store, this._prefsService)

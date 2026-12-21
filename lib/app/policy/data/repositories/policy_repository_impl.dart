@@ -8,7 +8,7 @@ import '/app/policy/domain/repositories/policy_repository.dart';
 import '/core/config/app_behavior_config.dart';
 
 @LazySingleton(as: PolicyRepository)
-class RemoteConfigPolicyRepository implements PolicyRepository {
+class PolicyRepositoryImpl implements PolicyRepository {
   /// Key → (default, lowest, highest). The defaults are [AppBehaviorConfig].
   /// A value outside the range is clamped, so a console typo cannot ruin the game.
   static final Map<String, (int, int, int)> params = {

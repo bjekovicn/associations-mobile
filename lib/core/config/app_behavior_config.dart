@@ -18,7 +18,7 @@ class AppBehaviorConfig {
   static const int tiltDelayMs = 800;
   static const int tiltDebouncedMs = 800;
 
-  /// Interstitials (Remote Config defaults, see RemoteConfigPolicyRepository).
+  /// Interstitials (Remote Config defaults, see PolicyRepositoryImpl).
   /// Shown when the group leaves the results screen, never when a game starts.
   /// No interstitial after the first this many games on a device.
   static const int gamesBeforeAd = 1;
@@ -32,7 +32,7 @@ class AppBehaviorConfig {
   static const ReviewFlow reviewFlow = ReviewFlow.inAppRating;
 
   /// Reminders for players who stay away (Remote Config defaults, see
-  /// RemoteConfigPolicyRepository): after 3, 7, 14 days, then ×1.4 each time.
+  /// PolicyRepositoryImpl): after 3, 7, 14 days, then ×1.4 each time.
   static const int reminderFirstAfterDays = 3;
   static const int reminderGrowthPercent = 140;
   static const int reminderHour = 18;

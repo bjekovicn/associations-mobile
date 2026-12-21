@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 import '/app/associations/data/remote/models/association_history_remote_model.dart';
 import '/app/associations/data/remote/models/association_remote_model.dart';
@@ -6,13 +7,11 @@ import '/app/associations/data/remote/models/association_report_remote_model.dar
 
 part 'associations_remote_service.g.dart';
 
+@lazySingleton
 @RestApi()
 abstract class AssociationsRemoteService {
-  factory AssociationsRemoteService(
-    Dio dio, {
-    String? baseUrl,
-    ParseErrorLogger? errorLogger,
-  }) = _AssociationsRemoteService;
+  @factoryMethod
+  factory AssociationsRemoteService(Dio dio) = _AssociationsRemoteService;
 
   @GET('/associations/random')
   Future<HttpResponse<List<AssociationRemoteModel>>> getRandomAssociations();

@@ -4,14 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import '/core/config/supported_languages.dart';
 
-@module
-abstract class SharedPreferencesModule {
-  @preResolve
-  Future<SharedPreferences> get prefs => SharedPreferences.getInstance();
-}
-
 @lazySingleton
-class SharedPreferencesService {
+class SettingsStorageService {
   static const String _languageKey = 'language';
   static const String _showDescriptionKey = 'show_description';
   static const String _languageManuallySelectedKey =
@@ -34,7 +28,7 @@ class SharedPreferencesService {
   late String _language;
   late ValueNotifier<String> _languageNotifier;
 
-  SharedPreferencesService(this._prefs);
+  SettingsStorageService(this._prefs);
 
   Future<void> init() async {
     if (!_prefs.containsKey('uuid')) {

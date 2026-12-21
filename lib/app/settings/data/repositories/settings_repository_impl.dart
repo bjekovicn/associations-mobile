@@ -1,15 +1,15 @@
 import 'dart:async';
 import 'package:injectable/injectable.dart';
 import '/app/seed/data/local/seed_service.dart';
-import '/core/storage/shared_preferences_module.dart';
+import '/app/settings/data/sources/settings_storage_service.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
 
 @LazySingleton(as: SettingsRepository)
-class SettingsLocalRepository implements SettingsRepository {
-  final SharedPreferencesService _prefs;
+class SettingsRepositoryImpl implements SettingsRepository {
+  final SettingsStorageService _prefs;
   final SeedService _seedService;
 
-  SettingsLocalRepository(this._prefs, this._seedService);
+  SettingsRepositoryImpl(this._prefs, this._seedService);
 
   @override
   String get userUuid => _prefs.userUuid;

@@ -1,5 +1,5 @@
 import 'package:associations/app/feedback/domain/repositories/feedback_repository.dart';
-import 'package:associations/app/review/data/repositories/store_review_repository.dart';
+import 'package:associations/app/review/data/repositories/review_repository_impl.dart';
 import 'package:associations/app/review/domain/repositories/review_repository.dart';
 import 'package:associations/app/settings/domain/repositories/settings_repository.dart';
 import 'package:associations/core/config/app_behavior_config.dart';
@@ -116,16 +116,16 @@ void main() {
     });
   });
 
-  group('StoreReviewRepository.requestInAppRating', () {
+  group('ReviewRepositoryImpl.requestInAppRating', () {
     late _FakeSettingsRepository settings;
     late _FakeInAppReviewPlatform platform;
-    late StoreReviewRepository repository;
+    late ReviewRepositoryImpl repository;
 
     setUp(() {
       settings = _FakeSettingsRepository();
       platform = _FakeInAppReviewPlatform();
       InAppReviewPlatform.instance = platform;
-      repository = StoreReviewRepository(
+      repository = ReviewRepositoryImpl(
         AppConfig(
           baseUrl: '',
           googlePlayUrl: '',

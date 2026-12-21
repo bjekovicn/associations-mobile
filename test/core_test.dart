@@ -1,7 +1,7 @@
 import 'package:associations/core/config/supported_languages.dart';
 import 'package:associations/core/enumerations/response_codes.dart';
 import 'package:associations/core/storage/database_version_manager.dart';
-import 'package:associations/core/storage/shared_preferences_module.dart';
+import 'package:associations/app/settings/data/sources/settings_storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -99,14 +99,14 @@ void main() {
     });
   });
 
-  group('SharedPreferencesService', () {
+  group('SettingsStorageService', () {
     test('setLanguage accepts all supported languages and normalizes unsupported ones to English', () async {
       SharedPreferences.setMockInitialValues({
         'language': 'sr',
         'language_manually_selected': true,
       });
       final prefs = await SharedPreferences.getInstance();
-      final service = SharedPreferencesService(prefs);
+      final service = SettingsStorageService(prefs);
       await service.init();
 
       expect(service.language, 'sr');

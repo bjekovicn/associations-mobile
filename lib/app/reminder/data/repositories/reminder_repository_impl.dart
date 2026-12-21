@@ -13,7 +13,7 @@ import '/core/gen/l10n/app_localizations.dart';
 /// Reminders as local notifications: no server, planned all at once with
 /// their own ids, cancelled and planned again on every visit.
 @LazySingleton(as: ReminderRepository)
-class LocalNotificationsReminderRepository implements ReminderRepository {
+class ReminderRepositoryImpl implements ReminderRepository {
   static const String _enabledKey = 'reminders_enabled';
   static const String _askedKey = 'notification_permission_asked';
   static const String _channelId = 'reminders';
@@ -25,7 +25,7 @@ class LocalNotificationsReminderRepository implements ReminderRepository {
   final StreamController<void> _opened = StreamController<void>.broadcast();
   Future<void>? _ready;
 
-  LocalNotificationsReminderRepository(this._prefs);
+  ReminderRepositoryImpl(this._prefs);
 
   /// Started once, on first use. Times are absolute, so the UTC zone of the
   /// timezone package is enough: DateTime already carries the local hour.

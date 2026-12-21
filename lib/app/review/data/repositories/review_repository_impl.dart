@@ -7,11 +7,11 @@ import '/app/review/domain/repositories/review_repository.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
 
 @LazySingleton(as: ReviewRepository)
-class StoreReviewRepository implements ReviewRepository {
+class ReviewRepositoryImpl implements ReviewRepository {
   final AppConfig _config;
   final SettingsRepository _settings;
 
-  StoreReviewRepository(this._config, this._settings);
+  ReviewRepositoryImpl(this._config, this._settings);
 
   @override
   Future<void> requestStoreReview() async {

@@ -10,7 +10,7 @@ import '/app/associations/data/local/models/answered_association_local_model.dar
 import '/app/categories/data/local/models/category_local_model.dart';
 import '/app/associations/data/local/migrations/answered_progress_migration.dart';
 import '/core/storage/database_version_manager.dart';
-import '/core/storage/shared_preferences_module.dart';
+import '/app/settings/data/sources/settings_storage_service.dart';
 
 /// Callback for [Store.runInTransactionAsync]: replaces all seed data.
 void _replaceSeedDataTx(Store store, _SeedData seedData) {
@@ -66,7 +66,7 @@ class SeedService {
   final Store _store;
   final Box<AnsweredAssociationLocalModel> _answeredBox;
   final DatabaseVersionManager _versionManager;
-  final SharedPreferencesService _prefsService;
+  final SettingsStorageService _prefsService;
 
   SeedService(
     Store store,

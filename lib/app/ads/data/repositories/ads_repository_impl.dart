@@ -11,10 +11,10 @@ import '/app/ads/domain/repositories/ads_repository.dart';
 /// AdMob. Consent first (UMP), then the SDK; one interstitial is kept loaded
 /// so a game never waits for the network.
 @LazySingleton(as: AdsRepository)
-class AdMobAdsRepository implements AdsRepository {
+class AdsRepositoryImpl implements AdsRepository {
   final AppConfig _config;
 
-  AdMobAdsRepository(this._config);
+  AdsRepositoryImpl(this._config);
 
   /// A failed load is tried again after this long, at most [_maxRetries]
   /// times in a row.
