@@ -1,8 +1,10 @@
 import 'dart:math';
+
 import 'package:injectable/injectable.dart';
 import 'package:objectbox/objectbox.dart';
-import '/app/associations/data/models/association_local_model.dart';
+
 import '/app/associations/data/models/answered_association_local_model.dart';
+import '/app/associations/data/models/association_local_model.dart';
 
 @lazySingleton
 class AssociationsStorageService {

@@ -1,11 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import '/core/gen/assets.gen.dart';
-import '/ui/shared/widgets/common_button.dart';
+
 import '/core/extensions/extensions.dart';
-import '/ui/shared/widgets/inputs/common_text_field.dart';
+import '/core/gen/assets.gen.dart';
 import '/ui/shared/state/feedback/feedback_cubit.dart';
 import '/ui/shared/state/feedback/feedback_state.dart';
+import '/ui/shared/widgets/common_button.dart';
+import '/ui/shared/widgets/inputs/common_text_field.dart';
 
 class InformationScreen extends StatefulWidget {
   const InformationScreen({super.key});

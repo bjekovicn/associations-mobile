@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import '/core/gen/assets.gen.dart';
+
 import '/core/extensions/extensions.dart';
+import '/core/gen/assets.gen.dart';
 
 class CommonDialog extends StatelessWidget {
   const CommonDialog({

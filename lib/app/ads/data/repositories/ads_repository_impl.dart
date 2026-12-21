@@ -1,12 +1,14 @@
 import 'dart:async';
+
 import 'package:fpdart/fpdart.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:injectable/injectable.dart';
+
+import '/app/ads/domain/entities/ad_paid_entity.dart';
+import '/app/ads/domain/repositories/ads_repository.dart';
 import '/core/config/app_config.dart';
 import '/core/error_handling/failure.dart';
 import '/core/error_handling/failure_mapper.dart';
-import '/app/ads/domain/entities/ad_paid_entity.dart';
-import '/app/ads/domain/repositories/ads_repository.dart';
 
 /// AdMob. Consent first (UMP), then the SDK; one interstitial is kept loaded
 /// so a game never waits for the network.

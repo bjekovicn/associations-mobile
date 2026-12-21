@@ -1,9 +1,10 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-import '/core/error_handling/failure.dart';
-import '/core/error_handling/failure_mapper.dart';
+
 import '/app/feedback/data/sources/firebase_report_service.dart';
 import '/app/feedback/domain/repositories/feedback_repository.dart';
+import '/core/error_handling/failure.dart';
+import '/core/error_handling/failure_mapper.dart';
 
 @LazySingleton(as: FeedbackRepository)
 class FeedbackRepositoryImpl implements FeedbackRepository {

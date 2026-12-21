@@ -1,19 +1,21 @@
-import 'dart:math';
 import 'dart:async';
+import 'dart:math';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
-import '/ui/game/screens/game_over_screen.dart';
-import '/core/debouncer.dart';
+
 import '/core/config/app_behavior_config.dart';
+import '/core/debouncer.dart';
+import '/core/extensions/extensions.dart';
+import '/ui/game/screens/game_over_screen.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
-import '/core/extensions/extensions.dart';
-import '/ui/game/widgets/overlays/split_game_screen_overlay.dart';
 import '/ui/game/widgets/overlays/full_game_screen_overlay.dart';
+import '/ui/game/widgets/overlays/split_game_screen_overlay.dart';
 
 class GameControlScreen extends StatefulWidget {
   final Widget child;

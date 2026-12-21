@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import '/ui/shared/widgets/overlays/common_wrapper.dart';
-import '/core/extensions/extensions.dart';
+
 import '/app/associations/domain/entities/category_entity.dart';
+import '/core/extensions/extensions.dart';
+import '/ui/shared/widgets/overlays/common_wrapper.dart';
 
 class CategoryListTile extends StatelessWidget {
   const CategoryListTile({

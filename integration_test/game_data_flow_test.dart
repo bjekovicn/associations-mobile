@@ -1,11 +1,11 @@
 import 'dart:io';
 
+import 'package:associations/app/associations/data/local/repositories/seed_repository_impl.dart';
+import 'package:associations/app/associations/data/local/sources/associations_storage_service.dart';
+import 'package:associations/app/associations/data/local/sources/database_version_storage_service.dart';
 import 'package:associations/app/associations/data/models/answered_association_local_model.dart';
 import 'package:associations/app/associations/data/models/association_local_model.dart';
-import 'package:associations/app/associations/data/local/sources/associations_storage_service.dart';
 import 'package:associations/app/associations/data/models/category_local_model.dart';
-import 'package:associations/app/associations/data/local/sources/database_version_storage_service.dart';
-import 'package:associations/app/associations/data/local/repositories/seed_repository_impl.dart';
 import 'package:associations/app/settings/data/sources/settings_storage_service.dart';
 import 'package:associations/objectbox.g.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -1,8 +1,8 @@
 import 'package:associations/app/associations/data/mappers/association_local_mapper.dart';
-import 'package:associations/app/associations/data/models/answered_association_local_model.dart';
-import 'package:associations/app/associations/domain/entities/association_entity.dart';
 import 'package:associations/app/associations/data/mappers/category_local_mapper.dart';
+import 'package:associations/app/associations/data/models/answered_association_local_model.dart';
 import 'package:associations/app/associations/data/models/category_local_model.dart';
+import 'package:associations/app/associations/domain/entities/association_entity.dart';
 import 'package:associations/app/associations/domain/entities/category_entity.dart';
 import 'package:flutter_test/flutter_test.dart';
 

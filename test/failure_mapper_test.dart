@@ -1,8 +1,7 @@
+import 'package:associations/core/error_handling/failure_mapper.dart';
+import 'package:associations/core/error_handling/response_code.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:associations/core/error_handling/response_code.dart';
-import 'package:associations/core/error_handling/failure_mapper.dart';
 
 void main() {
   final requestOptions = RequestOptions(path: '/test');

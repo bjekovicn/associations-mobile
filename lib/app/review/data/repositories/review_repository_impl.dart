@@ -1,10 +1,12 @@
 import 'dart:developer';
+
 import 'package:in_app_review/in_app_review.dart';
 import 'package:injectable/injectable.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '/core/config/app_config.dart';
-import '/app/review/domain/repositories/review_repository.dart';
+
 import '/app/review/data/sources/review_storage_service.dart';
+import '/app/review/domain/repositories/review_repository.dart';
+import '/core/config/app_config.dart';
 
 @LazySingleton(as: ReviewRepository)
 class ReviewRepositoryImpl implements ReviewRepository {

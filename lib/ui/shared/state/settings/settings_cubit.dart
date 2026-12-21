@@ -1,10 +1,12 @@
 import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import '/ui/shared/state/settings/settings_state.dart';
+
 import '/app/ads/domain/repositories/ads_repository.dart';
 import '/app/associations/domain/logic/change_language.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
+import '/ui/shared/state/settings/settings_state.dart';
 
 @injectable
 class SettingsCubit extends Cubit<SettingsState> {

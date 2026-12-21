@@ -1,20 +1,21 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:upgrader/upgrader.dart';
-import '/app/ads/domain/repositories/ads_repository.dart';
+
 import '/app/ads/domain/logic/log_ad_revenue.dart';
-import '/app/reminder/domain/logic/log_app_open_source.dart';
+import '/app/ads/domain/repositories/ads_repository.dart';
 import '/app/policy/domain/repositories/policy_repository.dart';
+import '/app/reminder/domain/logic/log_app_open_source.dart';
 import '/core/config/app_router.dart';
 import '/core/config/dependencies_config.dart';
-import '/core/theme/app_theme.dart';
 import '/core/gen/l10n/app_localizations.dart';
+import '/core/theme/app_theme.dart';
+import '/ui/shared/screens/data_loading_screen.dart';
+import '/ui/shared/state/feedback/feedback_cubit.dart';
+import '/ui/shared/state/reminder/reminder_cubit.dart';
 import '/ui/shared/state/review/review_cubit.dart';
 import '/ui/shared/state/settings/settings_cubit.dart';
 import '/ui/shared/state/settings/settings_state.dart';
-import '/ui/shared/state/feedback/feedback_cubit.dart';
-import '/ui/shared/state/reminder/reminder_cubit.dart';
-import '/ui/shared/screens/data_loading_screen.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
 

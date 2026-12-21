@@ -1,7 +1,7 @@
 import 'package:injectable/injectable.dart';
 import '/app/ads/domain/logic/interstitial_schedule.dart';
 import '/app/ads/domain/repositories/ads_repository.dart';
-import '/app/analytics/domain/entities/analytics_event_entity.dart';
+import '/app/analytics/domain/events/analytics_event.dart';
 import '/app/analytics/domain/repositories/analytics_repository.dart';
 import '/app/policy/domain/repositories/policy_repository.dart';
 import '/app/stats/domain/repositories/stats_repository.dart';
@@ -46,6 +46,6 @@ class ShowInterstitialAfterGame {
   }
 
   void _result(String result) {
-    _analytics.log(AnalyticsEventEntity.interResult(result));
+    _analytics.log(AnalyticsEvent.interResult(result));
   }
 }

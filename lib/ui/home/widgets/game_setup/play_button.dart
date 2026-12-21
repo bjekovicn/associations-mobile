@@ -1,10 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import '/ui/home/state/home_bloc.dart';
-import '/ui/shared/widgets/overlays/common_wrapper.dart';
-import '/ui/home/state/home_state.dart';
+
 import '/core/extensions/extensions.dart';
+import '/ui/home/state/home_bloc.dart';
+import '/ui/home/state/home_state.dart';
 import '/ui/home/widgets/game_setup/game_type_chip.dart';
+import '/ui/shared/widgets/overlays/common_wrapper.dart';
 
 class PlayButton extends StatelessWidget {
   const PlayButton({

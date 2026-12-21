@@ -1,9 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import '/ui/shared/widgets/inputs/common_switch.dart';
+
+import '/core/extensions/extensions.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/state/game_state.dart';
-import '/core/extensions/extensions.dart';
+import '/ui/shared/widgets/inputs/common_switch.dart';
 
 class GameActionsSwitch extends StatelessWidget {
   const GameActionsSwitch({

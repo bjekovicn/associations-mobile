@@ -1,5 +1,5 @@
 import 'package:associations/app/ads/domain/logic/show_interstitial_after_game.dart';
-import 'package:associations/app/analytics/domain/entities/analytics_event_entity.dart';
+import 'package:associations/app/analytics/domain/events/analytics_event.dart';
 import 'package:associations/app/analytics/domain/repositories/analytics_repository.dart';
 import 'package:associations/app/associations/domain/entities/association_entity.dart';
 import 'package:associations/app/associations/domain/entities/category_entity.dart';
@@ -79,7 +79,7 @@ class _FakeSound implements SoundRepository {
 
 class _FakeAnalytics implements AnalyticsRepository {
   @override
-  void log(AnalyticsEventEntity event) {}
+  void log(AnalyticsEvent event) {}
 
   @override
   void setUserProperty(String name, String value) {}

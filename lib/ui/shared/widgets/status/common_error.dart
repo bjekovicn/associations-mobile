@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import '/ui/shared/widgets/status/common_error_icon.dart';
+
 import '/core/error_handling/failure.dart';
 import '/core/extensions/extensions.dart';
+import '/ui/shared/widgets/status/common_error_icon.dart';
 
 class CommonError extends StatelessWidget {
   const CommonError({

@@ -1,16 +1,18 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:isolate';
+
 import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
 import 'package:objectbox/objectbox.dart';
-import '/core/config/supported_languages.dart';
-import '/app/associations/data/models/association_local_model.dart';
-import '/app/associations/data/models/answered_association_local_model.dart';
-import '/app/associations/data/models/category_local_model.dart';
+
 import '/app/associations/data/local/answered_progress_migration.dart';
 import '/app/associations/data/local/sources/database_version_storage_service.dart';
+import '/app/associations/data/models/answered_association_local_model.dart';
+import '/app/associations/data/models/association_local_model.dart';
+import '/app/associations/data/models/category_local_model.dart';
 import '/app/associations/domain/repositories/seed_repository.dart';
+import '/core/config/supported_languages.dart';
 
 /// Callback for [Store.runInTransactionAsync]: replaces all seed data.
 void _replaceSeedDataTx(Store store, _SeedData seedData) {

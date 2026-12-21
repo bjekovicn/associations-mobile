@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:associations/app/ads/domain/entities/ad_paid_entity.dart';
 import 'package:associations/app/ads/domain/logic/interstitial_schedule.dart';
-import 'package:associations/app/ads/domain/repositories/ads_repository.dart';
 import 'package:associations/app/ads/domain/logic/show_interstitial_after_game.dart';
-import 'package:associations/app/analytics/domain/entities/analytics_event_entity.dart';
+import 'package:associations/app/ads/domain/repositories/ads_repository.dart';
+import 'package:associations/app/analytics/domain/events/analytics_event.dart';
 import 'package:associations/app/analytics/domain/repositories/analytics_repository.dart';
 import 'package:associations/app/policy/domain/entities/interstitial_policy_entity.dart';
 import 'package:associations/app/policy/domain/entities/reminder_policy_entity.dart';
@@ -76,10 +76,10 @@ class _FakeStats implements StatsRepository {
 }
 
 class _FakeAnalytics implements AnalyticsRepository {
-  final List<AnalyticsEventEntity> events = [];
+  final List<AnalyticsEvent> events = [];
 
   @override
-  void log(AnalyticsEventEntity event) => events.add(event);
+  void log(AnalyticsEvent event) => events.add(event);
 
   @override
   void setUserProperty(String name, String value) {}

@@ -1,7 +1,7 @@
 import '/app/associations/data/models/association_local_model.dart';
+import '/app/associations/data/models/category_local_model.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/entities/category_entity.dart';
-import '/app/associations/data/models/category_local_model.dart';
 
 extension AssociationLocalModelMapper on AssociationLocalModel {
   AssociationEntity toEntity(Map<int, CategoryLocalModel> categoryMap) {

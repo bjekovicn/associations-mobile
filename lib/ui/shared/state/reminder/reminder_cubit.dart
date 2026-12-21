@@ -1,10 +1,12 @@
 import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import '/app/analytics/domain/entities/analytics_event_entity.dart';
+
+import '/app/analytics/domain/events/analytics_event.dart';
 import '/app/analytics/domain/repositories/analytics_repository.dart';
-import '/app/reminder/domain/repositories/reminder_repository.dart';
 import '/app/reminder/domain/logic/plan_reminders.dart';
+import '/app/reminder/domain/repositories/reminder_repository.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
 import '/app/stats/domain/repositories/stats_repository.dart';
 import '/core/config/app_behavior_config.dart';
@@ -64,7 +66,7 @@ class ReminderCubit extends Cubit<ReminderState> {
   Future<void> _askPermission() async {
     final granted = await _reminders.requestPermission();
     _analytics
-        .log(AnalyticsEventEntity.notificationPermission(granted: granted));
+        .log(AnalyticsEvent.notificationPermission(granted: granted));
   }
 
   @override

@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:associations/app/ads/domain/entities/ad_paid_entity.dart';
-import 'package:associations/app/ads/domain/repositories/ads_repository.dart';
-import 'package:associations/app/analytics/domain/entities/analytics_event_entity.dart';
-import 'package:associations/app/analytics/domain/repositories/analytics_repository.dart';
 import 'package:associations/app/ads/domain/logic/log_ad_revenue.dart';
+import 'package:associations/app/ads/domain/repositories/ads_repository.dart';
+import 'package:associations/app/analytics/domain/events/analytics_event.dart';
+import 'package:associations/app/analytics/domain/repositories/analytics_repository.dart';
 import 'package:associations/core/error_handling/failure.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
@@ -39,10 +39,10 @@ class _FakeAdsRepository implements AdsRepository {
 }
 
 class _FakeAnalyticsRepository implements AnalyticsRepository {
-  final List<AnalyticsEventEntity> events = [];
+  final List<AnalyticsEvent> events = [];
 
   @override
-  void log(AnalyticsEventEntity event) => events.add(event);
+  void log(AnalyticsEvent event) => events.add(event);
 
   @override
   void setUserProperty(String name, String value) {}
@@ -58,7 +58,7 @@ void main() {
   );
 
   test('ad_paid carries format, place, value, currency and precision', () {
-    final event = AnalyticsEventEntity.adPaid(
+    final event = AnalyticsEvent.adPaid(
       format: paid.format,
       place: paid.place,
       valueMicros: paid.valueMicros,

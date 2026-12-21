@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:injectable/injectable.dart';
-import '/app/analytics/domain/entities/analytics_event_entity.dart';
+import '/app/analytics/domain/events/analytics_event.dart';
 import '/app/analytics/domain/repositories/analytics_repository.dart';
 import '/app/reminder/domain/repositories/reminder_repository.dart';
 
@@ -21,11 +21,11 @@ class LogAppOpenSource {
       return;
     }
     _subscription = _reminders.opened.listen(
-      (_) => _analytics.log(AnalyticsEventEntity.appOpenSource('reminder')),
+      (_) => _analytics.log(AnalyticsEvent.appOpenSource('reminder')),
     );
     final fromReminder = await _reminders.launchedFromReminder();
     _analytics.log(
-      AnalyticsEventEntity.appOpenSource(fromReminder ? 'reminder' : 'icon'),
+      AnalyticsEvent.appOpenSource(fromReminder ? 'reminder' : 'icon'),
     );
   }
 }

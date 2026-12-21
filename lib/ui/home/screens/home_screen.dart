@@ -1,23 +1,24 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import '/core/gen/assets.gen.dart';
-import '/ui/shared/widgets/status/common_error.dart';
-import '/ui/shared/widgets/common_button.dart';
-import '/ui/shared/widgets/status/common_loading.dart';
-import '/ui/home/state/home_bloc.dart';
+
 import '/core/config/app_behavior_config.dart';
-import '/ui/shared/widgets/status/common_no_data.dart';
-import '/ui/home/state/home_state.dart';
-import '/ui/home/state/home_event.dart';
 import '/core/extensions/extensions.dart';
-import '/ui/home/widgets/game_setup/play_button.dart';
-import '/ui/shared/widgets/overlays/common_bottom_sheet.dart';
+import '/core/gen/assets.gen.dart';
+import '/ui/home/state/home_bloc.dart';
+import '/ui/home/state/home_event.dart';
+import '/ui/home/state/home_state.dart';
 import '/ui/home/widgets/category/categories_info.dart';
 import '/ui/home/widgets/category/category_grid_view.dart';
+import '/ui/home/widgets/game_setup/play_button.dart';
 import '/ui/shared/navigation/app_navigation.dart';
 import '/ui/shared/navigation/app_route.dart';
 import '/ui/shared/state/settings/settings_cubit.dart';
+import '/ui/shared/widgets/common_button.dart';
+import '/ui/shared/widgets/overlays/common_bottom_sheet.dart';
+import '/ui/shared/widgets/status/common_error.dart';
+import '/ui/shared/widgets/status/common_loading.dart';
+import '/ui/shared/widgets/status/common_no_data.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

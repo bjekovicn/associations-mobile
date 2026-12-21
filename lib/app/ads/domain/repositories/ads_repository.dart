@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
-import '/core/error_handling/failure.dart';
+
 import '/app/ads/domain/entities/ad_paid_entity.dart';
+import '/core/error_handling/failure.dart';
 
 abstract class AdsRepository {
   /// Asks for consent first (UMP, required in the EU), then starts the ads SDK

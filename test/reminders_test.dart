@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:associations/app/analytics/domain/entities/analytics_event_entity.dart';
+import 'package:associations/app/analytics/domain/events/analytics_event.dart';
 import 'package:associations/app/analytics/domain/repositories/analytics_repository.dart';
-import 'package:associations/app/reminder/domain/logic/log_app_open_source.dart';
 import 'package:associations/app/policy/domain/entities/interstitial_policy_entity.dart';
 import 'package:associations/app/policy/domain/entities/reminder_policy_entity.dart';
 import 'package:associations/app/policy/domain/repositories/policy_repository.dart';
+import 'package:associations/app/reminder/domain/logic/log_app_open_source.dart';
+import 'package:associations/app/reminder/domain/logic/plan_reminders.dart';
 import 'package:associations/app/reminder/domain/logic/reminder_schedule.dart';
 import 'package:associations/app/reminder/domain/repositories/reminder_repository.dart';
-import 'package:associations/app/reminder/domain/logic/plan_reminders.dart';
 import 'package:associations/app/settings/domain/repositories/settings_repository.dart';
 import 'package:associations/app/stats/domain/repositories/stats_repository.dart';
 import 'package:associations/core/error_handling/failure.dart';
@@ -102,10 +102,10 @@ class _FakeStats implements StatsRepository {
 }
 
 class _FakeAnalytics implements AnalyticsRepository {
-  final List<AnalyticsEventEntity> events = [];
+  final List<AnalyticsEvent> events = [];
 
   @override
-  void log(AnalyticsEventEntity event) => events.add(event);
+  void log(AnalyticsEvent event) => events.add(event);
 
   @override
   void setUserProperty(String name, String value) {}

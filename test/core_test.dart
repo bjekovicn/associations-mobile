@@ -1,7 +1,7 @@
-import 'package:associations/core/config/supported_languages.dart';
-import 'package:associations/core/error_handling/response_code.dart';
 import 'package:associations/app/associations/data/local/sources/database_version_storage_service.dart';
 import 'package:associations/app/settings/data/sources/settings_storage_service.dart';
+import 'package:associations/core/config/supported_languages.dart';
+import 'package:associations/core/error_handling/response_code.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

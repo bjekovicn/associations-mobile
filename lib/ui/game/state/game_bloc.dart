@@ -1,17 +1,19 @@
 import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+
+import '/app/ads/domain/logic/show_interstitial_after_game.dart';
+import '/app/analytics/domain/events/analytics_event.dart';
+import '/app/analytics/domain/repositories/analytics_repository.dart';
+import '/app/associations/domain/entities/association_entity.dart';
+import '/app/associations/domain/logic/association_answers_collector.dart';
+import '/app/associations/domain/repositories/associations_repository.dart';
+import '/app/settings/domain/repositories/settings_repository.dart';
+import '/app/sound/domain/repositories/sound_repository.dart';
+import '/app/stats/domain/repositories/stats_repository.dart';
 import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
-import '/app/ads/domain/logic/show_interstitial_after_game.dart';
-import '/app/analytics/domain/entities/analytics_event_entity.dart';
-import '/app/analytics/domain/repositories/analytics_repository.dart';
-import '/app/sound/domain/repositories/sound_repository.dart';
-import '/app/settings/domain/repositories/settings_repository.dart';
-import '/app/stats/domain/repositories/stats_repository.dart';
-import '/app/associations/domain/entities/association_entity.dart';
-import '/app/associations/domain/repositories/associations_repository.dart';
-import '/app/associations/domain/logic/association_answers_collector.dart';
 
 @injectable
 class GameBloc extends Bloc<GameEvent, GameState> {
@@ -58,14 +60,14 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   ) async {
     await _stats.setGamesPlayed(_stats.gamesPlayed + 1);
     final games = _stats.gamesPlayed;
-    _analytics.log(AnalyticsEventEntity.gameStart(
+    _analytics.log(AnalyticsEvent.gameStart(
       gameN: games,
       seconds: seconds,
       categories: categoriesIdList.length,
     ));
     _analytics.setUserProperty(
       'games_bucket',
-      AnalyticsEventEntity.gamesBucket(games),
+      AnalyticsEvent.gamesBucket(games),
     );
 
     // no ad on the way into a game: the group is waiting for it to start
@@ -179,7 +181,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     Emitter<GameState> emit,
   ) {
     add(UpdateAssociationsHistoryEvent());
-    _analytics.log(AnalyticsEventEntity.gameEnd(
+    _analytics.log(AnalyticsEvent.gameEnd(
       gameN: _stats.gamesPlayed,
       durationS: seconds,
       correct: state.correctCount,

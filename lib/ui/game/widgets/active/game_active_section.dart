@@ -1,13 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import '/ui/shared/widgets/inputs/common_chip.dart';
-import '/ui/game/state/game_bloc.dart';
-import '/ui/game/state/game_state.dart';
-import '/ui/game/state/game_event.dart';
-import '/ui/game/widgets/active/game_score.dart';
+
 import '/core/extensions/extensions.dart';
+import '/ui/game/state/game_bloc.dart';
+import '/ui/game/state/game_event.dart';
+import '/ui/game/state/game_state.dart';
+import '/ui/game/widgets/active/game_score.dart';
 import '/ui/game/widgets/active/game_timer.dart';
 import '/ui/shared/state/settings/settings_cubit.dart';
+import '/ui/shared/widgets/inputs/common_chip.dart';
 
 class GameActiveSection extends StatelessWidget {
   const GameActiveSection({

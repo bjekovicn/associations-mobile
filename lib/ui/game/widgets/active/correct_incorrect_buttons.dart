@@ -1,9 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+
 import '/core/extensions/extensions.dart';
 import '/ui/game/state/game_bloc.dart';
-import '/ui/game/state/game_state.dart';
 import '/ui/game/state/game_event.dart';
+import '/ui/game/state/game_state.dart';
 
 class CorrectIncorrectButtons extends StatelessWidget {
   const CorrectIncorrectButtons({

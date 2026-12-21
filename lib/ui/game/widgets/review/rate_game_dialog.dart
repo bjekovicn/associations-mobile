@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+
+import '/core/extensions/extensions.dart';
+import '/ui/shared/state/review/review_state.dart';
 import '/ui/shared/widgets/common_button.dart';
+import '/ui/shared/widgets/inputs/common_text_field.dart';
 import '/ui/shared/widgets/overlays/common_dialog.dart';
 import '/ui/shared/widgets/overlays/common_wrapper.dart';
-import '/core/extensions/extensions.dart';
-import '/ui/shared/widgets/inputs/common_text_field.dart';
-import '/ui/shared/state/review/review_state.dart';
 
 class RateGameDialog extends StatefulWidget {
   const RateGameDialog({super.key});
