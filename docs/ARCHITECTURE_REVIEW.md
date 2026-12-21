@@ -13,6 +13,9 @@ ui  ->  domain  <-  data
 - `data` implementira `domain`, ne zna za `ui`.
 - `core` ne importuje `app/*` ni `ui/*`.
 
+Ovo je istorija: putanje i imena u tačkama 1–9 su iz vremena kad je popravka rađena.
+Današnje stanje je u tački 10 i na slici u `README.md`.
+
 Status: DONE = urađeno i commitovano, TODO = nije urađeno, SKIP = svjesno ostavljeno.
 
 ---
@@ -140,6 +143,23 @@ koristio `InterstitialAd`, `InAppReview` i `url_launcher`.
   `GameBloc` ni repozitorije. Posljedica ranijih miješanja slojeva.
 - **Varijante kao grane** (`associations_de`, `associations_sr`). Svaku ispravku
   treba raditi u više grana. Pravi alat su Android flavor-i.
+
+## 10. Usklađivanje sa zajedničkim pravilima (DONE, decembar 2026)
+
+- **Bez izuzetaka u `core`.** Svi `@module` su u `core/config/modules/`, pa
+  `tool/core_exceptions.txt` više ne postoji. Retrofit servisi se registruju sami.
+- **Bez krugova.** `settings -> seed -> associations -> settings` i `ads <-> analytics` su
+  presječeni. Promjenu jezika radi `ChangeLanguage`, a `analytics` ne zna ni za jedan
+  drugi feature.
+- **`categories` i `seed` su dio `associations`.** Dijele modele i jednu transakciju.
+- **`SharedPreferencesService` je podijeljen** po vlasnicima: `settings`, `stats`, `review`
+  i ID igrača za remote. Ključevi na telefonu su isti.
+- **Repozitoriji ne zavise jedan od drugog.** Jezik i prekidač za zvuk čita `GameBloc`.
+- **Navigacija ide preko `AppRoute`**, pa `ui/home` ne importuje `ui/game`.
+
+**Preostalo.** `Failure` i dalje nosi tekst na srpskom (`core/error_handling/response_message.dart`)
+i `CommonError` ga prikazuje bez obzira na jezik igre. Prelazak na `FailureType` i
+`context.l10n` mijenja tekst koji igrač vidi, pa čeka odluku.
 
 ---
 

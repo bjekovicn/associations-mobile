@@ -158,7 +158,10 @@ void main() {
 
     final gameCandidates = await harness.associationsStorage
         .getUnansweredAssociations(
-              language: harness.prefsService.language, limit: 10, categoryIds: const [1]);
+          language: harness.prefsService.language,
+          limit: 10,
+          categoryIds: const [1],
+        );
     final catMapDe = harness.categoryMap;
     final mappedNames = gameCandidates
         .map((association) => association.toEntity(catMapDe).category.name)

@@ -18,7 +18,7 @@ class SettingsCubit extends Cubit<SettingsState> {
     SettingsRepository repository,
     AdsRepository ads,
     this._changeLanguage,
-  )  : _repository = repository,
+  )   : _repository = repository,
         _ads = ads,
         super(SettingsState(
           useTilt: repository.useTilt,

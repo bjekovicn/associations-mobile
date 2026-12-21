@@ -68,8 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     IconButton(
-                      onPressed: () =>
-                          context.nav.go(const InformationRoute()),
+                      onPressed: () => context.nav.go(const InformationRoute()),
                       icon: Icon(
                         size: 28,
                         Icons.info,

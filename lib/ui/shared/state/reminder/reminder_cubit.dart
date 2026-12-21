@@ -63,7 +63,8 @@ class ReminderCubit extends Cubit<ReminderState> {
 
   Future<void> _askPermission() async {
     final granted = await _reminders.requestPermission();
-    _analytics.log(AnalyticsEventEntity.notificationPermission(granted: granted));
+    _analytics
+        .log(AnalyticsEventEntity.notificationPermission(granted: granted));
   }
 
   @override

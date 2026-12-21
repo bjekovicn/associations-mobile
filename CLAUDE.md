@@ -13,29 +13,38 @@ reklamama, podsjetnicima i mjerenju).
 
 ## Feature-i i servisi
 
-Feature-i u `app/`: ads, analytics, associations, categories, feedback, policy, reminder, review,
-seed, settings, sound.
+| Feature | Šta radi | Podaci |
+|---|---|---|
+| `associations` | pojmovi, kategorije, napredak igrača i promjena jezika (`ChangeLanguage`) | ObjectBox, puni se iz `assets/data/`; remote (`dio`) postoji ali se ne koristi |
+| `stats` | broj odigranih partija | `shared_preferences` |
+| `settings` | jezik, zvuk, tilt, opis pojma | `shared_preferences` |
+| `review` | ocjena igre u prodavnici | `shared_preferences` |
+| `reminder` | lokalna obavještenja (`flutter_local_notifications`) i odakle je igra otvorena | `shared_preferences` (prekidač i „dozvola tražena") |
+| `ads` | interstitial i njegov prihod | AdMob + UMP, ništa se ne čuva |
+| `policy` | vrijeme reklama i podsjetnika | Firebase Remote Config |
+| `analytics` | događaji; ne zna ni za jedan drugi feature | Firebase Analytics |
+| `feedback` | prijava greške u pojmu i prijedlozi | Firestore, anonimna prijava |
+| `sound` | zvučni efekti; prekidač provjerava `GameBloc` | ništa |
 
-Podaci su u lokalnoj **ObjectBox** bazi. Remote sloj (`dio`) i Firebase (prijave i
-feedback, Analytics, Remote Config za vrijeme reklama i podsjetnika u `policy`) postoje.
-Podsjetnici (`reminder`) su lokalna obavještenja (`flutter_local_notifications`), a
-prekidač i „dozvola tražena" su u `shared_preferences`. Remote repozitoriji ostaju svjesno, kao dokaz rada sa backendom.
-Feature-i sa oba izvora koriste `data/local/` i `data/remote/`.
+`ui/home` prikazuje kategorije iz `app/associations`, podešavanja i prijedloge, `ui/game`
+partiju i rezultate. Ekrani se otvaraju rutom (`AppRoute` u `ui/shared/navigation`), a
+gradi ih `core/config/app_router.dart`.
 
-### Izuzeci za `core`
+Kategorije, pojmovi i punjenje baze su jedan feature: baza se mijenja u jednoj
+transakciji (`SeedRepositoryImpl`), a pojam uvijek nosi svoju kategoriju. Verzija podataka
+je `DatabaseVersionStorageService.CURRENT_DATA_VERSION`. Imena `@Entity` klasa se ne mijenjaju:
+to su imena tabela u ObjectBox-u.
 
-Pored composition roota, `core` smije da importuje feature `data` samo u:
-
-- `core/network/dio_network_module.dart` (remote servisi),
-- `core/storage/object_box_module.dart` (generisani `objectbox.g.dart`).
-
-Isti spisak je u `tool/core_exceptions.txt` (čita ga `check_rules.sh`). Ne dodavati nove.
+Remote repozitoriji (`data/remote/`, okruženje `remote` u injectable) ostaju svjesno, kao
+dokaz rada sa backendom. Aplikacija se uvijek pokreće sa okruženjem `local`, pa je
+registrovana samo jedna implementacija.
 
 ### Blocovi i ekrani
 
-- `getIt` u UI-ju: samo `main.dart` i `home_screen.dart` (kreiranje `GameBloc`).
-- Nema zavisnosti `ui/game` na `ui/home` (i obrnuto), osim kreiranja bloka u
-  `home_screen.dart`.
+- `GameBloc` živi koliko i ruta partije. Ekran rezultata je zamijeni i dobije isti blok
+  (`BlocProvider.value`).
+- Globalni cubiti (`settings`, `feedback`, `review`, `reminder`) su u `ui/shared/state` i
+  prave se jednom u `main.dart`.
 
 ## Reklame
 

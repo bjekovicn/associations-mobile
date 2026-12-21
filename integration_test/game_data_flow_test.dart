@@ -33,16 +33,17 @@ void main() {
 
       final first3Ids = allBefore.take(3).map((a) => a.businessId).toList();
       await harness.associationsStorage.addAnsweredAssociations(
-      first3Ids,
-      language: harness.prefsService.language,
-    );
+        first3Ids,
+        language: harness.prefsService.language,
+      );
 
       expect(harness.answeredBox.count(), 3);
 
       final expectedUnanswered = totalCount - 3;
       final afterAnswering = await harness.associationsStorage
           .getUnansweredAssociations(
-              language: harness.prefsService.language, limit: expectedUnanswered);
+              language: harness.prefsService.language,
+              limit: expectedUnanswered);
 
       final returnedIds = afterAnswering.map((a) => a.businessId).toSet();
       for (final answeredId in first3Ids) {
@@ -63,16 +64,15 @@ void main() {
 
       final totalCount = harness.store.box<AssociationLocalModel>().count();
 
-      final all = await harness.associationsStorage
-          .getUnansweredAssociations(
-              language: harness.prefsService.language, limit: totalCount);
+      final all = await harness.associationsStorage.getUnansweredAssociations(
+          language: harness.prefsService.language, limit: totalCount);
       expect(all.length, totalCount);
       final allIds = all.map((a) => a.businessId).toList();
 
       await harness.associationsStorage.addAnsweredAssociations(
-      allIds,
-      language: harness.prefsService.language,
-    );
+        allIds,
+        language: harness.prefsService.language,
+      );
 
       expect(harness.answeredBox.count(), totalCount,
           reason: 'All associations should be marked as answered');

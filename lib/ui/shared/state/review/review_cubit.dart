@@ -24,8 +24,7 @@ class ReviewCubit extends Cubit<ReviewState> {
     if (_reviewRepository.gameReviewed) {
       return;
     }
-    if (_stats.gamesPlayed % AppBehaviorConfig.gamesBeforeReviewPrompt !=
-        0) {
+    if (_stats.gamesPlayed % AppBehaviorConfig.gamesBeforeReviewPrompt != 0) {
       return;
     }
 

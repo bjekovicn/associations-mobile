@@ -26,7 +26,8 @@ class AdsRepositoryImpl implements AdsRepository {
   static const Duration _maxAge = Duration(minutes: 55);
 
   final StreamController<void> _changes = StreamController<void>.broadcast();
-  final StreamController<AdPaidEntity> _paid = StreamController<AdPaidEntity>.broadcast();
+  final StreamController<AdPaidEntity> _paid =
+      StreamController<AdPaidEntity>.broadcast();
   bool _enabled = false;
   bool _privacy = false;
   InterstitialAd? _interstitial;

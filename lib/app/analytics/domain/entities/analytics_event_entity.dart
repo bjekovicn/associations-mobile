@@ -57,8 +57,10 @@ class AnalyticsEventEntity {
       AnalyticsEventEntity('app_open_source', {'source': source});
 
   /// The answer to the notification permission request (1 = granted).
-  factory AnalyticsEventEntity.notificationPermission({required bool granted}) =>
-      AnalyticsEventEntity('notification_permission', {'granted': granted ? 1 : 0});
+  factory AnalyticsEventEntity.notificationPermission(
+          {required bool granted}) =>
+      AnalyticsEventEntity(
+          'notification_permission', {'granted': granted ? 1 : 0});
 
   /// User property value for the number of games played on this phone.
   static String gamesBucket(int games) {

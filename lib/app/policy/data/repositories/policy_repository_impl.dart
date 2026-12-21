@@ -43,7 +43,8 @@ class PolicyRepositoryImpl implements PolicyRepository {
     };
   }
 
-  static InterstitialPolicyEntity buildInterstitial(int Function(String key) read) {
+  static InterstitialPolicyEntity buildInterstitial(
+      int Function(String key) read) {
     final value = _clamped(read);
     return InterstitialPolicyEntity(
       firstAfterGames: value('inter_first_after_games'),
