@@ -1,5 +1,5 @@
-import 'package:associations/app/associations/data/local/sources/database_version_storage_service.dart';
-import 'package:associations/app/settings/data/sources/settings_storage_service.dart';
+import 'package:associations/app/associations/data/services/local/database_version_local_service.dart';
+import 'package:associations/app/settings/data/services/settings_local_service.dart';
 import 'package:associations/core/config/supported_languages.dart';
 import 'package:associations/core/error_handling/response_code.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,15 +8,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('DatabaseVersionStorageService', () {
+  group('DatabaseVersionLocalService', () {
     test('needsLanguageReseed returns true when seeded language differs from current', () async {
       SharedPreferences.setMockInitialValues({
         'seeded_language': 'en',
-        'data_version': DatabaseVersionStorageService.CURRENT_DATA_VERSION,
+        'data_version': DatabaseVersionLocalService.CURRENT_DATA_VERSION,
         'database_seeded': true,
       });
       final prefs = await SharedPreferences.getInstance();
-      final manager = DatabaseVersionStorageService(prefs);
+      final manager = DatabaseVersionLocalService(prefs);
 
       expect(manager.needsLanguageReseed('de'), isTrue);
       expect(manager.needsLanguageReseed('sr'), isTrue);
@@ -30,12 +30,12 @@ void main() {
         'database_seeded': true,
       });
       final prefs = await SharedPreferences.getInstance();
-      final manager = DatabaseVersionStorageService(prefs);
+      final manager = DatabaseVersionLocalService(prefs);
 
       expect(manager.getCurrentVersion(), 1);
       expect(manager.needsDataUpdate(), isTrue);
 
-      await manager.setCurrentVersion(DatabaseVersionStorageService.CURRENT_DATA_VERSION);
+      await manager.setCurrentVersion(DatabaseVersionLocalService.CURRENT_DATA_VERSION);
       expect(manager.needsDataUpdate(), isFalse);
 
       await manager.resetAllFlags();
@@ -99,14 +99,14 @@ void main() {
     });
   });
 
-  group('SettingsStorageService', () {
+  group('SettingsLocalService', () {
     test('setLanguage accepts all supported languages and normalizes unsupported ones to English', () async {
       SharedPreferences.setMockInitialValues({
         'language': 'sr',
         'language_manually_selected': true,
       });
       final prefs = await SharedPreferences.getInstance();
-      final service = SettingsStorageService(prefs);
+      final service = SettingsLocalService(prefs);
       await service.init();
 
       expect(service.language, 'sr');

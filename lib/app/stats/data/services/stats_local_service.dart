@@ -3,12 +3,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// How much was played on this phone.
 @lazySingleton
-class StatsStorageService {
+class StatsLocalService {
   static const String _gamesPlayedKey = 'games_played';
 
   final SharedPreferences _prefs;
 
-  StatsStorageService(this._prefs);
+  StatsLocalService(this._prefs);
 
   /// Writes the defaults at the first start.
   Future<void> init() async {

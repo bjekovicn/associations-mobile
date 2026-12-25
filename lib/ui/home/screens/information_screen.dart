@@ -5,8 +5,8 @@ import '/core/extensions/extensions.dart';
 import '/core/gen/assets.gen.dart';
 import '/ui/shared/state/feedback/feedback_cubit.dart';
 import '/ui/shared/state/feedback/feedback_state.dart';
-import '/ui/shared/widgets/common_button.dart';
-import '/ui/shared/widgets/inputs/common_text_field.dart';
+import '/ui/common/common_button.dart';
+import '/ui/common/inputs/common_text_field.dart';
 
 class InformationScreen extends StatefulWidget {
   const InformationScreen({super.key});
@@ -135,7 +135,7 @@ class _InformationScreenState extends State<InformationScreen> {
                       return CommonButton(
                         onPressed: isDisabled ? null : _submit,
                         disabled: isDisabled,
-                        type: ButtonType.secondary,
+                        type: CommonButtonType.secondary,
                         text: context.l10n.sendSuggestion,
                       );
                     },

@@ -8,7 +8,7 @@ import '/ui/game/state/game_state.dart';
 import '/ui/game/widgets/active/game_score.dart';
 import '/ui/game/widgets/active/game_timer.dart';
 import '/ui/shared/state/settings/settings_cubit.dart';
-import '/ui/shared/widgets/inputs/common_chip.dart';
+import '/ui/common/inputs/common_chip.dart';
 
 class GameActiveSection extends StatelessWidget {
   const GameActiveSection({

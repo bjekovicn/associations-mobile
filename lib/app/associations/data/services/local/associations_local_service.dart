@@ -7,12 +7,12 @@ import '/app/associations/data/models/answered_association_local_model.dart';
 import '/app/associations/data/models/association_local_model.dart';
 
 @lazySingleton
-class AssociationsStorageService {
+class AssociationsLocalService {
   final Box<AssociationLocalModel> _associationBox;
   final Box<AnsweredAssociationLocalModel> _answeredBox;
   final Random _random = Random();
 
-  AssociationsStorageService(Store store)
+  AssociationsLocalService(Store store)
       : _associationBox = store.box<AssociationLocalModel>(),
         _answeredBox = store.box<AnsweredAssociationLocalModel>();
 

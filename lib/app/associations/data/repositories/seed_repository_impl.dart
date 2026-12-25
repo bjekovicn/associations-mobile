@@ -6,8 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
 import 'package:objectbox/objectbox.dart';
 
-import '/app/associations/data/local/answered_progress_migration.dart';
-import '/app/associations/data/local/sources/database_version_storage_service.dart';
+import '/app/associations/data/answered_progress_migration.dart';
+import '/app/associations/data/services/local/database_version_local_service.dart';
 import '/app/associations/data/models/answered_association_local_model.dart';
 import '/app/associations/data/models/association_local_model.dart';
 import '/app/associations/data/models/category_local_model.dart';
@@ -60,7 +60,7 @@ void _migrateLegacyProgressTx(
 class SeedRepositoryImpl implements SeedRepository {
   final Store _store;
   final Box<AnsweredAssociationLocalModel> _answeredBox;
-  final DatabaseVersionStorageService _versionManager;
+  final DatabaseVersionLocalService _versionManager;
 
   SeedRepositoryImpl(
     Store store,
@@ -118,7 +118,7 @@ class SeedRepositoryImpl implements SeedRepository {
 
     await _versionManager.markDatabaseSeeded();
     await _versionManager.setCurrentVersion(
-      DatabaseVersionStorageService.CURRENT_DATA_VERSION,
+      DatabaseVersionLocalService.CURRENT_DATA_VERSION,
     );
     await _versionManager.setSeededLanguage(language);
 
@@ -128,7 +128,7 @@ class SeedRepositoryImpl implements SeedRepository {
   Future<void> _performDataUpdate(int fromVersion, String language) async {
     log(
       '[DATA UPDATE] Updating from v$fromVersion to '
-      'v${DatabaseVersionStorageService.CURRENT_DATA_VERSION}',
+      'v${DatabaseVersionLocalService.CURRENT_DATA_VERSION}',
     );
     final seedData = await _loadSeedData(language);
 
@@ -145,7 +145,7 @@ class SeedRepositoryImpl implements SeedRepository {
     );
 
     await _versionManager.setCurrentVersion(
-      DatabaseVersionStorageService.CURRENT_DATA_VERSION,
+      DatabaseVersionLocalService.CURRENT_DATA_VERSION,
     );
     await _versionManager.setSeededLanguage(language);
 
@@ -191,7 +191,7 @@ class SeedRepositoryImpl implements SeedRepository {
   Future<void> markSeeded({required String language}) async {
     await _versionManager.setSeededLanguage(language);
     await _versionManager.setCurrentVersion(
-      DatabaseVersionStorageService.CURRENT_DATA_VERSION,
+      DatabaseVersionLocalService.CURRENT_DATA_VERSION,
     );
     await _versionManager.markDatabaseSeeded();
 

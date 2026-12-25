@@ -4,12 +4,12 @@ import 'package:uuid/uuid.dart';
 
 /// The random ID of this phone's player, sent to the server with every request.
 @lazySingleton
-class PlayerIdStorageService {
+class PlayerIdLocalService {
   static const String _uuidKey = 'uuid';
 
   final SharedPreferences _prefs;
 
-  PlayerIdStorageService(this._prefs);
+  PlayerIdLocalService(this._prefs);
 
   /// Creates the ID at the first start.
   Future<void> init() async {

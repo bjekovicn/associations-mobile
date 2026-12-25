@@ -1,10 +1,9 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 
-import '/app/associations/data/mappers/association_remote_mapper.dart';
 import '/app/associations/data/models/association_history_request_model.dart';
-import '/app/associations/data/remote/sources/associations_api_service.dart';
-import '/app/associations/data/remote/sources/player_id_storage_service.dart';
+import '/app/associations/data/services/remote/associations_remote_service.dart';
+import '/app/associations/data/services/local/player_id_local_service.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
 import '/core/error_handling/failure.dart';
@@ -12,8 +11,8 @@ import '/core/error_handling/failure_mapper.dart';
 
 @LazySingleton(as: AssociationsRepository, env: ['remote'])
 class AssociationsRemoteRepositoryImpl implements AssociationsRepository {
-  final AssociationsApiService _apiService;
-  final PlayerIdStorageService _playerId;
+  final AssociationsRemoteService _apiService;
+  final PlayerIdLocalService _playerId;
 
   AssociationsRemoteRepositoryImpl(this._apiService, this._playerId);
 

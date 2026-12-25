@@ -5,7 +5,7 @@ import '/core/config/supported_languages.dart';
 
 /// The player's settings, kept in shared_preferences.
 @lazySingleton
-class SettingsStorageService {
+class SettingsLocalService {
   static const String _languageKey = 'language';
   static const String _showDescriptionKey = 'show_description';
   static const String _languageManuallySelectedKey =
@@ -21,7 +21,7 @@ class SettingsStorageService {
   late String _language;
   late ValueNotifier<String> _languageNotifier;
 
-  SettingsStorageService(this._prefs);
+  SettingsLocalService(this._prefs);
 
   Future<void> init() async {
     if (!_prefs.containsKey('tilt')) {

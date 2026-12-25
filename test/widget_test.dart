@@ -1,6 +1,6 @@
-import 'package:associations/app/associations/data/local/answered_progress_migration.dart';
+import 'package:associations/app/associations/data/answered_progress_migration.dart';
 import 'package:associations/app/associations/data/models/answered_association_local_model.dart';
-import 'package:associations/app/settings/data/sources/settings_storage_service.dart';
+import 'package:associations/app/settings/data/services/settings_local_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -74,7 +74,7 @@ void main() {
       'language_manually_selected': false,
     });
     final prefs = await SharedPreferences.getInstance();
-    final prefsService = SettingsStorageService(prefs);
+    final prefsService = SettingsLocalService(prefs);
     await prefsService.init();
 
     expect(prefsService.language, 'sr');

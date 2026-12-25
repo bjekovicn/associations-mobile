@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '/core/extensions/extensions.dart';
 import '/ui/shared/state/settings/settings_cubit.dart';
-import '/ui/shared/widgets/common_button.dart';
+import '/ui/common/common_button.dart';
 
 class GamePrepareScreen extends StatelessWidget {
   const GamePrepareScreen({super.key});

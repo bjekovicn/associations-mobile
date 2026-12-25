@@ -32,10 +32,10 @@ gradi ih `core/config/app_router.dart`.
 
 Kategorije, pojmovi i punjenje baze su jedan feature: baza se mijenja u jednoj
 transakciji (`SeedRepositoryImpl`), a pojam uvijek nosi svoju kategoriju. Verzija podataka
-je `DatabaseVersionStorageService.CURRENT_DATA_VERSION`. Imena `@Entity` klasa se ne mijenjaju:
+je `DatabaseVersionLocalService.CURRENT_DATA_VERSION`. Imena `@Entity` klasa se ne mijenjaju:
 to su imena tabela u ObjectBox-u.
 
-Remote repozitoriji (`data/remote/`, okruženje `remote` u injectable) ostaju svjesno, kao
+Remote repozitoriji (`*_remote_repository_impl.dart` i `data/services/remote/`, okruženje `remote` u injectable) ostaju svjesno, kao
 dokaz rada sa backendom. Aplikacija se uvijek pokreće sa okruženjem `local`, pa je
 registrovana samo jedna implementacija.
 

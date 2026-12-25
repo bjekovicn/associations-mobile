@@ -2,7 +2,7 @@ import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 @lazySingleton
-class DatabaseVersionStorageService {
+class DatabaseVersionLocalService {
   final SharedPreferences _prefs;
 
   // ignore: constant_identifier_names
@@ -11,7 +11,7 @@ class DatabaseVersionStorageService {
   static const String _keyDatabaseSeeded = 'database_seeded';
   static const String _keySeededLanguage = 'seeded_language';
 
-  DatabaseVersionStorageService(this._prefs);
+  DatabaseVersionLocalService(this._prefs);
 
   int getCurrentVersion() {
     return _prefs.getInt(_keyDataVersion) ?? 0;

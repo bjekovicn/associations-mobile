@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import '/core/extensions/extensions.dart';
 
-enum ButtonType { primary, secondary, tertiary }
+enum CommonButtonType { primary, secondary, tertiary }
 
-enum ButtonSize { small, medium, large }
+enum CommonButtonSize { small, medium, large }
 
 class CommonButton extends StatelessWidget {
   const CommonButton({
@@ -11,15 +11,15 @@ class CommonButton extends StatelessWidget {
     required this.text,
     this.onPressed,
     this.disabled = false,
-    this.type = ButtonType.primary,
-    this.size = ButtonSize.medium,
+    this.type = CommonButtonType.primary,
+    this.size = CommonButtonSize.medium,
   });
 
   final String text;
   final void Function()? onPressed;
   final bool disabled;
-  final ButtonType type;
-  final ButtonSize size;
+  final CommonButtonType type;
+  final CommonButtonSize size;
 
   @override
   Widget build(BuildContext context) {
@@ -33,61 +33,61 @@ class CommonButton extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             color: switch (type) {
-              ButtonType.primary => context.colors.primary,
-              ButtonType.secondary => Colors.transparent,
-              ButtonType.tertiary => Colors.transparent,
+              CommonButtonType.primary => context.colors.primary,
+              CommonButtonType.secondary => Colors.transparent,
+              CommonButtonType.tertiary => Colors.transparent,
             },
           ),
           child: Container(
             padding: switch (size) {
-              ButtonSize.small =>
+              CommonButtonSize.small =>
                 const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-              ButtonSize.medium =>
+              CommonButtonSize.medium =>
                 const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-              ButtonSize.large =>
+              CommonButtonSize.large =>
                 const EdgeInsets.symmetric(vertical: 14, horizontal: 20),
             },
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               border: switch (type) {
-                ButtonType.primary => Border.all(
+                CommonButtonType.primary => Border.all(
                     width: 4,
                     color: context.colors.primary,
                   ),
-                ButtonType.secondary => Border.all(
+                CommonButtonType.secondary => Border.all(
                     width: 4,
                     color: context.colors.primary,
                   ),
-                ButtonType.tertiary => Border.all(
+                CommonButtonType.tertiary => Border.all(
                     width: 4,
                     color: Colors.transparent,
                   ),
               },
               gradient: switch (type) {
-                ButtonType.primary => LinearGradient(
+                CommonButtonType.primary => LinearGradient(
                     begin: Alignment.bottomLeft,
                     end: Alignment.topLeft,
                     colors: isEnabled
                         ? context.colors.primaryGradientColors
                         : context.colors.disabledGradientColors,
                   ),
-                ButtonType.secondary => null,
-                ButtonType.tertiary => null,
+                CommonButtonType.secondary => null,
+                CommonButtonType.tertiary => null,
               },
             ),
             child: Text(
               text,
               textAlign: TextAlign.center,
               style: switch (size) {
-                ButtonSize.small => context.textTheme.labelLarge!,
-                ButtonSize.medium => context.textTheme.titleSmall!,
-                ButtonSize.large => context.textTheme.titleMedium!,
+                CommonButtonSize.small => context.textTheme.labelLarge!,
+                CommonButtonSize.medium => context.textTheme.titleSmall!,
+                CommonButtonSize.large => context.textTheme.titleMedium!,
               }
                   .copyWith(
                 color: switch (type) {
-                  ButtonType.primary => context.colors.onPrimary,
-                  ButtonType.secondary => context.colors.primary,
-                  ButtonType.tertiary => context.colors.primary,
+                  CommonButtonType.primary => context.colors.onPrimary,
+                  CommonButtonType.secondary => context.colors.primary,
+                  CommonButtonType.tertiary => context.colors.primary,
                 },
               ),
             ),

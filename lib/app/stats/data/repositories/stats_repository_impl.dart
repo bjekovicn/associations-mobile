@@ -1,10 +1,10 @@
 import 'package:injectable/injectable.dart';
-import '/app/stats/data/sources/stats_storage_service.dart';
+import '/app/stats/data/services/stats_local_service.dart';
 import '/app/stats/domain/repositories/stats_repository.dart';
 
 @LazySingleton(as: StatsRepository)
 class StatsRepositoryImpl implements StatsRepository {
-  final StatsStorageService _storage;
+  final StatsLocalService _storage;
 
   StatsRepositoryImpl(this._storage);
 
