@@ -3,13 +3,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// What the player was already asked about rating the app.
 @lazySingleton
-class ReviewStorageService {
+class ReviewLocalService {
   static const String _gameReviewedKey = 'game_reviewed';
   static const String _reviewPromptAttemptedKey = 'review_prompt_attempted';
 
   final SharedPreferences _prefs;
 
-  ReviewStorageService(this._prefs);
+  ReviewLocalService(this._prefs);
 
   /// Writes the defaults at the first start.
   Future<void> init() async {

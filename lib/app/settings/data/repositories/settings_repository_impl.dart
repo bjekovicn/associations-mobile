@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'package:injectable/injectable.dart';
-import '/app/settings/data/sources/settings_storage_service.dart';
+import '/app/settings/data/services/settings_local_service.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
 
 @LazySingleton(as: SettingsRepository)
 class SettingsRepositoryImpl implements SettingsRepository {
-  final SettingsStorageService _storage;
+  final SettingsLocalService _storage;
 
   SettingsRepositoryImpl(this._storage);
 

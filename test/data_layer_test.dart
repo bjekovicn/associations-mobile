@@ -1,6 +1,5 @@
-import 'package:associations/app/associations/data/mappers/association_local_mapper.dart';
-import 'package:associations/app/associations/data/mappers/category_local_mapper.dart';
 import 'package:associations/app/associations/data/models/answered_association_local_model.dart';
+import 'package:associations/app/associations/data/models/association_local_model.dart';
 import 'package:associations/app/associations/data/models/category_local_model.dart';
 import 'package:associations/app/associations/domain/entities/association_entity.dart';
 import 'package:associations/app/associations/domain/entities/category_entity.dart';
@@ -30,7 +29,7 @@ void main() {
       description: 'German composer',
     );
 
-    final localModel = entity.toModel();
+    final localModel = AssociationLocalModel.fromEntity(entity);
 
     expect(localModel.businessId, 42);
     expect(localModel.name, 'Beethoven');

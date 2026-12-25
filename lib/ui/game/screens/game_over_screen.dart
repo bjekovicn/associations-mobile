@@ -12,7 +12,7 @@ import '/ui/game/widgets/active/game_score.dart';
 import '/ui/game/widgets/history_tile.dart';
 import '/ui/game/widgets/review/review_wrapper.dart';
 import '/ui/shared/state/reminder/reminder_cubit.dart';
-import '/ui/shared/widgets/common_button.dart';
+import '/ui/common/common_button.dart';
 
 class GameOverScreen extends StatefulWidget {
   const GameOverScreen({super.key});

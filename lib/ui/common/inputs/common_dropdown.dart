@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import '/core/extensions/extensions.dart';
 
-enum DropdownType { primary, secondary, tertiary }
+enum CommonDropdownType { primary, secondary, tertiary }
 
-enum DropdownSize { small, medium, large }
+enum CommonDropdownSize { small, medium, large }
 
 class CommonDropdown<T> extends StatelessWidget {
   const CommonDropdown({
@@ -11,8 +11,8 @@ class CommonDropdown<T> extends StatelessWidget {
     required this.value,
     required this.items,
     this.onChanged,
-    this.type = DropdownType.primary,
-    this.size = DropdownSize.medium,
+    this.type = CommonDropdownType.primary,
+    this.size = CommonDropdownSize.medium,
     this.disabled = false,
     this.width = 220,
     this.hint,
@@ -21,8 +21,8 @@ class CommonDropdown<T> extends StatelessWidget {
   final T? value;
   final List<DropdownMenuItem<T>> items;
   final void Function(T?)? onChanged;
-  final DropdownType type;
-  final DropdownSize size;
+  final CommonDropdownType type;
+  final CommonDropdownSize size;
   final bool disabled;
   final double width;
   final String? hint;
@@ -76,7 +76,7 @@ class CommonDropdown<T> extends StatelessWidget {
   }
 
   OutlineInputBorder _border(Color color, {double width = 1.5}) {
-    if (type == DropdownType.tertiary) {
+    if (type == CommonDropdownType.tertiary) {
       return const OutlineInputBorder(borderSide: BorderSide.none);
     }
     return OutlineInputBorder(
@@ -86,17 +86,17 @@ class CommonDropdown<T> extends StatelessWidget {
   }
 
   TextStyle _textStyle(BuildContext context) => switch (size) {
-        DropdownSize.small => context.textTheme.labelLarge!,
-        DropdownSize.medium => context.textTheme.titleSmall!,
-        DropdownSize.large => context.textTheme.titleMedium!,
+        CommonDropdownSize.small => context.textTheme.labelLarge!,
+        CommonDropdownSize.medium => context.textTheme.titleSmall!,
+        CommonDropdownSize.large => context.textTheme.titleMedium!,
       };
 
   EdgeInsets _padding() => switch (size) {
-        DropdownSize.small =>
+        CommonDropdownSize.small =>
           const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
-        DropdownSize.medium =>
+        CommonDropdownSize.medium =>
           const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-        DropdownSize.large =>
+        CommonDropdownSize.large =>
           const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
       };
 }

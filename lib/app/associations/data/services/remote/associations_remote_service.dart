@@ -5,13 +5,13 @@ import '/app/associations/data/models/association_history_request_model.dart';
 import '/app/associations/data/models/association_remote_model.dart';
 import '/app/associations/data/models/association_report_request_model.dart';
 
-part 'associations_api_service.g.dart';
+part 'associations_remote_service.g.dart';
 
 @lazySingleton
 @RestApi()
-abstract class AssociationsApiService {
+abstract class AssociationsRemoteService {
   @factoryMethod
-  factory AssociationsApiService(Dio dio) = _AssociationsApiService;
+  factory AssociationsRemoteService(Dio dio) = _AssociationsRemoteService;
 
   @GET('/associations/random')
   Future<HttpResponse<List<AssociationRemoteModel>>> getRandomAssociations();

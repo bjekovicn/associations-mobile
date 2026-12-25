@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '/core/extensions/extensions.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/state/game_state.dart';
-import '/ui/shared/widgets/inputs/common_switch.dart';
+import '/ui/common/inputs/common_switch.dart';
 
 class GameActionsSwitch extends StatelessWidget {
   const GameActionsSwitch({

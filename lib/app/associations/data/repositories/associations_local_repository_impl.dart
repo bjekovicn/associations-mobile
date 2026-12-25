@@ -1,9 +1,8 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 
-import '/app/associations/data/local/sources/associations_storage_service.dart';
-import '/app/associations/data/local/sources/categories_storage_service.dart';
-import '/app/associations/data/mappers/association_local_mapper.dart';
+import '/app/associations/data/services/local/associations_local_service.dart';
+import '/app/associations/data/services/local/categories_local_service.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 import '/app/associations/domain/repositories/associations_repository.dart';
 import '/core/error_handling/failure.dart';
@@ -11,8 +10,8 @@ import '/core/error_handling/failure_mapper.dart';
 
 @LazySingleton(as: AssociationsRepository, env: ['local'])
 class AssociationsLocalRepositoryImpl implements AssociationsRepository {
-  final AssociationsStorageService _localService;
-  final CategoriesStorageService _categoriesLocalService;
+  final AssociationsLocalService _localService;
+  final CategoriesLocalService _categoriesLocalService;
 
   AssociationsLocalRepositoryImpl(
     this._localService,

@@ -5,7 +5,7 @@ import '/core/extensions/extensions.dart';
 import '/ui/home/state/home_bloc.dart';
 import '/ui/home/state/home_event.dart';
 import '/ui/home/state/home_state.dart';
-import '/ui/shared/widgets/common_button.dart';
+import '/ui/common/common_button.dart';
 
 class CategoryGridHeader extends StatelessWidget {
   const CategoryGridHeader({
@@ -27,7 +27,7 @@ class CategoryGridHeader extends StatelessWidget {
             if (state is CategoryLoaded && state.hasSelection)
               CommonButton(
                 text: context.l10n.cancel,
-                size: ButtonSize.small,
+                size: CommonButtonSize.small,
                 onPressed: () {
                   final homeBloc = context.read<HomeBloc>();
                   homeBloc.add(ClearSelectedCategories());

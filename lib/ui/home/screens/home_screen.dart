@@ -14,11 +14,11 @@ import '/ui/home/widgets/game_setup/play_button.dart';
 import '/ui/shared/navigation/app_navigation.dart';
 import '/ui/shared/navigation/app_route.dart';
 import '/ui/shared/state/settings/settings_cubit.dart';
-import '/ui/shared/widgets/common_button.dart';
-import '/ui/shared/widgets/overlays/common_bottom_sheet.dart';
-import '/ui/shared/widgets/status/common_error.dart';
-import '/ui/shared/widgets/status/common_loading.dart';
-import '/ui/shared/widgets/status/common_no_data.dart';
+import '/ui/common/common_button.dart';
+import '/ui/common/overlays/common_bottom_sheet.dart';
+import '/ui/common/status/common_error.dart';
+import '/ui/common/status/common_loading.dart';
+import '/ui/common/status/common_no_data.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

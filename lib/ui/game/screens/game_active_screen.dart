@@ -6,7 +6,7 @@ import '/ui/game/screens/game_prepare_screen.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/state/game_state.dart';
 import '/ui/game/widgets/active/game_active_section.dart';
-import '/ui/shared/widgets/status/common_error.dart';
+import '/ui/common/status/common_error.dart';
 
 class GameActiveScreen extends StatelessWidget {
   const GameActiveScreen({super.key});

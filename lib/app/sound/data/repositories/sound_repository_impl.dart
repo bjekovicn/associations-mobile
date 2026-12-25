@@ -1,5 +1,5 @@
 import 'package:injectable/injectable.dart';
-import '/app/sound/data/sources/sound_player_service.dart';
+import '/app/sound/data/services/sound_player_service.dart';
 import '/app/sound/domain/repositories/sound_repository.dart';
 
 @LazySingleton(as: SoundRepository)

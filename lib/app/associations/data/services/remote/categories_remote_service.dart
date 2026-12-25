@@ -3,13 +3,13 @@ import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 import '/app/associations/data/models/category_remote_model.dart';
 
-part 'categories_api_service.g.dart';
+part 'categories_remote_service.g.dart';
 
 @lazySingleton
 @RestApi()
-abstract class CategoriesApiService {
+abstract class CategoriesRemoteService {
   @factoryMethod
-  factory CategoriesApiService(Dio dio) = _CategoriesApiService;
+  factory CategoriesRemoteService(Dio dio) = _CategoriesRemoteService;
 
   @GET('/categories')
   Future<HttpResponse<List<CategoryRemoteModel>>> getAllCategories();
