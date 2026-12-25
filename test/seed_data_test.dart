@@ -38,6 +38,48 @@ void main() {
           expect((association['name'] as String).trim(), isNotEmpty);
         }
       });
+
+      test('no placeholder names reach the players', () {
+        final placeholders = (data['associations'] as List)
+            .map((a) => a['name'] as String)
+            .where((name) => RegExp(
+                  r'placeholder|lorem ipsum|\btodo\b|\btbd\b',
+                  caseSensitive: false,
+                ).hasMatch(name))
+            .toList();
+
+        expect(placeholders, isEmpty);
+      });
+
+      // Serbian is excluded: its older data repeats some names on purpose
+      // in different categories.
+      if (language != SupportedLanguage.sr) {
+        test('association names are unique', () {
+          final seen = <String>{};
+          final duplicates = (data['associations'] as List)
+              .map((a) => (a['name'] as String).trim().toLowerCase())
+              .where((name) => !seen.add(name))
+              .toList();
+
+          expect(duplicates, isEmpty);
+        });
+
+        test('every category has at least 170 associations', () {
+          final counts = <int, int>{};
+          for (final association in data['associations'] as List) {
+            final categoryId = association['categoryId'] as int;
+            counts[categoryId] = (counts[categoryId] ?? 0) + 1;
+          }
+
+          for (final category in data['categories'] as List) {
+            expect(
+              counts[category['id']] ?? 0,
+              greaterThanOrEqualTo(170),
+              reason: category['name'] as String,
+            );
+          }
+        });
+      }
     });
   }
 
