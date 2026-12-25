@@ -1,0 +1,56 @@
+# The YouTube videos in store/videos.txt to the Google Play store listing; nothing else on Play changes.
+# Started by hand. "check" changes nothing on Play. See tool/play_videos.py.
+name: Play Store Videos
+run-name: "Play videos: ${{ inputs.action }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "check = Google validates, nothing changes; publish = send to Google for review"
+        required: true
+        default: check
+        type: choice
+        options: [check, publish]
+
+permissions:
+  contents: read
+
+# Never next to a release: two Play edits at once cancel each other.
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check the branch
+        shell: bash
+        env:
+          ACTION: ${{ inputs.action }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if [ "$ACTION" = "publish" ] && [ "$BRANCH" != "main" ]; then
+            echo "::error::publish runs only from main, not from '$BRANCH'." && exit 1
+          fi
+
+      # flutter-guidelines (the Play client) is private: the default token cannot read the submodule.
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+          token: ${{ secrets.GUIDELINES_TOKEN || github.token }}
+
+      - name: Google Play
+        shell: bash
+        env:
+          ACTION: ${{ inputs.action }}
+          KEY_B64: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64 }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ runner.temp }}/play-service-account.json
+        run: |
+          [ -n "$KEY_B64" ] || { echo "::error::Missing secret GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64"; exit 1; }
+          echo "$KEY_B64" | base64 --decode > "$PLAY_SERVICE_ACCOUNT_JSON"
+          args=(--package com.nb.associations)
+          [ "$ACTION" = "publish" ] && args+=(--publish)
+          python3 tool/play_videos.py "${args[@]}"
