@@ -1,2 +1,6 @@
-en-US https://www.youtube.com/watch?v=2Hh5R-ODmEE
 sr https://www.youtube.com/watch?v=PpcD5olzUWI
+en-US https://www.youtube.com/watch?v=2Hh5R-ODmEE
+de-DE https://www.youtube.com/watch?v=2Hh5R-ODmEE
+es-ES https://www.youtube.com/watch?v=2Hh5R-ODmEE
+fr-FR https://www.youtube.com/watch?v=2Hh5R-ODmEE
+no-NO https://www.youtube.com/watch?v=2Hh5R-ODmEE
