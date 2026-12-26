@@ -212,8 +212,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get otherGameLabel => 'Il nostro nuovo gioco';
 
   @override
-  String get otherGameText => 'Aziona gli scambi e trasporta i passeggeri.';
+  String get otherGameText =>
+      'Aziona gli scambi perché ogni treno arrivi alla stazione del suo colore. Gratis e si gioca anche offline.';
 
   @override
-  String get otherGamePlay => 'Gioca';
+  String get otherGamePlay => 'Provalo';
 }

@@ -213,8 +213,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get otherGameLabel => 'Notre nouveau jeu';
 
   @override
-  String get otherGameText => 'Change de voie et transporte les passagers.';
+  String get otherGameText =>
+      'Actionne les aiguillages pour que chaque train rejoigne la gare de sa couleur. Gratuit et jouable hors ligne.';
 
   @override
-  String get otherGamePlay => 'Jouer';
+  String get otherGamePlay => 'Essayer';
 }

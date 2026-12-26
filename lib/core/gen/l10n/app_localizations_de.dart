@@ -215,8 +215,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get otherGameText =>
-      'Stell die Weichen und bring die Fahrgäste ans Ziel.';
+      'Stell die Weichen, damit jeder Zug den Bahnhof seiner Farbe erreicht. Kostenlos und auch offline spielbar.';
 
   @override
-  String get otherGamePlay => 'Spielen';
+  String get otherGamePlay => 'Ausprobieren';
 }

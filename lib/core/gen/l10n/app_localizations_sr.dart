@@ -211,8 +211,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get otherGameLabel => 'Naša nova igra';
 
   @override
-  String get otherGameText => 'Prebacuj skretnice i prevezi putnike.';
+  String get otherGameText =>
+      'Prebacuj skretnice da svaki voz stigne na stanicu svoje boje. Besplatno, igra se i bez interneta.';
 
   @override
-  String get otherGamePlay => 'Igraj';
+  String get otherGamePlay => 'Probaj';
 }

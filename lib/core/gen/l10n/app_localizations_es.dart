@@ -213,8 +213,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get otherGameLabel => 'Nuestro nuevo juego';
 
   @override
-  String get otherGameText => 'Cambia las vías y lleva a los pasajeros.';
+  String get otherGameText =>
+      'Cambia las agujas para que cada tren llegue a la estación de su color. Gratis y sin conexión.';
 
   @override
-  String get otherGamePlay => 'Jugar';
+  String get otherGamePlay => 'Pruébalo';
 }

@@ -208,8 +208,9 @@ class AppLocalizationsNo extends AppLocalizations {
   String get otherGameLabel => 'Vårt nye spill';
 
   @override
-  String get otherGameText => 'Legg om sporvekslene og frakt passasjerene.';
+  String get otherGameText =>
+      'Legg om sporvekslene så hvert tog kommer til stasjonen i sin farge. Gratis, og kan spilles uten nett.';
 
   @override
-  String get otherGamePlay => 'Spill';
+  String get otherGamePlay => 'Prøv det';
 }

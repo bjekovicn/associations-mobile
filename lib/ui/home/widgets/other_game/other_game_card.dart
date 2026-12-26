@@ -2,10 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '/core/extensions/extensions.dart';
 import '/core/gen/assets.gen.dart';
-import '/ui/common/common_button.dart';
 
-/// Recommends our other game: the whole card opens it on Google Play, the
-/// cross closes the card for good.
+/// Recommends our other game in the paper style of the app: the whole card
+/// opens it on Google Play, the cross closes the card for good.
 class OtherGameCard extends StatelessWidget {
   const OtherGameCard({super.key, required this.onOpen, required this.onClose});
 
@@ -14,57 +13,74 @@ class OtherGameCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final muted = context.colors.primary.withValues(alpha: 0.7);
     return Material(
-      color: context.colors.surface,
-      borderRadius: BorderRadius.circular(16),
-      clipBehavior: Clip.antiAlias,
+      color: Colors.transparent,
       child: InkWell(
         onTap: onOpen,
-        child: Container(
+        borderRadius: BorderRadius.circular(14),
+        child: Ink(
           decoration: BoxDecoration(
-            border: Border.all(width: 4, color: context.colors.primary),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(width: 2, color: context.colors.primary),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: context.colors.paperGradientColors,
+            ),
           ),
           child: Stack(
             children: [
               Padding(
-                padding: const EdgeInsets.all(10),
+                padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(12),
                       child: Assets.images.trainSwitcher
-                          .image(width: 88, height: 88),
+                          .image(width: 56, height: 56),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Padding(
                             // room for the cross
-                            padding: const EdgeInsets.only(right: 32),
+                            padding: const EdgeInsets.only(right: 24),
                             child: Text(
                               context.l10n.otherGameLabel,
-                              style: context.textTheme.labelMedium!
-                                  .copyWith(color: context.colors.secondary),
+                              style: context.textTheme.labelSmall!
+                                  .copyWith(color: muted),
                             ),
                           ),
                           Text(
                             'Train Switcher',
-                            style: context.textTheme.titleMedium!
+                            style: context.textTheme.titleSmall!
                                 .copyWith(color: context.colors.primary),
                           ),
+                          const SizedBox(height: 2),
                           Text(
                             context.l10n.otherGameText,
                             style: context.textTheme.bodySmall!
                                 .copyWith(color: context.colors.primary),
                           ),
-                          const SizedBox(height: 8),
-                          CommonButton(
-                            text: context.l10n.otherGamePlay,
-                            size: CommonButtonSize.small,
-                            onPressed: onOpen,
+                          const SizedBox(height: 4),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Text(
+                                context.l10n.otherGamePlay,
+                                style: context.textTheme.labelLarge!
+                                    .copyWith(color: context.colors.secondary),
+                              ),
+                              Icon(
+                                Icons.chevron_right,
+                                size: 20,
+                                color: context.colors.secondary,
+                              ),
+                            ],
                           ),
                         ],
                       ),
@@ -77,8 +93,10 @@ class OtherGameCard extends StatelessWidget {
                 right: 0,
                 child: IconButton(
                   onPressed: onClose,
+                  iconSize: 18,
+                  visualDensity: VisualDensity.compact,
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  icon: Icon(Icons.close, color: context.colors.primary),
+                  icon: Icon(Icons.close, color: muted),
                 ),
               ),
             ],

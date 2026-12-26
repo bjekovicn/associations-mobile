@@ -480,13 +480,13 @@ abstract class AppLocalizations {
   /// No description provided for @otherGameText.
   ///
   /// In en, this message translates to:
-  /// **'Switch the tracks and deliver your passengers.'**
+  /// **'Flip the switches so every train reaches the station of its colour. Free, and it works offline.'**
   String get otherGameText;
 
   /// No description provided for @otherGamePlay.
   ///
   /// In en, this message translates to:
-  /// **'Play'**
+  /// **'Try it'**
   String get otherGamePlay;
 }
 

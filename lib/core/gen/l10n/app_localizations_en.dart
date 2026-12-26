@@ -209,8 +209,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otherGameLabel => 'Our new game';
 
   @override
-  String get otherGameText => 'Switch the tracks and deliver your passengers.';
+  String get otherGameText =>
+      'Flip the switches so every train reaches the station of its colour. Free, and it works offline.';
 
   @override
-  String get otherGamePlay => 'Play';
+  String get otherGamePlay => 'Try it';
 }
