@@ -79,6 +79,9 @@ class _FakePolicy implements PolicyRepository {
   InterstitialPolicyEntity get interstitial => throw UnimplementedError();
 
   @override
+  bool get otherGameCardOn => throw UnimplementedError();
+
+  @override
   Future<void> initialize() async {}
 }
 

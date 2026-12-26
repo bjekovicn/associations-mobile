@@ -1,5 +1,4 @@
 import 'package:objectbox/objectbox.dart';
-
 import '/app/associations/data/models/category_local_model.dart';
 import '/app/associations/domain/entities/association_entity.dart';
 

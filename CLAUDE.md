@@ -21,7 +21,8 @@ reklamama, podsjetnicima i mjerenju).
 | `review` | ocjena igre u prodavnici | `shared_preferences` |
 | `reminder` | lokalna obavještenja (`flutter_local_notifications`) i odakle je igra otvorena | `shared_preferences` (prekidač i „dozvola tražena") |
 | `ads` | interstitial i njegov prihod | AdMob + UMP, ništa se ne čuva |
-| `policy` | vrijeme reklama i podsjetnika | Firebase Remote Config |
+| `other_games` | kartica na početnom ekranu koja preporučuje Train Switcher (samo Android) | `shared_preferences` (zatvorena) |
+| `policy` | vrijeme reklama i podsjetnika, prekidač kartice druge igre | Firebase Remote Config |
 | `analytics` | događaji; ne zna ni za jedan drugi feature | Firebase Analytics |
 | `feedback` | prijava greške u pojmu i prijedlozi | Firestore, anonimna prijava |
 | `sound` | zvučni efekti; prekidač provjerava `GameBloc` | ništa |
@@ -35,7 +36,7 @@ transakciji (`SeedRepositoryImpl`), a pojam uvijek nosi svoju kategoriju. Verzij
 je `DatabaseVersionLocalService.CURRENT_DATA_VERSION`. Imena `@Entity` klasa se ne mijenjaju:
 to su imena tabela u ObjectBox-u.
 
-Remote repozitoriji (`*_remote_repository_impl.dart` i `data/services/remote/`, okruženje `remote` u injectable) ostaju svjesno, kao
+Remote repozitoriji (`*RemoteRepositoryImpl` i `data/services/remote/`, okruženje `remote` u injectable) ostaju svjesno, kao
 dokaz rada sa backendom. Aplikacija se uvijek pokreće sa okruženjem `local`, pa je
 registrovana samo jedna implementacija.
 

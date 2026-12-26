@@ -38,6 +38,10 @@ class AppBehaviorConfig {
   static const int reminderHour = 18;
   static const bool remindersOn = true;
 
+  /// The card on the home screen that recommends Train Switcher (Remote
+  /// Config default, see PolicyRepositoryImpl).
+  static const bool otherGameCardOn = true;
+
   /// Notification permission is asked when the player returns home after
   /// this many games (not on a game that shows the review prompt).
   static const int gamesBeforeReminderPrompt = 3;

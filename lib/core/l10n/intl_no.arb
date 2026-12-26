@@ -60,5 +60,8 @@
   "reminderTitle2": "Klar for en rask runde?",
   "reminderBody2": "Alt du trenger er mobilen og noen venner.",
   "reminderTitle3": "Associations er klar når du er",
-  "reminderBody3": "Velg kategorier og start en runde når du vil."
+  "reminderBody3": "Velg kategorier og start en runde når du vil.",
+  "otherGameLabel": "Vårt nye spill",
+  "otherGameText": "Legg om sporvekslene så hvert tog kommer til stasjonen i sin farge. Gratis, og kan spilles uten nett.",
+  "otherGamePlay": "Prøv det"
 }

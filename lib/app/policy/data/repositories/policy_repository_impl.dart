@@ -23,16 +23,21 @@ class PolicyRepositoryImpl implements PolicyRepository {
     'reminder_growth_pct': (AppBehaviorConfig.reminderGrowthPercent, 125, 200),
     'reminder_hour': (AppBehaviorConfig.reminderHour, 10, 21),
     'reminders_on': (AppBehaviorConfig.remindersOn ? 1 : 0, 0, 1),
+    'other_game_card_on': (AppBehaviorConfig.otherGameCardOn ? 1 : 0, 0, 1),
   };
 
   InterstitialPolicyEntity _interstitial = buildInterstitial(_defaults);
   ReminderPolicyEntity _reminder = buildReminder(_defaults);
+  bool _otherGameCardOn = buildOtherGameCardOn(_defaults);
 
   @override
   InterstitialPolicyEntity get interstitial => _interstitial;
 
   @override
   ReminderPolicyEntity get reminder => _reminder;
+
+  @override
+  bool get otherGameCardOn => _otherGameCardOn;
 
   static int _defaults(String key) => params[key]!.$1;
 
@@ -63,6 +68,9 @@ class PolicyRepositoryImpl implements PolicyRepository {
     );
   }
 
+  static bool buildOtherGameCardOn(int Function(String key) read) =>
+      _clamped(read)('other_game_card_on') == 1;
+
   @override
   Future<void> initialize() async {
     try {
@@ -80,6 +88,7 @@ class PolicyRepositoryImpl implements PolicyRepository {
       await config.activate();
       _interstitial = buildInterstitial(config.getInt);
       _reminder = buildReminder(config.getInt);
+      _otherGameCardOn = buildOtherGameCardOn(config.getInt);
       // for the next start
       unawaited(
         config.fetch().catchError(

@@ -20,7 +20,7 @@ void main() {
     expect(entity.photo, 'geo.png');
   });
 
-  test('AssociationEntity.toModel maps all fields including description', () {
+  test('AssociationLocalModel.fromEntity maps all fields including description', () {
     final category = CategoryEntity(id: 3, name: 'Music', photo: null);
     final entity = AssociationEntity(
       id: 42,

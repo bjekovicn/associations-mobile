@@ -23,15 +23,6 @@ class AssociationRemoteModel {
 
   Map<String, dynamic> toJson() => _$AssociationRemoteModelToJson(this);
 
-  factory AssociationRemoteModel.fromEntity(AssociationEntity entity) {
-    return AssociationRemoteModel(
-      id: entity.id,
-      name: entity.name,
-      category: CategoryRemoteModel.fromEntity(entity.category),
-      description: entity.description,
-    );
-  }
-
   AssociationEntity toEntity() {
     return AssociationEntity(
       id: id,
