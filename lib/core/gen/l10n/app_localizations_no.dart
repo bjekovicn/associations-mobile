@@ -203,4 +203,14 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get reminderBody3 => 'Velg kategorier og start en runde når du vil.';
+
+  @override
+  String get otherGameLabel => 'Vårt nye spill';
+
+  @override
+  String get otherGameText =>
+      'Legg om sporvekslene så hvert tog kommer til stasjonen i sin farge. Gratis, og kan spilles uten nett.';
+
+  @override
+  String get otherGamePlay => 'Prøv det';
 }

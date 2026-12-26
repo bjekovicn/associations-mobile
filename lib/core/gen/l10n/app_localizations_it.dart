@@ -207,4 +207,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reminderBody3 =>
       'Scegli le categorie e inizia una partita quando vuoi.';
+
+  @override
+  String get otherGameLabel => 'Il nostro nuovo gioco';
+
+  @override
+  String get otherGameText =>
+      'Aziona gli scambi perché ogni treno arrivi alla stazione del suo colore. Gratis e si gioca anche offline.';
+
+  @override
+  String get otherGamePlay => 'Provalo';
 }

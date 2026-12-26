@@ -1,14 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:associations/app/associations/data/local/repositories/seed_repository_impl.dart';
-import 'package:associations/app/associations/data/local/sources/associations_storage_service.dart';
-import 'package:associations/app/associations/data/local/sources/database_version_storage_service.dart';
-import 'package:associations/app/associations/data/mappers/association_local_mapper.dart';
+import 'package:associations/app/associations/data/repositories/seed_repository_impl.dart';
+import 'package:associations/app/associations/data/services/local/associations_local_service.dart';
+import 'package:associations/app/associations/data/services/local/database_version_local_service.dart';
 import 'package:associations/app/associations/data/models/answered_association_local_model.dart';
 import 'package:associations/app/associations/data/models/association_local_model.dart';
 import 'package:associations/app/associations/data/models/category_local_model.dart';
-import 'package:associations/app/settings/data/sources/settings_storage_service.dart';
+import 'package:associations/app/settings/data/services/settings_local_service.dart';
 import 'package:associations/core/config/supported_languages.dart';
 import 'package:associations/objectbox.g.dart';
 import 'package:flutter/services.dart';
@@ -36,7 +35,7 @@ void main() {
     expect(harness.versionManager.isDatabaseSeeded(), isTrue);
     expect(
       harness.versionManager.getCurrentVersion(),
-      DatabaseVersionStorageService.CURRENT_DATA_VERSION,
+      DatabaseVersionLocalService.CURRENT_DATA_VERSION,
     );
     expect(harness.versionManager.getSeededLanguage(), 'en');
   });
@@ -238,7 +237,7 @@ void main() {
       language: 'sr',
       initialPrefs: {
         'database_seeded': true,
-        'data_version': DatabaseVersionStorageService.CURRENT_DATA_VERSION,
+        'data_version': DatabaseVersionLocalService.CURRENT_DATA_VERSION,
       },
     );
     addTearDown(harness.dispose);
@@ -320,10 +319,10 @@ class _TestHarness {
   final Directory tempDir;
   final Store store;
   final SharedPreferences prefs;
-  final SettingsStorageService prefsService;
-  final DatabaseVersionStorageService versionManager;
+  final SettingsLocalService prefsService;
+  final DatabaseVersionLocalService versionManager;
   final SeedRepositoryImpl seedRepository;
-  final AssociationsStorageService associationsStorage;
+  final AssociationsLocalService associationsStorage;
 
   _TestHarness._({
     required this.tempDir,
@@ -346,14 +345,14 @@ class _TestHarness {
     });
 
     final prefs = await SharedPreferences.getInstance();
-    final prefsService = SettingsStorageService(prefs);
+    final prefsService = SettingsLocalService(prefs);
     await prefsService.init();
 
     final tempDir = await Directory.systemTemp.createTemp('associations_it_');
     final store = await openStore(
       directory: p.join(tempDir.path, 'objectbox'),
     );
-    final versionManager = DatabaseVersionStorageService(prefs);
+    final versionManager = DatabaseVersionLocalService(prefs);
 
     return _TestHarness._(
       tempDir: tempDir,
@@ -362,7 +361,7 @@ class _TestHarness {
       prefsService: prefsService,
       versionManager: versionManager,
       seedRepository: SeedRepositoryImpl(store, versionManager),
-      associationsStorage: AssociationsStorageService(store),
+      associationsStorage: AssociationsLocalService(store),
     );
   }
 

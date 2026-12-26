@@ -1,12 +1,12 @@
 import 'dart:io';
 
-import 'package:associations/app/associations/data/local/repositories/seed_repository_impl.dart';
-import 'package:associations/app/associations/data/local/sources/associations_storage_service.dart';
-import 'package:associations/app/associations/data/local/sources/database_version_storage_service.dart';
+import 'package:associations/app/associations/data/repositories/seed_repository_impl.dart';
+import 'package:associations/app/associations/data/services/local/associations_local_service.dart';
+import 'package:associations/app/associations/data/services/local/database_version_local_service.dart';
 import 'package:associations/app/associations/data/models/answered_association_local_model.dart';
 import 'package:associations/app/associations/data/models/association_local_model.dart';
 import 'package:associations/app/associations/data/models/category_local_model.dart';
-import 'package:associations/app/settings/data/sources/settings_storage_service.dart';
+import 'package:associations/app/settings/data/services/settings_local_service.dart';
 import 'package:associations/objectbox.g.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -96,10 +96,10 @@ class _TestHarness {
   final Directory tempDir;
   final Store store;
   final SharedPreferences prefs;
-  final SettingsStorageService prefsService;
-  final DatabaseVersionStorageService versionManager;
+  final SettingsLocalService prefsService;
+  final DatabaseVersionLocalService versionManager;
   final SeedRepositoryImpl seedRepository;
-  final AssociationsStorageService associationsStorage;
+  final AssociationsLocalService associationsStorage;
 
   _TestHarness._({
     required this.tempDir,
@@ -118,14 +118,14 @@ class _TestHarness {
     });
 
     final prefs = await SharedPreferences.getInstance();
-    final prefsService = SettingsStorageService(prefs);
+    final prefsService = SettingsLocalService(prefs);
     await prefsService.init();
 
     final tempDir = await Directory.systemTemp.createTemp('associations_gdf_');
     final store = await openStore(
       directory: p.join(tempDir.path, 'objectbox'),
     );
-    final versionManager = DatabaseVersionStorageService(prefs);
+    final versionManager = DatabaseVersionLocalService(prefs);
 
     return _TestHarness._(
       tempDir: tempDir,
@@ -134,7 +134,7 @@ class _TestHarness {
       prefsService: prefsService,
       versionManager: versionManager,
       seedRepository: SeedRepositoryImpl(store, versionManager),
-      associationsStorage: AssociationsStorageService(store),
+      associationsStorage: AssociationsLocalService(store),
     );
   }
 

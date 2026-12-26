@@ -6,7 +6,7 @@ import '/core/extensions/extensions.dart';
 import '/ui/game/state/game_bloc.dart';
 import '/ui/game/widgets/report_association_dialog.dart';
 import '/ui/shared/state/settings/settings_cubit.dart';
-import '/ui/shared/widgets/inputs/common_chip.dart';
+import '/ui/common/inputs/common_chip.dart';
 
 class HistoryTile extends StatelessWidget {
   const HistoryTile({

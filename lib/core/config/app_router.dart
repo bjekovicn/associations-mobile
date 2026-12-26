@@ -7,7 +7,8 @@ import '/ui/game/state/game_bloc.dart';
 import '/ui/home/screens/home_screen.dart';
 import '/ui/home/screens/information_screen.dart';
 import '/ui/home/screens/settings_screen.dart';
-import '/ui/home/state/home_bloc.dart';
+import '/ui/home/state/home/home_bloc.dart';
+import '/ui/home/state/other_game/other_game_cubit.dart';
 import '/ui/shared/navigation/app_route.dart';
 
 /// The route table: builds the screen of an [AppRoute] with the Blocs it
@@ -15,8 +16,11 @@ import '/ui/shared/navigation/app_route.dart';
 abstract final class AppRouter {
   /// The first screen. It is `MaterialApp.home`, not an [AppRoute], because
   /// it takes the place of the loading screen without a transition.
-  static Widget home() => BlocProvider(
-        create: (_) => getIt<HomeBloc>(),
+  static Widget home() => MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (_) => getIt<HomeBloc>()),
+          BlocProvider(create: (_) => getIt<OtherGameCubit>()),
+        ],
         child: const HomeScreen(),
       );
 

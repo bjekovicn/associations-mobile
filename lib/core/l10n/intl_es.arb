@@ -60,5 +60,8 @@
   "reminderTitle2": "¿Una ronda rápida?",
   "reminderBody2": "Solo necesitas tu móvil y unos cuantos amigos.",
   "reminderTitle3": "Associations te espera cuando quieras",
-  "reminderBody3": "Elige tus categorías y empieza una ronda cuando te apetezca."
+  "reminderBody3": "Elige tus categorías y empieza una ronda cuando te apetezca.",
+  "otherGameLabel": "Nuestro nuevo juego",
+  "otherGameText": "Cambia las agujas para que cada tren llegue a la estación de su color. Gratis y sin conexión.",
+  "otherGamePlay": "Pruébalo"
 }

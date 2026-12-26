@@ -208,4 +208,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reminderBody3 =>
       'Choisissez vos catégories et lancez une partie quand vous voulez.';
+
+  @override
+  String get otherGameLabel => 'Notre nouveau jeu';
+
+  @override
+  String get otherGameText =>
+      'Actionne les aiguillages pour que chaque train rejoigne la gare de sa couleur. Gratuit et jouable hors ligne.';
+
+  @override
+  String get otherGamePlay => 'Essayer';
 }

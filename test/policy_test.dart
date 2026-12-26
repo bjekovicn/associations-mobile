@@ -15,6 +15,12 @@ void main() {
     expect(reminder.growthPercent, 140);
     expect(reminder.hour, 18);
     expect(reminder.enabled, isTrue);
+    expect(PolicyRepositoryImpl.buildOtherGameCardOn(defaults), isTrue);
+  });
+
+  test('the card of the other game is switched off with 0', () {
+    expect(PolicyRepositoryImpl.buildOtherGameCardOn((_) => 0), isFalse);
+    expect(PolicyRepositoryImpl.buildOtherGameCardOn((_) => 1), isTrue);
   });
 
   test('a console typo is clamped to the allowed range', () {

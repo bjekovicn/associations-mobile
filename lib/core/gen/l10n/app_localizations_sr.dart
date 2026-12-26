@@ -206,4 +206,14 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get reminderBody3 =>
       'Izaberi kategorije i pokreni rundu kad god poželiš.';
+
+  @override
+  String get otherGameLabel => 'Naša nova igra';
+
+  @override
+  String get otherGameText =>
+      'Prebacuj skretnice da svaki voz stigne na stanicu svoje boje. Besplatno, igra se i bez interneta.';
+
+  @override
+  String get otherGamePlay => 'Probaj';
 }

@@ -54,6 +54,9 @@ class _FakeAds implements AdsRepository {
 
 class _FakePolicy implements PolicyRepository {
   @override
+  bool get otherGameCardOn => throw UnimplementedError();
+
+  @override
   InterstitialPolicyEntity interstitial = const InterstitialPolicyEntity(
     firstAfterGames: 1,
     everyGames: 1,

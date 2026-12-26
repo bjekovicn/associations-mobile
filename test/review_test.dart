@@ -1,6 +1,6 @@
 import 'package:associations/app/feedback/domain/repositories/feedback_repository.dart';
 import 'package:associations/app/review/data/repositories/review_repository_impl.dart';
-import 'package:associations/app/review/data/sources/review_storage_service.dart';
+import 'package:associations/app/review/data/services/review_local_service.dart';
 import 'package:associations/app/review/domain/repositories/review_repository.dart';
 import 'package:associations/app/stats/domain/repositories/stats_repository.dart';
 import 'package:associations/core/config/app_behavior_config.dart';
@@ -18,7 +18,7 @@ class _FakeStats implements StatsRepository {
   Future<void> setGamesPlayed(int value) async => gamesPlayed = value;
 }
 
-class _FakeReviewStorage implements ReviewStorageService {
+class _FakeReviewStorage implements ReviewLocalService {
   @override
   bool gameReviewed = false;
 

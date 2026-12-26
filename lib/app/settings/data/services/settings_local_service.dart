@@ -1,0 +1,120 @@
+import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '/core/config/supported_languages.dart';
+
+/// The player's settings, kept in shared_preferences.
+@lazySingleton
+class SettingsLocalService {
+  static const String _languageKey = 'language';
+  static const String _showDescriptionKey = 'show_description';
+  static const String _languageManuallySelectedKey =
+      'language_manually_selected';
+  static const String _databaseSeededKey = 'database_seeded';
+  static const String _seededLanguageKey = 'seeded_language';
+
+  final SharedPreferences _prefs;
+
+  late bool _useTilt;
+  late bool _useSound;
+  late bool _showDescription;
+  late String _language;
+  late ValueNotifier<String> _languageNotifier;
+
+  SettingsLocalService(this._prefs);
+
+  Future<void> init() async {
+    if (!_prefs.containsKey('tilt')) {
+      await _prefs.setBool('tilt', false);
+    }
+
+    if (!_prefs.containsKey('sound')) {
+      await _prefs.setBool('sound', true);
+    }
+
+    if (!_prefs.containsKey(_showDescriptionKey)) {
+      await _prefs.setBool(_showDescriptionKey, true);
+    }
+
+    final hadStoredLanguage = _prefs.containsKey(_languageKey);
+    if (!hadStoredLanguage) {
+      await _prefs.setString(_languageKey, _getDefaultStoredLanguage());
+    }
+
+    if (!_prefs.containsKey(_languageManuallySelectedKey)) {
+      await _prefs.setBool(
+        _languageManuallySelectedKey,
+        _shouldLockLegacyLanguageSelection(hadStoredLanguage),
+      );
+    }
+
+    _useTilt = _prefs.getBool('tilt')!;
+    _useSound = _prefs.getBool('sound')!;
+    _showDescription = _prefs.getBool(_showDescriptionKey)!;
+    _language = _normalizeLanguage(_prefs.getString(_languageKey));
+    _languageNotifier = ValueNotifier<String>(_language);
+  }
+
+  bool get useTilt => _useTilt;
+  bool get useSound => _useSound;
+  bool get showDescription => _showDescription;
+  String get language => _language;
+  ValueNotifier<String> get languageNotifier => _languageNotifier;
+
+  Future<void> setTilt(bool value) async {
+    _useTilt = value;
+    await _prefs.setBool('tilt', value);
+  }
+
+  Future<void> setSound(bool value) async {
+    _useSound = value;
+    await _prefs.setBool('sound', value);
+  }
+
+  Future<void> setShowDescription(bool value) async {
+    _showDescription = value;
+    await _prefs.setBool(_showDescriptionKey, value);
+  }
+
+  Future<void> setLanguage(String value) async {
+    final normalizedLanguage = _normalizeLanguage(value);
+    _language = normalizedLanguage;
+    _languageNotifier.value = normalizedLanguage;
+    await _prefs.setString(_languageKey, normalizedLanguage);
+    await _prefs.setBool(_languageManuallySelectedKey, true);
+  }
+
+  String _getInitialLanguage() {
+    final deviceLanguage = PlatformDispatcher.instance.locales.isNotEmpty
+        ? PlatformDispatcher.instance.locales.first.languageCode
+        : PlatformDispatcher.instance.locale.languageCode;
+
+    return _normalizeLanguage(deviceLanguage);
+  }
+
+  String _normalizeLanguage(String? language) {
+    return SupportedLanguage.normalize(language);
+  }
+
+  String _getDefaultStoredLanguage() {
+    final seededLanguage = _prefs.getString(_seededLanguageKey);
+    if (seededLanguage != null) {
+      return _normalizeLanguage(seededLanguage);
+    }
+
+    final isLegacySeededInstall = _prefs.getBool(_databaseSeededKey) ?? false;
+    if (isLegacySeededInstall) {
+      return 'sr';
+    }
+
+    return _getInitialLanguage();
+  }
+
+  bool _shouldLockLegacyLanguageSelection(bool hadStoredLanguage) {
+    if (hadStoredLanguage) {
+      return _prefs.getBool(_languageManuallySelectedKey) ?? false;
+    }
+
+    return _prefs.getBool(_databaseSeededKey) ?? false;
+  }
+}
