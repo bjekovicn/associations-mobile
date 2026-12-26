@@ -60,5 +60,8 @@
   "reminderTitle2": "Up for a quick round?",
   "reminderBody2": "All you need is your phone and a few friends.",
   "reminderTitle3": "Associations is ready when you are",
-  "reminderBody3": "Pick your categories and start a round whenever you like."
+  "reminderBody3": "Pick your categories and start a round whenever you like.",
+  "otherGameLabel": "Our new game",
+  "otherGameText": "Switch the tracks and deliver your passengers.",
+  "otherGamePlay": "Play"
 }

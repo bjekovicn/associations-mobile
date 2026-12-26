@@ -208,4 +208,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reminderBody3 =>
       'Elige tus categorías y empieza una ronda cuando te apetezca.';
+
+  @override
+  String get otherGameLabel => 'Nuestro nuevo juego';
+
+  @override
+  String get otherGameText => 'Cambia las vías y lleva a los pasajeros.';
+
+  @override
+  String get otherGamePlay => 'Jugar';
 }

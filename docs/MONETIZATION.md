@@ -58,6 +58,20 @@ od još jedne reklame večeras.
 | `reminder_hour` | 18 | 10–21 |
 | `reminders_on` | 1 | 0–1 |
 
+### Kartica za Train Switcher
+
+- Na početnom ekranu, ispod dugmeta „Počni igru“, stoji kartica koja preporučuje našu
+  drugu igru i otvara je na Google Playu. Nije AdMob reklama i ništa ne košta.
+- Igrač je zatvara na ×, i tada se na tom telefonu više ne pojavljuje.
+- Za sve se gasi ključem `other_game_card_on` = 0 u Remote Configu (vrijedi od narednog
+  pokretanja igre).
+- Link nosi `referrer` (`utm_source=associations`), pa se u Play Consoleu Train Switchera
+  vidi koliko je instalacija došlo sa kartice.
+
+| Ključ | Podrazumijevano | Dozvoljeno |
+|---|---|---|
+| `other_game_card_on` | 1 | 0–1 |
+
 ### Mjerenje
 
 | Događaj | Kada | Parametri |
@@ -68,6 +82,9 @@ od još jedne reklame večeras.
 | `ad_paid` | prihod svakog prikaza | `format`, `place` (`game_end`), `value_micros`, … |
 | `app_open_source` | start ili dodir podsjetnika | `source`: icon, reminder |
 | `notification_permission` | odgovor na dozvolu | `granted` |
+| `other_game_shown` | kartica je na ekranu pri startu | |
+| `other_game_open` | dodir kartice, otvara se Play | |
+| `other_game_close` | igrač je zatvorio karticu | |
 
 Svojstvo korisnika `games_bucket`: `1-5`, `6-20`, `21-100`, `100+`.
 

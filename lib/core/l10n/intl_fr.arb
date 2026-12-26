@@ -60,5 +60,8 @@
   "reminderTitle2": "Une partie rapide ?",
   "reminderBody2": "Il vous suffit de votre téléphone et de quelques amis.",
   "reminderTitle3": "Associations est prêt quand vous l'êtes",
-  "reminderBody3": "Choisissez vos catégories et lancez une partie quand vous voulez."
+  "reminderBody3": "Choisissez vos catégories et lancez une partie quand vous voulez.",
+  "otherGameLabel": "Notre nouveau jeu",
+  "otherGameText": "Change de voie et transporte les passagers.",
+  "otherGamePlay": "Jouer"
 }

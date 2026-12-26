@@ -5,20 +5,21 @@ import 'package:material_ui/material_ui.dart';
 import '/core/config/app_behavior_config.dart';
 import '/core/extensions/extensions.dart';
 import '/core/gen/assets.gen.dart';
-import '/ui/home/state/home_bloc.dart';
-import '/ui/home/state/home_event.dart';
-import '/ui/home/state/home_state.dart';
+import '/ui/home/state/home/home_bloc.dart';
+import '/ui/home/state/home/home_event.dart';
+import '/ui/home/state/home/home_state.dart';
 import '/ui/home/widgets/category/categories_info.dart';
 import '/ui/home/widgets/category/category_grid_view.dart';
 import '/ui/home/widgets/game_setup/play_button.dart';
+import '/ui/home/widgets/other_game/other_game_section.dart';
 import '/ui/shared/navigation/app_navigation.dart';
 import '/ui/shared/navigation/app_route.dart';
 import '/ui/shared/state/settings/settings_cubit.dart';
-import '/ui/shared/widgets/common_button.dart';
-import '/ui/shared/widgets/overlays/common_bottom_sheet.dart';
-import '/ui/shared/widgets/status/common_error.dart';
-import '/ui/shared/widgets/status/common_loading.dart';
-import '/ui/shared/widgets/status/common_no_data.dart';
+import '/ui/common/common_button.dart';
+import '/ui/common/overlays/common_bottom_sheet.dart';
+import '/ui/common/status/common_error.dart';
+import '/ui/common/status/common_loading.dart';
+import '/ui/common/status/common_no_data.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -103,6 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     _startGame(selectedTime);
                   },
                 ),
+                const OtherGameSection(),
                 const SizedBox(height: 30),
                 CategoriesInfo(),
                 const SizedBox(height: 10),

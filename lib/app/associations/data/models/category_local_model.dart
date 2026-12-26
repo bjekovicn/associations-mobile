@@ -1,4 +1,5 @@
 import 'package:objectbox/objectbox.dart';
+import '/app/associations/domain/entities/category_entity.dart';
 
 @Entity()
 class CategoryLocalModel {
@@ -16,4 +17,12 @@ class CategoryLocalModel {
     required this.name,
     this.photo,
   });
+
+  CategoryEntity toEntity() {
+    return CategoryEntity(
+      id: businessId,
+      name: name,
+      photo: photo,
+    );
+  }
 }

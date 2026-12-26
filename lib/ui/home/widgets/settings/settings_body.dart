@@ -7,8 +7,8 @@ import '/ui/home/widgets/settings/settings_toggle_row.dart';
 import '/ui/shared/screens/data_loading_screen.dart';
 import '/ui/shared/state/reminder/reminder_cubit.dart';
 import '/ui/shared/state/settings/settings_cubit.dart';
-import '/ui/shared/widgets/common_button.dart';
-import '/ui/shared/widgets/inputs/common_dropdown.dart';
+import '/ui/common/common_button.dart';
+import '/ui/common/inputs/common_dropdown.dart';
 
 class SettingsBody extends StatefulWidget {
   const SettingsBody({super.key});
@@ -164,8 +164,8 @@ class _SettingsBodyState extends State<SettingsBody> {
                           ))
                       .toList(),
                   onChanged: _onLanguageChanged,
-                  type: DropdownType.primary,
-                  size: DropdownSize.small,
+                  type: CommonDropdownType.primary,
+                  size: CommonDropdownSize.small,
                 ),
                 const SizedBox(height: 70),
                 if (context.watch<SettingsCubit>().state.adPrivacy) ...[
@@ -175,7 +175,7 @@ class _SettingsBodyState extends State<SettingsBody> {
                       CommonButton(
                         onPressed: context.read<SettingsCubit>().showAdPrivacy,
                         text: context.l10n.adPrivacy,
-                        type: ButtonType.secondary,
+                        type: CommonButtonType.secondary,
                       ),
                     ],
                   ),

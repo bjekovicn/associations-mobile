@@ -2,10 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '/core/extensions/extensions.dart';
 import '/ui/shared/state/review/review_state.dart';
-import '/ui/shared/widgets/common_button.dart';
-import '/ui/shared/widgets/inputs/common_text_field.dart';
-import '/ui/shared/widgets/overlays/common_dialog.dart';
-import '/ui/shared/widgets/overlays/common_wrapper.dart';
+import '/ui/common/common_button.dart';
+import '/ui/common/inputs/common_text_field.dart';
+import '/ui/common/overlays/common_dialog.dart';
+import '/ui/common/overlays/common_wrapper.dart';
 
 class RateGameDialog extends StatefulWidget {
   const RateGameDialog({super.key});
@@ -96,7 +96,7 @@ class _RateGameDialogState extends State<RateGameDialog> {
               children: [
                 CommonButton(
                   text: context.l10n.cancelAction,
-                  type: ButtonType.secondary,
+                  type: CommonButtonType.secondary,
                   onPressed: context.nav.pop,
                 ),
                 CommonButton(

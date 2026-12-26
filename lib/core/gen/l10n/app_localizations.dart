@@ -470,6 +470,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick your categories and start a round whenever you like.'**
   String get reminderBody3;
+
+  /// No description provided for @otherGameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Our new game'**
+  String get otherGameLabel;
+
+  /// No description provided for @otherGameText.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch the tracks and deliver your passengers.'**
+  String get otherGameText;
+
+  /// No description provided for @otherGamePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get otherGamePlay;
 }
 
 class _AppLocalizationsDelegate

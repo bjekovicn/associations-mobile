@@ -60,5 +60,8 @@
   "reminderTitle2": "Jedna brza runda?",
   "reminderBody2": "Treba ti samo telefon i par prijatelja.",
   "reminderTitle3": "Asocijacije su spremne kad i ti",
-  "reminderBody3": "Izaberi kategorije i pokreni rundu kad god poželiš."
+  "reminderBody3": "Izaberi kategorije i pokreni rundu kad god poželiš.",
+  "otherGameLabel": "Naša nova igra",
+  "otherGameText": "Prebacuj skretnice i prevezi putnike.",
+  "otherGamePlay": "Igraj"
 }

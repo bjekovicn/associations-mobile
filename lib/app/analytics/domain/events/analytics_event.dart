@@ -62,6 +62,18 @@ class AnalyticsEvent {
       AnalyticsEvent(
           'notification_permission', {'granted': granted ? 1 : 0});
 
+  /// The card of our other game was on the home screen when the app opened.
+  factory AnalyticsEvent.otherGameShown() =>
+      const AnalyticsEvent('other_game_shown');
+
+  /// The player tapped the card, which opens Google Play.
+  factory AnalyticsEvent.otherGameOpen() =>
+      const AnalyticsEvent('other_game_open');
+
+  /// The player closed the card for good.
+  factory AnalyticsEvent.otherGameClose() =>
+      const AnalyticsEvent('other_game_close');
+
   /// User property value for the number of games played on this phone.
   static String gamesBucket(int games) {
     if (games <= 5) {
