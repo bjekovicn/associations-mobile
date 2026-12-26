@@ -134,6 +134,11 @@
                            "id":  30,
                            "name":  "Šminka",
                            "photo":  "assets/images/categories/sminka.png"
+                       },
+                       {
+                           "id":  31,
+                           "name":  "Pravo",
+                           "photo":  "assets/images/categories/pravo.png"
                        }
                    ],
     "associations":  [
@@ -69400,6 +69405,3006 @@
                              "name":  "Douglas",
                              "description":  null,
                              "categoryId":  30
+                         },
+                         {
+                             "id":  15222,
+                             "name":  "Ustav",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15223,
+                             "name":  "Parlament",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15224,
+                             "name":  "Skupština",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15225,
+                             "name":  "Vlada",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15226,
+                             "name":  "Predsednik",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15227,
+                             "name":  "Referendum",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15228,
+                             "name":  "Podjela vlasti",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15229,
+                             "name":  "Zakonodavna vlast",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15230,
+                             "name":  "Izvršna vlast",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15231,
+                             "name":  "Sudska vlast",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15232,
+                             "name":  "Ustavni sud",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15233,
+                             "name":  "Vladavina prava",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15234,
+                             "name":  "Pravna država",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15235,
+                             "name":  "Suverenitet",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15236,
+                             "name":  "Narodna inicijativa",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15237,
+                             "name":  "Imunitet",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15238,
+                             "name":  "Mandat",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15239,
+                             "name":  "Dekret",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15240,
+                             "name":  "Uredba",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15241,
+                             "name":  "Amandman",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15242,
+                             "name":  "Povelja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15243,
+                             "name":  "Ljudska prava",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15244,
+                             "name":  "Sloboda govora",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15245,
+                             "name":  "Državljanstvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15246,
+                             "name":  "Azil",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15247,
+                             "name":  "Ekstradicija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15248,
+                             "name":  "Federacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15249,
+                             "name":  "Konfederacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15250,
+                             "name":  "Decentralizacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15251,
+                             "name":  "Lokalna samouprava",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15252,
+                             "name":  "Abolicija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15253,
+                             "name":  "Abrogacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15254,
+                             "name":  "Konsenzus",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15255,
+                             "name":  "Kvorum",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15256,
+                             "name":  "Opstrukcija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15257,
+                             "name":  "Krivično delo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15258,
+                             "name":  "Prekršaj",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15259,
+                             "name":  "Privredni prestup",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15260,
+                             "name":  "Optužnica",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15261,
+                             "name":  "Presuda",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15262,
+                             "name":  "Oslobađajuća presuda",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15263,
+                             "name":  "Osuđujuća presuda",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15264,
+                             "name":  "Pritvor",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15265,
+                             "name":  "Kaucija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15266,
+                             "name":  "Zatvor",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15267,
+                             "name":  "Uslovna osuda",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15268,
+                             "name":  "Amnestija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15269,
+                             "name":  "Pomilovanje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15270,
+                             "name":  "Zastarelost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15271,
+                             "name":  "Nužna odbrana",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15272,
+                             "name":  "Krajnja nužda",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15273,
+                             "name":  "Uračunljivost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15274,
+                             "name":  "Neuračunljivost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15275,
+                             "name":  "Smanjena uračunljivost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15276,
+                             "name":  "Umorstvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15277,
+                             "name":  "Ubistvo iz nehata",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15278,
+                             "name":  "Razbojništvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15279,
+                             "name":  "Krađa",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15280,
+                             "name":  "Utaja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15281,
+                             "name":  "Prevara",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15282,
+                             "name":  "Iznuda",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15283,
+                             "name":  "Ucena",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15284,
+                             "name":  "Mito",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15285,
+                             "name":  "Korupcija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15286,
+                             "name":  "Pranje novca",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15287,
+                             "name":  "Falsifikat",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15288,
+                             "name":  "Saučesništvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15289,
+                             "name":  "Podstrekivanje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15290,
+                             "name":  "Pomaganje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15291,
+                             "name":  "Prikrivanje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15292,
+                             "name":  "Recidivizam",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15293,
+                             "name":  "Povratnik",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15294,
+                             "name":  "Alibi",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15295,
+                             "name":  "Uviđaj",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15296,
+                             "name":  "Balistika",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15297,
+                             "name":  "DNK analiza",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15298,
+                             "name":  "Otisak prsta",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15299,
+                             "name":  "Poligraf",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15300,
+                             "name":  "Kriminologija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15301,
+                             "name":  "Penologija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15302,
+                             "name":  "Ugovor",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15303,
+                             "name":  "Ponuda",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15304,
+                             "name":  "Prihvatanje ponude",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15305,
+                             "name":  "Kapara",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15306,
+                             "name":  "Avans",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15307,
+                             "name":  "Naknada štete",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15308,
+                             "name":  "Materijalna šteta",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15309,
+                             "name":  "Nematerijalna šteta",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15310,
+                             "name":  "Dug",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15311,
+                             "name":  "Potraživanje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15312,
+                             "name":  "Poverilac",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15313,
+                             "name":  "Dužnik",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15314,
+                             "name":  "Jemstvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15315,
+                             "name":  "Hipoteka",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15316,
+                             "name":  "Zaloga",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15317,
+                             "name":  "Svojina",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15318,
+                             "name":  "Susvojina",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15319,
+                             "name":  "Državina",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15320,
+                             "name":  "Službenost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15321,
+                             "name":  "Održaj",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15322,
+                             "name":  "Zakup",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15323,
+                             "name":  "Podzakup",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15324,
+                             "name":  "Pozajmica",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15325,
+                             "name":  "Poklon",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15326,
+                             "name":  "Kupoprodaja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15327,
+                             "name":  "Zamena",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15328,
+                             "name":  "Ugovor o delu",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15329,
+                             "name":  "Punomoćje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15330,
+                             "name":  "Zastupanje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15331,
+                             "name":  "Negotiorum gestio",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15332,
+                             "name":  "Sticanje bez osnova",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15333,
+                             "name":  "Cesija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15334,
+                             "name":  "Preuzimanje duga",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15335,
+                             "name":  "Kompenzacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15336,
+                             "name":  "Novacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15337,
+                             "name":  "Oprost duga",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15338,
+                             "name":  "Raskid ugovora",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15339,
+                             "name":  "Poništaj ugovora",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15340,
+                             "name":  "Rušljivost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15341,
+                             "name":  "Ništavost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15342,
+                             "name":  "Zatezna kamata",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15343,
+                             "name":  "Ugovorna kazna",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15344,
+                             "name":  "Viša sila",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15345,
+                             "name":  "Rizik",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15346,
+                             "name":  "Evikcija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15347,
+                             "name":  "Skrivena mana",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15348,
+                             "name":  "Pravni posao",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15349,
+                             "name":  "Izjava volje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15350,
+                             "name":  "Zabluda",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15351,
+                             "name":  "Prinuda",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15352,
+                             "name":  "Brak",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15353,
+                             "name":  "Vanbračna zajednica",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15354,
+                             "name":  "Razvod braka",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15355,
+                             "name":  "Alimentacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15356,
+                             "name":  "Starateljstvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15357,
+                             "name":  "Usvojenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15358,
+                             "name":  "Bračni ugovor",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15359,
+                             "name":  "Posebna imovina",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15360,
+                             "name":  "Zajednička imovina",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15361,
+                             "name":  "Očinstvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15362,
+                             "name":  "Materinstvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15363,
+                             "name":  "Ostavina",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15364,
+                             "name":  "Ostavilac",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15365,
+                             "name":  "Naslednik",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15366,
+                             "name":  "Testament",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15367,
+                             "name":  "Olografski testament",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15368,
+                             "name":  "Sudski testament",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15369,
+                             "name":  "Nužni deo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15370,
+                             "name":  "Isključenje iz nasleđa",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15371,
+                             "name":  "Nedostojnost za nasleđivanje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15372,
+                             "name":  "Ostavinska rasprava",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15373,
+                             "name":  "Legat",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15374,
+                             "name":  "Ustupanje naslednog dela",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15375,
+                             "name":  "Odricanje od nasleđa",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15376,
+                             "name":  "Emancipacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15377,
+                             "name":  "Sudija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15378,
+                             "name":  "Porotnik",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15379,
+                             "name":  "Javni tužilac",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15380,
+                             "name":  "Advokat",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15381,
+                             "name":  "Advokatska komora",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15382,
+                             "name":  "Notar",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15383,
+                             "name":  "Javni izvršitelj",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15384,
+                             "name":  "Sudski veštak",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15385,
+                             "name":  "Zapisničar",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15386,
+                             "name":  "Sudska straža",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15387,
+                             "name":  "Ročište",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15388,
+                             "name":  "Glavni pretres",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15389,
+                             "name":  "Tužba",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15390,
+                             "name":  "Protivtužba",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15391,
+                             "name":  "Odgovor na tužbu",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15392,
+                             "name":  "Žalba",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15393,
+                             "name":  "Revizija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15394,
+                             "name":  "Pravosnažnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15395,
+                             "name":  "Izvršnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15396,
+                             "name":  "Nadležnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15397,
+                             "name":  "Stvarna nadležnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15398,
+                             "name":  "Mesna nadležnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15399,
+                             "name":  "Izuzeće",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15400,
+                             "name":  "Svedok",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15401,
+                             "name":  "Zaštićeni svedok",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15402,
+                             "name":  "Dokaz",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15403,
+                             "name":  "Indikativni dokaz",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15404,
+                             "name":  "Završna reč",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15405,
+                             "name":  "Saslušanje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15406,
+                             "name":  "Zapisnik",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15407,
+                             "name":  "Rešenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15408,
+                             "name":  "Zaključak",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15409,
+                             "name":  "Troškovi postupka",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15410,
+                             "name":  "Besplatna pravna pomoć",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15411,
+                             "name":  "Medijacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15412,
+                             "name":  "Arbitraža",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15413,
+                             "name":  "Nagodba",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15414,
+                             "name":  "Poravnanje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15415,
+                             "name":  "Vraćanje u pređašnje stanje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15416,
+                             "name":  "Prekid postupka",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15417,
+                             "name":  "Privredno društvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15418,
+                             "name":  "Akcionarsko društvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15419,
+                             "name":  "Društvo sa ograničenom odgovornošću",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15420,
+                             "name":  "Statut",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15421,
+                             "name":  "Stečaj",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15422,
+                             "name":  "Likvidacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15423,
+                             "name":  "Reorganizacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15424,
+                             "name":  "Stečajni upravnik",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15425,
+                             "name":  "Monopol",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15426,
+                             "name":  "Nelojalna konkurencija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15427,
+                             "name":  "Patent",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15428,
+                             "name":  "Žig",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15429,
+                             "name":  "Autorsko pravo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15430,
+                             "name":  "Srodna prava",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15431,
+                             "name":  "Licenca",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15432,
+                             "name":  "Franšiza",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15433,
+                             "name":  "Hartija od vrijednosti",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15434,
+                             "name":  "Menica",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15435,
+                             "name":  "Ček",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15436,
+                             "name":  "Konosman",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15437,
+                             "name":  "Ugovor o radu",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15438,
+                             "name":  "Kolektivni ugovor",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15439,
+                             "name":  "Probni rad",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15440,
+                             "name":  "Otpremnina",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15441,
+                             "name":  "Mobing",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15442,
+                             "name":  "Štrajk",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15443,
+                             "name":  "Sindikat",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15444,
+                             "name":  "Upravni akt",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15445,
+                             "name":  "Upravni postupak",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15446,
+                             "name":  "Upravni spor",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15447,
+                             "name":  "Inspekcija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15448,
+                             "name":  "Koncesija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15449,
+                             "name":  "Javna nabavka",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15450,
+                             "name":  "Eksproprijacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15451,
+                             "name":  "Poreska uprava",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15452,
+                             "name":  "Akciza",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15453,
+                             "name":  "Carina",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15454,
+                             "name":  "Devizni prekršaj",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15455,
+                             "name":  "Subvencija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15456,
+                             "name":  "Registar",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15457,
+                             "name":  "Međunarodni ugovor",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15458,
+                             "name":  "Ratifikacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15459,
+                             "name":  "Konvencija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15460,
+                             "name":  "Rezolucija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15461,
+                             "name":  "Sankcije",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15462,
+                             "name":  "Embargo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15463,
+                             "name":  "Diplomatski imunitet",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15464,
+                             "name":  "Persona non grata",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15465,
+                             "name":  "Ratni zločin",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15466,
+                             "name":  "Genocid",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15467,
+                             "name":  "Zločin protiv čovečnosti",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15468,
+                             "name":  "Ženevske konvencije",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15469,
+                             "name":  "Međunarodni sud pravde",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15470,
+                             "name":  "Evropski sud za ljudska prava",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15471,
+                             "name":  "Acquis communautaire",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15472,
+                             "name":  "Direktiva",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15473,
+                             "name":  "Uredba EU",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15474,
+                             "name":  "Subsidijarnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15475,
+                             "name":  "Proporcionalnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15476,
+                             "name":  "Princip reciprociteta",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15477,
+                             "name":  "Ius cogens",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15478,
+                             "name":  "Protektorat",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15479,
+                             "name":  "Kondominijum",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15480,
+                             "name":  "Teritorijalne vode",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15481,
+                             "name":  "Zračni prostor",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15482,
+                             "name":  "Pravna norma",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15483,
+                             "name":  "Hipoteza",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15484,
+                             "name":  "Dispozicija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15485,
+                             "name":  "Sankcija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15486,
+                             "name":  "Pravni sistem",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15487,
+                             "name":  "Pravni poredak",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15488,
+                             "name":  "Pravna praznina",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15489,
+                             "name":  "Analogija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15490,
+                             "name":  "Tumačenje prava",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15491,
+                             "name":  "Jezičko tumačenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15492,
+                             "name":  "Sistemsko tumačenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15493,
+                             "name":  "Istorijsko tumačenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15494,
+                             "name":  "Ciljno tumačenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15495,
+                             "name":  "Kolizija normi",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15496,
+                             "name":  "Lex specialis",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15497,
+                             "name":  "Lex posterior",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15498,
+                             "name":  "Lex superior",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15499,
+                             "name":  "Ignorantia iuris nocet",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15500,
+                             "name":  "Pacta sunt servanda",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15501,
+                             "name":  "Nulla poena sine lege",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15502,
+                             "name":  "Nullum crimen sine lege",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15503,
+                             "name":  "Ne bis in idem",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15504,
+                             "name":  "In dubio pro reo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15505,
+                             "name":  "Audiatur et altera pars",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15506,
+                             "name":  "Res iudicata",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15507,
+                             "name":  "Bona fides",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15508,
+                             "name":  "Culpa in contrahendo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15509,
+                             "name":  "Nemo plus iuris",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15510,
+                             "name":  "Dura lex, sed lex",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15511,
+                             "name":  "Ius sanguinis",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15512,
+                             "name":  "Ius soli",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15513,
+                             "name":  "Ius naturale",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15514,
+                             "name":  "Common law",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15515,
+                             "name":  "Civil law",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15516,
+                             "name":  "Precedent",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15517,
+                             "name":  "Kodifikacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15518,
+                             "name":  "Vacatio legis",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15519,
+                             "name":  "Promulgacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15520,
+                             "name":  "Objavljivanje zakona",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15521,
+                             "name":  "Pravna sigurnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15522,
+                             "name":  "Pravna sposobnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15523,
+                             "name":  "Poslovna sposobnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15524,
+                             "name":  "Deliktna sposobnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15525,
+                             "name":  "Pravni subjekt",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15526,
+                             "name":  "Fizičko lice",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15527,
+                             "name":  "Pravno lice",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15528,
+                             "name":  "Prebivalište",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15529,
+                             "name":  "Boravište",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15530,
+                             "name":  "Matična knjiga",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15531,
+                             "name":  "Izvod iz matične knjige",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15532,
+                             "name":  "Proglašenje nestalog lica za umrlo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15533,
+                             "name":  "Čast i ugled",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15534,
+                             "name":  "Pravo na privatnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15535,
+                             "name":  "Lični podaci",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15536,
+                             "name":  "GDPR",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15537,
+                             "name":  "Zaštita uzbunjivača",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15538,
+                             "name":  "Slobodan pristup informacijama",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15539,
+                             "name":  "Javni interes",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15540,
+                             "name":  "Opšti akt",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15541,
+                             "name":  "Pojedinačni akt",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15542,
+                             "name":  "Zakon",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15543,
+                             "name":  "Organski zakon",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15544,
+                             "name":  "Podzakonski akt",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15545,
+                             "name":  "Pravilnik",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15546,
+                             "name":  "Naredba",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15547,
+                             "name":  "Uputstvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15548,
+                             "name":  "Statutarni akt",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15549,
+                             "name":  "Nacrt zakona",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15550,
+                             "name":  "Predlog zakona",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15551,
+                             "name":  "Javna rasprava",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15552,
+                             "name":  "Stupanje na snagu",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15553,
+                             "name":  "Retroaktivnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15554,
+                             "name":  "Pravna fikcija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15555,
+                             "name":  "Pretpostavka nevinosti",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15556,
+                             "name":  "Oboriva pretpostavka",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15557,
+                             "name":  "Neoboriva pretpostavka",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15558,
+                             "name":  "Teret dokazivanja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15559,
+                             "name":  "Uviđajni sudija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15560,
+                             "name":  "Istraga",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15561,
+                             "name":  "Prethodni postupak",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15562,
+                             "name":  "Pretkrivični postupak",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15563,
+                             "name":  "Sporazum o priznanju krivice",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15564,
+                             "name":  "Odloženo gonjenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15565,
+                             "name":  "Privatna tužba",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15566,
+                             "name":  "Sporedni tužilac",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15567,
+                             "name":  "Oštećeni",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15568,
+                             "name":  "Imovinskopravni zahtev",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15569,
+                             "name":  "Samopomoć",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15570,
+                             "name":  "Kleveta",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15571,
+                             "name":  "Uvreda",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15572,
+                             "name":  "Iznošenje ličnih prilika",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15573,
+                             "name":  "Povreda tajnosti pisma",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15574,
+                             "name":  "Neovlašćeno prisluškivanje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15575,
+                             "name":  "Zloupotreba položaja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15576,
+                             "name":  "Nesavestan rad u službi",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15577,
+                             "name":  "Trgovina uticajem",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15578,
+                             "name":  "Protivzakonit uticaj",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15579,
+                             "name":  "Neprijavljivanje krivičnog dela",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15580,
+                             "name":  "Pomoć učiniocu posle izvršenog dela",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15581,
+                             "name":  "Razbojnička krađa",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15582,
+                             "name":  "Teška krađa",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15583,
+                             "name":  "Šumska krađa",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15584,
+                             "name":  "Poljska krađa",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15585,
+                             "name":  "Utaja poreza",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15586,
+                             "name":  "Krijumčarenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15587,
+                             "name":  "Nedozvoljena trgovina",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15588,
+                             "name":  "Paljevina",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15589,
+                             "name":  "Izazivanje opšte opasnosti",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15590,
+                             "name":  "Ugrožavanje javnog saobraćaja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15591,
+                             "name":  "Nepružanje pomoći",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15592,
+                             "name":  "Napuštanje nemoćnog lica",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15593,
+                             "name":  "Prinuda na obljubu",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15594,
+                             "name":  "Trgovina ljudima",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15595,
+                             "name":  "Otmica",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15596,
+                             "name":  "Protivpravno lišenje slobode",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15597,
+                             "name":  "Mučenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15598,
+                             "name":  "Zlostavljanje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15599,
+                             "name":  "Nasilje u porodici",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15600,
+                             "name":  "Zabrana prilaska",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15601,
+                             "name":  "Sigurna kuća",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15602,
+                             "name":  "Maloletnički zatvor",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15603,
+                             "name":  "Vaspitna mjera",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15604,
+                             "name":  "Ukor suda",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15605,
+                             "name":  "Pojačani nadzor",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15606,
+                             "name":  "Zavodska mjera",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15607,
+                             "name":  "Obavezno lečenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15608,
+                             "name":  "Oduzimanje imovinske koristi",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15609,
+                             "name":  "Prošireno oduzimanje imovine",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15610,
+                             "name":  "Zabrana vršenja poziva",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15611,
+                             "name":  "Rehabilitacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15612,
+                             "name":  "Brisanje osude",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15613,
+                             "name":  "Kaznena evidencija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15614,
+                             "name":  "Poternica",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15615,
+                             "name":  "Difuzna poternica",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15616,
+                             "name":  "Europol",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15617,
+                             "name":  "Interpol",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15618,
+                             "name":  "Zaštita svedoka",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15619,
+                             "name":  "Pokajnik",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15620,
+                             "name":  "Prikriveni islednik",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15621,
+                             "name":  "Simulovani otkup",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15622,
+                             "name":  "Kontrolisana isporuka",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15623,
+                             "name":  "Forenzika",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15624,
+                             "name":  "Grafologija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15625,
+                             "name":  "Toksikologija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15626,
+                             "name":  "Trasologija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15627,
+                             "name":  "Daktiloskopija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15628,
+                             "name":  "Obdukcija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15629,
+                             "name":  "Ekshumacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15630,
+                             "name":  "Rekonstrukcija događaja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15631,
+                             "name":  "Kriminalni profil",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15632,
+                             "name":  "Parnični postupak",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15633,
+                             "name":  "Vanparnični postupak",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15634,
+                             "name":  "Izvršni postupak",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15635,
+                             "name":  "Litigacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15636,
+                             "name":  "Stranka",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15637,
+                             "name":  "Umešač",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15638,
+                             "name":  "Suparničarstvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15639,
+                             "name":  "Preinaka tužbe",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15640,
+                             "name":  "Povlačenje tužbe",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15641,
+                             "name":  "Odricanje od tužbenog zahteva",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15642,
+                             "name":  "Presuda na osnovu priznanja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15643,
+                             "name":  "Presuda zbog propuštanja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15644,
+                             "name":  "Dopunska presuda",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15645,
+                             "name":  "Ispravka presude",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15646,
+                             "name":  "Obrazloženje presude",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15647,
+                             "name":  "Izreka presude",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15648,
+                             "name":  "Dostavljanje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15649,
+                             "name":  "Fikcija dostavljanja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15650,
+                             "name":  "Rok",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15651,
+                             "name":  "Prekluzivni rok",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15652,
+                             "name":  "Instruktivni rok",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15653,
+                             "name":  "Zastarni rok",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15654,
+                             "name":  "Prekid zastarevanja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15655,
+                             "name":  "Zastoj zastarevanja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15656,
+                             "name":  "Sudska taksa",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15657,
+                             "name":  "Oslobođenje od takse",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15658,
+                             "name":  "Izvršna isprava",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15659,
+                             "name":  "Verodostojna isprava",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15660,
+                             "name":  "Popis imovine",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15661,
+                             "name":  "Procena imovine",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15662,
+                             "name":  "Javna prodaja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15663,
+                             "name":  "Zaplena plate",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15664,
+                             "name":  "Administrativna zabrana",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15665,
+                             "name":  "Iseljenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15666,
+                             "name":  "Deložacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15667,
+                             "name":  "Zemljišna knjiga",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15668,
+                             "name":  "Katastar",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15669,
+                             "name":  "Posedovni list",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15670,
+                             "name":  "Zabeležba",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15671,
+                             "name":  "Predbeležba",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15672,
+                             "name":  "Uknjižba",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15673,
+                             "name":  "Brisovna tužba",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15674,
+                             "name":  "Etažna svojina",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15675,
+                             "name":  "Zajednički delovi zgrade",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15676,
+                             "name":  "Kućni red",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15677,
+                             "name":  "Pravo građenja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15678,
+                             "name":  "Stvarni teret",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15679,
+                             "name":  "Ručna zaloga",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15680,
+                             "name":  "Registrovana zaloga",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15681,
+                             "name":  "Fiducija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15682,
+                             "name":  "Cesionar",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15683,
+                             "name":  "Cedent",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15684,
+                             "name":  "Cesus",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15685,
+                             "name":  "Asignacija",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15686,
+                             "name":  "Akcesornost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15687,
+                             "name":  "Solidarnost",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15688,
+                             "name":  "Podeljena obaveza",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15689,
+                             "name":  "Nedeljiva obaveza",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15690,
+                             "name":  "Alternativna obaveza",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15691,
+                             "name":  "Fakultativna obaveza",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15692,
+                             "name":  "Docnja dužnika",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15693,
+                             "name":  "Docnja poverioca",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15694,
+                             "name":  "Nemogućnost ispunjenja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15695,
+                             "name":  "Izmena ugovora zbog promenjenih okolnosti",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15696,
+                             "name":  "Prekomjerno oštećenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15697,
+                             "name":  "Zelenaški ugovor",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15698,
+                             "name":  "Adhezioni ugovor",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15699,
+                             "name":  "Opšti uslovi poslovanja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15700,
+                             "name":  "Kapacitet ugovaranja",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15701,
+                             "name":  "Kvalifikovani potpis",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15702,
+                             "name":  "Elektronski pečat",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15703,
+                             "name":  "Službena tajna",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15704,
+                             "name":  "Poslovna tajna",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15705,
+                             "name":  "Advokatska tajna",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15706,
+                             "name":  "Lekarska tajna",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15707,
+                             "name":  "Ispovedna tajna",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15708,
+                             "name":  "Bankarska tajna",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15709,
+                             "name":  "Pravo na šutnju",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15710,
+                             "name":  "Samokrivljenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15711,
+                             "name":  "Pravni lek",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15712,
+                             "name":  "Redovni pravni lek",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15713,
+                             "name":  "Vanredni pravni lek",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15714,
+                             "name":  "Suspenzivno dejstvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15715,
+                             "name":  "Devolutivno dejstvo",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15716,
+                             "name":  "Ponavljanje postupka",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15717,
+                             "name":  "Zahtev za zaštitu zakonitosti",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15718,
+                             "name":  "Ustavna žalba",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15719,
+                             "name":  "Pravo na pravično suđenje",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15720,
+                             "name":  "Suđenje u razumnom roku",
+                             "description":  null,
+                             "categoryId":  31
+                         },
+                         {
+                             "id":  15721,
+                             "name":  "Nepristrasnost suda",
+                             "description":  null,
+                             "categoryId":  31
                          }
                      ]
 }

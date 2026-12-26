@@ -33,6 +33,16 @@ void main() {
         }
       });
 
+      test('every category photo exists', () {
+        for (final category in data['categories'] as List) {
+          expect(
+            File(category['photo'] as String).existsSync(),
+            isTrue,
+            reason: category['name'] as String,
+          );
+        }
+      });
+
       test('association names are not blank', () {
         for (final association in data['associations'] as List) {
           expect((association['name'] as String).trim(), isNotEmpty);
@@ -82,6 +92,21 @@ void main() {
       }
     });
   }
+
+  test('serbian law category has 500 unique associations', () {
+    final data = json.decode(
+      File(SupportedLanguage.sr.seedAssetPath).readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final law = (data['categories'] as List)
+        .singleWhere((category) => category['name'] == 'Pravo');
+    final names = (data['associations'] as List)
+        .where((a) => a['categoryId'] == law['id'])
+        .map((a) => (a['name'] as String).toLowerCase())
+        .toList();
+
+    expect(names, hasLength(500));
+    expect(names.toSet(), hasLength(500));
+  });
 
   test('serbian reported corrections are applied', () {
     final data = json.decode(
