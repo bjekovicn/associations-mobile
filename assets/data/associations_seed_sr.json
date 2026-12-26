@@ -70865,24 +70865,6 @@
                              "categoryId":  31
                          },
                          {
-                             "id":  15465,
-                             "name":  "Ratni zločin",
-                             "description":  null,
-                             "categoryId":  31
-                         },
-                         {
-                             "id":  15466,
-                             "name":  "Genocid",
-                             "description":  null,
-                             "categoryId":  31
-                         },
-                         {
-                             "id":  15467,
-                             "name":  "Zločin protiv čovečnosti",
-                             "description":  null,
-                             "categoryId":  31
-                         },
-                         {
                              "id":  15468,
                              "name":  "Ženevske konvencije",
                              "description":  null,
@@ -71633,18 +71615,6 @@
                              "categoryId":  31
                          },
                          {
-                             "id":  15593,
-                             "name":  "Prinuda na obljubu",
-                             "description":  null,
-                             "categoryId":  31
-                         },
-                         {
-                             "id":  15594,
-                             "name":  "Trgovina ljudima",
-                             "description":  null,
-                             "categoryId":  31
-                         },
-                         {
                              "id":  15595,
                              "name":  "Otmica",
                              "description":  null,
@@ -71657,32 +71627,8 @@
                              "categoryId":  31
                          },
                          {
-                             "id":  15597,
-                             "name":  "Mučenje",
-                             "description":  null,
-                             "categoryId":  31
-                         },
-                         {
-                             "id":  15598,
-                             "name":  "Zlostavljanje",
-                             "description":  null,
-                             "categoryId":  31
-                         },
-                         {
-                             "id":  15599,
-                             "name":  "Nasilje u porodici",
-                             "description":  null,
-                             "categoryId":  31
-                         },
-                         {
                              "id":  15600,
                              "name":  "Zabrana prilaska",
-                             "description":  null,
-                             "categoryId":  31
-                         },
-                         {
-                             "id":  15601,
-                             "name":  "Sigurna kuća",
                              "description":  null,
                              "categoryId":  31
                          },

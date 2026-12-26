@@ -93,7 +93,7 @@ void main() {
     });
   }
 
-  test('serbian law category has 500 unique associations', () {
+  test('serbian law category has 491 unique associations', () {
     final data = json.decode(
       File(SupportedLanguage.sr.seedAssetPath).readAsStringSync(),
     ) as Map<String, dynamic>;
@@ -104,8 +104,8 @@ void main() {
         .map((a) => (a['name'] as String).toLowerCase())
         .toList();
 
-    expect(names, hasLength(500));
-    expect(names.toSet(), hasLength(500));
+    expect(names, hasLength(491));
+    expect(names.toSet(), hasLength(491));
   });
 
   test('serbian reported corrections are applied', () {
