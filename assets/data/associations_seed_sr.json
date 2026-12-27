@@ -8,7 +8,8 @@
                        {
                            "id":  2,
                            "name":  "Domaće serije i filmovi",
-                           "photo":  "assets/images/categories/domaci_filmovi_i_serije.png"
+                           "photo":  "assets/images/categories/domaci_filmovi_i_serije.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  5,
@@ -28,7 +29,8 @@
                        {
                            "id":  8,
                            "name":  "Hrana i piće",
-                           "photo":  "assets/images/categories/hrana.jpg"
+                           "photo":  "assets/images/categories/hrana.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  9,
@@ -44,13 +46,13 @@
                        {
                            "id":  11,
                            "name":  "Biljke",
-                           "photo":  "assets/images/categories/biljke.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/biljke.jpg"
                        },
                        {
                            "id":  12,
                            "name":  "Životinje",
-                           "photo":  "assets/images/categories/zivotinje.jpg"
+                           "photo":  "assets/images/categories/zivotinje.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  14,
@@ -66,7 +68,8 @@
                        {
                            "id":  16,
                            "name":  "Košarka",
-                           "photo":  "assets/images/categories/kosarka.png"
+                           "photo":  "assets/images/categories/kosarka.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  17,
@@ -77,8 +80,7 @@
                        {
                            "id":  18,
                            "name":  "Medicina i farmacija",
-                           "photo":  "assets/images/categories/farmacija.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/farmacija.png"
                        },
                        {
                            "id":  19,
@@ -88,13 +90,13 @@
                        {
                            "id":  20,
                            "name":  "Zanimanja",
-                           "photo":  "assets/images/categories/zanimanja.png"
+                           "photo":  "assets/images/categories/zanimanja.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  21,
                            "name":  "Književnost",
-                           "photo":  "assets/images/categories/knjizevnost.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/knjizevnost.jpg"
                        },
                        {
                            "id":  22,
@@ -122,8 +124,7 @@
                        {
                            "id":  27,
                            "name":  "Moto sport",
-                           "photo":  "assets/images/categories/moto.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/moto.png"
                        },
                        {
                            "id":  28,
@@ -134,13 +135,13 @@
                        {
                            "id":  29,
                            "name":  "Znamenitosti",
-                           "photo":  "assets/images/categories/gradjevine.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/gradjevine.png"
                        },
                        {
                            "id":  3,
                            "name":  "Domaći glumci i glumice",
-                           "photo":  "assets/images/categories/domaci_glumci_i_glumice.png"
+                           "photo":  "assets/images/categories/domaci_glumci_i_glumice.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  30,
@@ -151,8 +152,7 @@
                        {
                            "id":  31,
                            "name":  "Pravo",
-                           "photo":  "assets/images/categories/pravo.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/pravo.png"
                        }
                    ],
     "associations":  [

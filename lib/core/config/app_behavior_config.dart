@@ -24,7 +24,7 @@ class AppBehaviorConfig {
   static const int gamesBeforeAd = 1;
 
   /// After that, an interstitial every this many games.
-  static const int gamesBetweenAds = 1;
+  static const int gamesBetweenAds = 2;
 
   /// At least this long between two interstitials.
   static const Duration adMinGap = Duration(seconds: 120);

@@ -2,14 +2,14 @@ import 'package:associations/app/policy/data/repositories/policy_repository_impl
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('defaults: ad after every game but the first, reminders at 3 days', () {
+  test('defaults: ad after every second game, reminders at 3 days', () {
     int defaults(String key) => PolicyRepositoryImpl.params[key]!.$1;
 
     final inter = PolicyRepositoryImpl.buildInterstitial(defaults);
     final reminder = PolicyRepositoryImpl.buildReminder(defaults);
 
     expect(inter.firstAfterGames, 1);
-    expect(inter.everyGames, 1);
+    expect(inter.everyGames, 2);
     expect(inter.minGap, const Duration(seconds: 120));
     expect(reminder.firstAfterDays, 3);
     expect(reminder.growthPercent, 140);
