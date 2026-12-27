@@ -213,9 +213,36 @@ class AppLocalizationsEs extends AppLocalizations {
   String get otherGameLabel => 'Nuestro nuevo juego';
 
   @override
-  String get otherGameText =>
-      'Cambia las agujas para que cada tren llegue a la estación de su color. Gratis y sin conexión.';
+  String get otherGamePlay => 'Pruébalo';
 
   @override
-  String get otherGamePlay => 'Pruébalo';
+  String get locked => 'Bloqueada';
+
+  @override
+  String openUntil(Object time) {
+    return 'hasta las $time';
+  }
+
+  @override
+  String lockedCategoriesInfo(Object hours) {
+    return 'Mira un anuncio para desbloquear una categoría durante $hours horas.';
+  }
+
+  @override
+  String unlockText(Object hours) {
+    return 'Mira un anuncio hasta el final y esta categoría quedará desbloqueada durante $hours horas.';
+  }
+
+  @override
+  String unlockButton(Object hours) {
+    return 'Desbloquear $hours horas';
+  }
+
+  @override
+  String get unlockNoAd =>
+      'Ahora no hay ningún anuncio disponible. Comprueba tu conexión a internet e inténtalo de nuevo.';
+
+  @override
+  String get unlockClosedEarly =>
+      'El anuncio se cerró antes de terminar, así que la categoría sigue bloqueada.';
 }

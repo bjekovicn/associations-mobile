@@ -12,6 +12,7 @@ import '/app/associations/domain/repositories/associations_repository.dart';
 import '/app/settings/domain/repositories/settings_repository.dart';
 import '/app/sound/domain/repositories/sound_repository.dart';
 import '/app/stats/domain/repositories/stats_repository.dart';
+import '/app/unlocks/domain/logic/random_game_categories.dart';
 import '/ui/game/state/game_event.dart';
 import '/ui/game/state/game_state.dart';
 
@@ -25,6 +26,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   final ShowInterstitialAfterGame _showInterstitial;
   final AnalyticsRepository _analytics;
   final SoundRepository _sound;
+  final RandomGameCategories _randomCategories;
 
   final _temporaryAnswersCollector = AssociationAnswersCollector();
 
@@ -41,6 +43,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     this._showInterstitial,
     this._analytics,
     this._sound,
+    this._randomCategories,
   ) : super(InitialGameState()) {
     on<StartGameEvent>(_onStartGame);
     on<FetchAssociationsEvent>(_onFetchAssociations);
@@ -53,6 +56,10 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     );
   }
   final _associations = <AssociationEntity>[];
+
+  /// The categories of this game, set once so an unlock that ends during the
+  /// game does not change it.
+  List<int>? _gameCategories;
 
   Future<void> _onStartGame(
     StartGameEvent event,
@@ -80,8 +87,19 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     FetchAssociationsEvent event,
     Emitter<GameState> emit,
   ) async {
+    if (categoriesIdList.isEmpty && _gameCategories == null) {
+      // nothing chosen: every category except the locked ones
+      final open = await _randomCategories();
+      final failure = open.getLeft().toNullable();
+      if (failure != null) {
+        emit(GameErrorState(failure: failure));
+        return;
+      }
+      _gameCategories = open.getRight().toNullable();
+    }
+
     final result = await repository.getRandomAssociationsByCategories(
-      categoriesIdList,
+      _gameCategories ?? categoriesIdList,
       language: _settings.language,
     );
 

@@ -62,6 +62,12 @@
   "reminderTitle3": "Associazioni è pronto quando lo sei tu",
   "reminderBody3": "Scegli le categorie e inizia una partita quando vuoi.",
   "otherGameLabel": "Il nostro nuovo gioco",
-  "otherGameText": "Aziona gli scambi perché ogni treno arrivi alla stazione del suo colore. Gratis e si gioca anche offline.",
-  "otherGamePlay": "Provalo"
+  "otherGamePlay": "Provalo",
+  "locked": "Bloccata",
+  "openUntil": "fino alle {time}",
+  "lockedCategoriesInfo": "Guarda una pubblicità per sbloccare una categoria per {hours} ore.",
+  "unlockText": "Guarda una pubblicità fino alla fine e questa categoria sarà sbloccata per {hours} ore.",
+  "unlockButton": "Sblocca per {hours} ore",
+  "unlockNoAd": "Al momento non ci sono pubblicità disponibili. Controlla la connessione a internet e riprova.",
+  "unlockClosedEarly": "La pubblicità è stata chiusa troppo presto, quindi la categoria resta bloccata."
 }

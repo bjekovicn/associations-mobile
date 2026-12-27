@@ -23,7 +23,8 @@
     {
       "id": 5,
       "name": "Motores y Automoviles",
-      "photo": "assets/images/categories/automoto.png"
+      "photo": "assets/images/categories/automoto.png",
+      "needsUnlock": true
     },
     {
       "id": 6,
@@ -33,7 +34,8 @@
     {
       "id": 7,
       "name": "Plantas",
-      "photo": "assets/images/categories/biljke.jpg"
+      "photo": "assets/images/categories/biljke.jpg",
+      "needsUnlock": true
     },
     {
       "id": 8,
@@ -53,12 +55,14 @@
     {
       "id": 11,
       "name": "Tenis",
-      "photo": "assets/images/categories/tenis.png"
+      "photo": "assets/images/categories/tenis.png",
+      "needsUnlock": true
     },
     {
       "id": 12,
       "name": "Medicina y Farmacia",
-      "photo": "assets/images/categories/farmacija.png"
+      "photo": "assets/images/categories/farmacija.png",
+      "needsUnlock": true
     },
     {
       "id": 13,
@@ -68,12 +72,14 @@
     {
       "id": 14,
       "name": "Literatura",
-      "photo": "assets/images/categories/knjizevnost.jpg"
+      "photo": "assets/images/categories/knjizevnost.jpg",
+      "needsUnlock": true
     },
     {
       "id": 15,
       "name": "Artes Marciales",
-      "photo": "assets/images/categories/borilacki.png"
+      "photo": "assets/images/categories/borilacki.png",
+      "needsUnlock": true
     },
     {
       "id": 16,
@@ -83,17 +89,20 @@
     {
       "id": 17,
       "name": "Automovilismo",
-      "photo": "assets/images/categories/moto.png"
+      "photo": "assets/images/categories/moto.png",
+      "needsUnlock": true
     },
     {
       "id": 18,
       "name": "TI",
-      "photo": "assets/images/categories/it.png"
+      "photo": "assets/images/categories/it.png",
+      "needsUnlock": true
     },
     {
       "id": 19,
       "name": "Monumentos",
-      "photo": "assets/images/categories/gradjevine.png"
+      "photo": "assets/images/categories/gradjevine.png",
+      "needsUnlock": true
     }
   ],
   "associations": [

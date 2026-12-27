@@ -35,7 +35,7 @@ class ShowInterstitialAfterGame {
     );
     final due = schedule.isDue(
       _stats.gamesPlayed,
-      lastShownAt: _ads.lastInterstitialAt,
+      lastShownAt: _lastAdAt,
       now: now,
     );
     if (!due) {
@@ -43,6 +43,17 @@ class ShowInterstitialAfterGame {
     }
     final shown = await _ads.showInterstitialIfReady();
     _result(shown ? 'shown' : 'not_ready');
+  }
+
+  /// The last ad of any kind: an interstitial never comes right after a
+  /// rewarded ad.
+  DateTime? get _lastAdAt {
+    final interstitial = _ads.lastInterstitialAt;
+    final rewarded = _ads.lastRewardedAt;
+    if (interstitial == null || rewarded == null) {
+      return interstitial ?? rewarded;
+    }
+    return rewarded.isAfter(interstitial) ? rewarded : interstitial;
   }
 
   void _result(String result) {

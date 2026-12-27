@@ -52,6 +52,27 @@ class AnalyticsEvent {
   factory AnalyticsEvent.interResult(String result) =>
       AnalyticsEvent('inter_result', {'result': result});
 
+  /// A rewarded offer is on the screen. [ready]: its ad is already loaded.
+  factory AnalyticsEvent.rewardOffer({
+    required String place,
+    required bool ready,
+  }) =>
+      AnalyticsEvent('reward_offer', {'place': place, 'ready': ready ? 1 : 0});
+
+  /// The player accepted a rewarded offer.
+  factory AnalyticsEvent.rewardTap({
+    required String place,
+    required bool ready,
+  }) =>
+      AnalyticsEvent('reward_tap', {'place': place, 'ready': ready ? 1 : 0});
+
+  /// A rewarded ad was closed. [earned]: it was watched to the end.
+  factory AnalyticsEvent.rewardDone({
+    required String place,
+    required bool earned,
+  }) =>
+      AnalyticsEvent('reward_done', {'place': place, 'earned': earned ? 1 : 0});
+
   /// Where the app was opened from: `icon` or `reminder`.
   factory AnalyticsEvent.appOpenSource(String source) =>
       AnalyticsEvent('app_open_source', {'source': source});

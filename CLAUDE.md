@@ -20,9 +20,10 @@ reklamama, podsjetnicima i mjerenju).
 | `settings` | jezik, zvuk, tilt, opis pojma | `shared_preferences` |
 | `review` | ocjena igre u prodavnici | `shared_preferences` |
 | `reminder` | lokalna obavještenja (`flutter_local_notifications`) i odakle je igra otvorena | `shared_preferences` (prekidač i „dozvola tražena") |
-| `ads` | interstitial i njegov prihod | AdMob + UMP, ništa se ne čuva |
+| `ads` | interstitial i rewarded i njihov prihod | AdMob + UMP, ništa se ne čuva |
+| `unlocks` | zaključane kategorije: šta je zaključano i otključavanje na 24 sata uz rewarded reklamu | `shared_preferences` (do kada je otključano, po jeziku) |
 | `other_games` | kartica na početnom ekranu koja preporučuje Train Switcher (samo Android) | `shared_preferences` (zatvorena) |
-| `policy` | vrijeme reklama i podsjetnika, prekidač kartice druge igre | Firebase Remote Config |
+| `policy` | vrijeme reklama i podsjetnika, prekidači kartice druge igre i zaključanih kategorija | Firebase Remote Config |
 | `analytics` | događaji; ne zna ni za jedan drugi feature | Firebase Analytics |
 | `feedback` | prijava greške u pojmu i prijedlozi | Firestore, anonimna prijava |
 | `sound` | zvučni efekti; prekidač provjerava `GameBloc` | ništa |
@@ -51,7 +52,11 @@ registrovana samo jedna implementacija.
 
 - Interstitial samo kad društvo napusti ekran rezultata (`GameBloc.leaveResults`),
   nikad na startu runde. Vrijednosti i Remote Config ključevi: `docs/MONETIZATION.md`.
-- Rewarded reklama za sada nema i ne daje ništa. Nova rewarded mjesta tek uz odobrenje.
+- Rewarded reklama postoji na jednom mjestu (`unlock_category`): otključava jednu zaključanu
+  kategoriju na 24 sata. Bez odgledane reklame nema otključavanja, ni kad nema interneta.
+  Nova rewarded mjesta tek uz odobrenje.
+- Zaključana je polovina kategorija u svakom jeziku (`needsUnlock` u `assets/data/`). Partija bez
+  izbora kategorija nikad ne uključuje zaključane (`RandomGameCategories`).
 - Statistika: partija se broji (`gamesPlayed`) kad runda počne.
 
 ## Jezici

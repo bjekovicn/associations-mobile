@@ -212,9 +212,36 @@ class AppLocalizationsIt extends AppLocalizations {
   String get otherGameLabel => 'Il nostro nuovo gioco';
 
   @override
-  String get otherGameText =>
-      'Aziona gli scambi perché ogni treno arrivi alla stazione del suo colore. Gratis e si gioca anche offline.';
+  String get otherGamePlay => 'Provalo';
 
   @override
-  String get otherGamePlay => 'Provalo';
+  String get locked => 'Bloccata';
+
+  @override
+  String openUntil(Object time) {
+    return 'fino alle $time';
+  }
+
+  @override
+  String lockedCategoriesInfo(Object hours) {
+    return 'Guarda una pubblicità per sbloccare una categoria per $hours ore.';
+  }
+
+  @override
+  String unlockText(Object hours) {
+    return 'Guarda una pubblicità fino alla fine e questa categoria sarà sbloccata per $hours ore.';
+  }
+
+  @override
+  String unlockButton(Object hours) {
+    return 'Sblocca per $hours ore';
+  }
+
+  @override
+  String get unlockNoAd =>
+      'Al momento non ci sono pubblicità disponibili. Controlla la connessione a internet e riprova.';
+
+  @override
+  String get unlockClosedEarly =>
+      'La pubblicità è stata chiusa troppo presto, quindi la categoria resta bloccata.';
 }

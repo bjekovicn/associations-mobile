@@ -208,9 +208,36 @@ class AppLocalizationsNo extends AppLocalizations {
   String get otherGameLabel => 'Vårt nye spill';
 
   @override
-  String get otherGameText =>
-      'Legg om sporvekslene så hvert tog kommer til stasjonen i sin farge. Gratis, og kan spilles uten nett.';
+  String get otherGamePlay => 'Prøv det';
 
   @override
-  String get otherGamePlay => 'Prøv det';
+  String get locked => 'Låst';
+
+  @override
+  String openUntil(Object time) {
+    return 'til $time';
+  }
+
+  @override
+  String lockedCategoriesInfo(Object hours) {
+    return 'Se en annonse for å låse opp en låst kategori i $hours timer.';
+  }
+
+  @override
+  String unlockText(Object hours) {
+    return 'Se en annonse helt til slutten, så er denne kategorien låst opp de neste $hours timene.';
+  }
+
+  @override
+  String unlockButton(Object hours) {
+    return 'Lås opp i $hours timer';
+  }
+
+  @override
+  String get unlockNoAd =>
+      'Ingen annonse er tilgjengelig akkurat nå. Sjekk internettforbindelsen og prøv igjen.';
+
+  @override
+  String get unlockClosedEarly =>
+      'Annonsen ble lukket for tidlig, så kategorien er fortsatt låst.';
 }

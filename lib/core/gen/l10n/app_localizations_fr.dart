@@ -213,9 +213,36 @@ class AppLocalizationsFr extends AppLocalizations {
   String get otherGameLabel => 'Notre nouveau jeu';
 
   @override
-  String get otherGameText =>
-      'Actionne les aiguillages pour que chaque train rejoigne la gare de sa couleur. Gratuit et jouable hors ligne.';
+  String get otherGamePlay => 'Essayer';
 
   @override
-  String get otherGamePlay => 'Essayer';
+  String get locked => 'Verrouillée';
+
+  @override
+  String openUntil(Object time) {
+    return 'jusqu’à $time';
+  }
+
+  @override
+  String lockedCategoriesInfo(Object hours) {
+    return 'Regarde une publicité pour déverrouiller une catégorie pendant $hours heures.';
+  }
+
+  @override
+  String unlockText(Object hours) {
+    return 'Regarde une publicité jusqu’au bout et cette catégorie sera déverrouillée pendant $hours heures.';
+  }
+
+  @override
+  String unlockButton(Object hours) {
+    return 'Déverrouiller $hours heures';
+  }
+
+  @override
+  String get unlockNoAd =>
+      'Aucune publicité disponible pour le moment. Vérifie ta connexion internet et réessaie.';
+
+  @override
+  String get unlockClosedEarly =>
+      'La publicité a été fermée trop tôt, la catégorie reste verrouillée.';
 }

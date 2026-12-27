@@ -11,11 +11,13 @@ class CategoryLocalModel {
 
   String name;
   String? photo;
+  bool needsUnlock;
 
   CategoryLocalModel({
     required this.businessId,
     required this.name,
     this.photo,
+    this.needsUnlock = false,
   });
 
   CategoryEntity toEntity() {
@@ -23,6 +25,7 @@ class CategoryLocalModel {
       id: businessId,
       name: name,
       photo: photo,
+      needsUnlock: needsUnlock,
     );
   }
 }

@@ -68,6 +68,9 @@ class _FakeReminders implements ReminderRepository {
 
 class _FakePolicy implements PolicyRepository {
   @override
+  bool get categoryLocksOn => throw UnimplementedError();
+
+  @override
   ReminderPolicyEntity reminder = const ReminderPolicyEntity(
     firstAfterDays: 3,
     growthPercent: 140,
