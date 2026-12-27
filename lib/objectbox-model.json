@@ -76,7 +76,7 @@
     },
     {
       "id": "3:6582188085537876079",
-      "lastPropertyId": "6:4525830793169917647",
+      "lastPropertyId": "7:150619421144210015",
       "name": "CategoryLocalModel",
       "properties": [
         {
@@ -101,6 +101,11 @@
           "indexId": "9:5744459695409836767",
           "type": 6,
           "flags": 8
+        },
+        {
+          "id": "7:150619421144210015",
+          "name": "needsUnlock",
+          "type": 1
         }
       ],
       "relations": []

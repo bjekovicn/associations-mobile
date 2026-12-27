@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -83,7 +83,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -91,7 +92,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    ...GlobalMaterialLocalizations.delegates,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -477,17 +480,53 @@ abstract class AppLocalizations {
   /// **'Our new game'**
   String get otherGameLabel;
 
-  /// No description provided for @otherGameText.
-  ///
-  /// In en, this message translates to:
-  /// **'Flip the switches so every train reaches the station of its colour. Free, and it works offline.'**
-  String get otherGameText;
-
   /// No description provided for @otherGamePlay.
   ///
   /// In en, this message translates to:
   /// **'Try it'**
   String get otherGamePlay;
+
+  /// No description provided for @locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get locked;
+
+  /// No description provided for @openUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'until {time}'**
+  String openUntil(Object time);
+
+  /// No description provided for @lockedCategoriesInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad to unlock a locked category for {hours} hours.'**
+  String lockedCategoriesInfo(Object hours);
+
+  /// No description provided for @unlockText.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad to the end and this category is unlocked for the next {hours} hours.'**
+  String unlockText(Object hours);
+
+  /// No description provided for @unlockButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock for {hours} hours'**
+  String unlockButton(Object hours);
+
+  /// No description provided for @unlockNoAd.
+  ///
+  /// In en, this message translates to:
+  /// **'No ad is available right now. Check your internet connection and try again.'**
+  String get unlockNoAd;
+
+  /// No description provided for @unlockClosedEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'The ad was closed too early, so the category stays locked.'**
+  String get unlockClosedEarly;
 }
 
 class _AppLocalizationsDelegate

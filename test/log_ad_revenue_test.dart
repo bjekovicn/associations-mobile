@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:associations/app/ads/domain/entities/ad_paid_entity.dart';
+import 'package:associations/app/ads/domain/entities/reward_result.dart';
 import 'package:associations/app/ads/domain/logic/log_ad_revenue.dart';
 import 'package:associations/app/ads/domain/repositories/ads_repository.dart';
 import 'package:associations/app/analytics/domain/events/analytics_event.dart';
@@ -10,6 +11,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 
 class _FakeAdsRepository implements AdsRepository {
+  @override
+  bool get rewardedReady => false;
+
+  @override
+  DateTime? get lastRewardedAt => null;
+
+  @override
+  Future<bool> prepareRewarded() async => false;
+
+  @override
+  Future<RewardResult> showRewarded({required String place}) async =>
+      RewardResult.unavailable;
+
   final StreamController<AdPaidEntity> controller =
       StreamController<AdPaidEntity>.broadcast();
 

@@ -37,6 +37,24 @@ od još jedne reklame večeras.
 | `inter_every_games` | 1 | 1–4 |
 | `inter_min_gap_s` | 120 | 60–600 |
 
+- Ne prikazuje se ni u prvih `inter_min_gap_s` sekundi poslije rewarded reklame.
+
+### Zaključane kategorije (rewarded)
+
+- Odluka 27. 12. 2026: polovina kategorija je zaključana (srpski 14 od 28, ostali jezici 9 od
+  19). Oznaka je `needsUnlock` u `assets/data/associations_seed_*.json`.
+- Jedna rewarded reklama, odgledana do kraja, otključava jednu kategoriju na **24 sata**. To piše
+  iznad liste kategorija, u ponudi i na dugmetu, a na otključanoj kategoriji piše do kada važi.
+- Drugog načina nema: ako reklama nije dostupna (nema interneta), kategorija ostaje zaključana i
+  igrač dobija poruku da pokuša ponovo.
+- Partija bez izbora kategorija koristi samo one koje su u tom trenutku otključane.
+- Otključavanje važi za jezik na kojem je kategorija otključana.
+- ID reklamne jedinice je `REWARDED_ID` u `.env` (GitHub secret `REWARDED_ID`).
+
+| Ključ | Podrazumijevano | Dozvoljeno |
+|---|---|---|
+| `category_locks_on` | 1 | 0–1 (0 otključava sve kategorije svima) |
+
 ### Podsjetnici
 
 - Dolaze samo igraču koji ne otvara igru, u 18h po lokalnom vremenu, poslije
@@ -62,6 +80,7 @@ od još jedne reklame večeras.
 
 - Na početnom ekranu, ispod dugmeta „Počni igru“, stoji kartica koja preporučuje našu
   drugu igru i otvara je na Google Playu. Nije AdMob reklama i ništa ne košta.
+- Kartica je jedan nizak red u okviru kao dugme za igru.
 - Igrač je zatvara na ×, i tada se na tom telefonu više ne pojavljuje.
 - Za sve se gasi ključem `other_game_card_on` = 0 u Remote Configu (vrijedi od narednog
   pokretanja igre).
@@ -79,7 +98,10 @@ od još jedne reklame večeras.
 | `game_start` | runda počinje | `game_n`, `seconds`, `categories` |
 | `game_end` | runda istekne | `game_n`, `duration_s`, `correct`, `incorrect` |
 | `inter_result` | izlazak sa rezultata | `result`: shown, not_due, not_ready, off |
-| `ad_paid` | prihod svakog prikaza | `format`, `place` (`game_end`), `value_micros`, … |
+| `ad_paid` | prihod svakog prikaza | `format`, `place` (`game_end`, `unlock_category`), `value_micros`, … |
+| `reward_offer` | otvorena je ponuda za otključavanje | `place`, `ready` |
+| `reward_tap` | igrač je prihvatio ponudu | `place`, `ready` |
+| `reward_done` | rewarded reklama je zatvorena | `place`, `earned` |
 | `app_open_source` | start ili dodir podsjetnika | `source`: icon, reminder |
 | `notification_permission` | odgovor na dozvolu | `granted` |
 | `other_game_shown` | kartica je na ekranu pri startu | |
@@ -104,8 +126,7 @@ Svojstvo korisnika `games_bucket`: `1-5`, `6-20`, `21-100`, `100+`.
    interstitiala jednom rewarded reklamom, pa ide samo kao A/B test sa ukupnim
    prihodom kao ciljem.
 5. **Odloženo (odluka 9. 12. 2026):** kupovina u aplikaciji („Premium" bez reklama, sa
-   svim kategorijama) i zaključane kategorije. Igra ostaje besplatna, a sve kategorije
-   ostaju otključane.
+   svim kategorijama). Igra ostaje besplatna. Zaključane kategorije su uvedene 27. 12. 2026.
 6. **Ne radimo:** baner (eCPM 0,14 USD, već isproban), app open reklame (društvo
    se vraća telefonu usred večeri), reklame na startu ili tokom runde, i više
    podsjetnika od formule.

@@ -9,6 +9,7 @@ import '/ui/home/screens/information_screen.dart';
 import '/ui/home/screens/settings_screen.dart';
 import '/ui/home/state/home/home_bloc.dart';
 import '/ui/home/state/other_game/other_game_cubit.dart';
+import '/ui/home/state/unlock/unlock_cubit.dart';
 import '/ui/shared/navigation/app_route.dart';
 
 /// The route table: builds the screen of an [AppRoute] with the Blocs it
@@ -20,6 +21,7 @@ abstract final class AppRouter {
         providers: [
           BlocProvider(create: (_) => getIt<HomeBloc>()),
           BlocProvider(create: (_) => getIt<OtherGameCubit>()),
+          BlocProvider(create: (_) => getIt<UnlockCubit>()),
         ],
         child: const HomeScreen(),
       );

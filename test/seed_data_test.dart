@@ -43,6 +43,13 @@ void main() {
         }
       });
 
+      test('half of the categories are opened with an ad', () {
+        final categories = data['categories'] as List;
+        final locked = categories.where((c) => c['needsUnlock'] == true);
+
+        expect(locked, hasLength(categories.length ~/ 2));
+      });
+
       test('association names are not blank', () {
         for (final association in data['associations'] as List) {
           expect((association['name'] as String).trim(), isNotEmpty);

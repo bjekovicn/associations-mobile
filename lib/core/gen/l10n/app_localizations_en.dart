@@ -209,9 +209,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otherGameLabel => 'Our new game';
 
   @override
-  String get otherGameText =>
-      'Flip the switches so every train reaches the station of its colour. Free, and it works offline.';
+  String get otherGamePlay => 'Try it';
 
   @override
-  String get otherGamePlay => 'Try it';
+  String get locked => 'Locked';
+
+  @override
+  String openUntil(Object time) {
+    return 'until $time';
+  }
+
+  @override
+  String lockedCategoriesInfo(Object hours) {
+    return 'Watch an ad to unlock a locked category for $hours hours.';
+  }
+
+  @override
+  String unlockText(Object hours) {
+    return 'Watch an ad to the end and this category is unlocked for the next $hours hours.';
+  }
+
+  @override
+  String unlockButton(Object hours) {
+    return 'Unlock for $hours hours';
+  }
+
+  @override
+  String get unlockNoAd =>
+      'No ad is available right now. Check your internet connection and try again.';
+
+  @override
+  String get unlockClosedEarly =>
+      'The ad was closed too early, so the category stays locked.';
 }

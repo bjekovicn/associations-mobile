@@ -211,9 +211,36 @@ class AppLocalizationsSr extends AppLocalizations {
   String get otherGameLabel => 'Naša nova igra';
 
   @override
-  String get otherGameText =>
-      'Prebacuj skretnice da svaki voz stigne na stanicu svoje boje. Besplatno, igra se i bez interneta.';
+  String get otherGamePlay => 'Probaj';
 
   @override
-  String get otherGamePlay => 'Probaj';
+  String get locked => 'Zaključano';
+
+  @override
+  String openUntil(Object time) {
+    return 'do $time';
+  }
+
+  @override
+  String lockedCategoriesInfo(Object hours) {
+    return 'Zaključane kategorije otključavaš na $hours sata kada pogledaš reklamu.';
+  }
+
+  @override
+  String unlockText(Object hours) {
+    return 'Pogledaj reklamu do kraja i ova kategorija je otključana naredna $hours sata.';
+  }
+
+  @override
+  String unlockButton(Object hours) {
+    return 'Otključaj na $hours sata';
+  }
+
+  @override
+  String get unlockNoAd =>
+      'Reklama trenutno nije dostupna. Proveri internet i pokušaj ponovo.';
+
+  @override
+  String get unlockClosedEarly =>
+      'Reklama nije odgledana do kraja, pa kategorija ostaje zaključana.';
 }

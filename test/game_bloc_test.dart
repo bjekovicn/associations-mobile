@@ -8,6 +8,7 @@ import 'package:associations/app/settings/domain/repositories/settings_repositor
 import 'package:associations/app/sound/domain/repositories/sound_repository.dart';
 import 'package:associations/app/stats/domain/repositories/stats_repository.dart';
 import 'package:associations/core/error_handling/failure.dart';
+import 'package:associations/app/unlocks/domain/logic/random_game_categories.dart';
 import 'package:associations/ui/game/state/game_bloc.dart';
 import 'package:associations/ui/game/state/game_event.dart';
 import 'package:associations/ui/game/state/game_state.dart';
@@ -90,6 +91,11 @@ class _FakeInterstitial implements ShowInterstitialAfterGame {
   Future<void> call({DateTime? now}) async {}
 }
 
+class _FakeRandomCategories implements RandomGameCategories {
+  @override
+  Future<Either<Failure, List<int>>> call() async => right([1]);
+}
+
 void main() {
   late _FakeAssociations associations;
   late _FakeStats stats;
@@ -108,6 +114,7 @@ void main() {
       _FakeInterstitial(),
       _FakeAnalytics(),
       sound,
+      _FakeRandomCategories(),
     );
     bloc.add(StartGameEvent());
     await bloc.stream.firstWhere((state) => state is NewAssociationGameState);

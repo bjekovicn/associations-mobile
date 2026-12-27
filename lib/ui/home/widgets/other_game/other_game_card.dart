@@ -2,9 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '/core/extensions/extensions.dart';
 import '/core/gen/assets.gen.dart';
+import '/ui/common/overlays/common_wrapper.dart';
 
-/// Recommends our other game in the paper style of the app: the whole card
-/// opens it on Google Play, the cross closes the card for good.
+/// Recommends our other game in one low row, framed like the play button: the
+/// whole card opens it on Google Play, the cross closes the card for good.
 class OtherGameCard extends StatelessWidget {
   const OtherGameCard({super.key, required this.onOpen, required this.onClose});
 
@@ -13,94 +14,61 @@ class OtherGameCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final muted = context.colors.primary.withValues(alpha: 0.7);
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onOpen,
-        borderRadius: BorderRadius.circular(14),
-        child: Ink(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(width: 2, color: context.colors.primary),
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: context.colors.paperGradientColors,
+    final muted = context.colors.onImage.withValues(alpha: 0.8);
+    return InkWell(
+      onTap: onOpen,
+      borderRadius: BorderRadius.circular(16),
+      child: CommonWrapper(
+        padding: const EdgeInsets.only(left: 6),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Assets.images.trainSwitcher.image(width: 36, height: 36),
             ),
-          ),
-          child: Stack(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: Assets.images.trainSwitcher
-                          .image(width: 56, height: 56),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            // room for the cross
-                            padding: const EdgeInsets.only(right: 24),
-                            child: Text(
-                              context.l10n.otherGameLabel,
-                              style: context.textTheme.labelSmall!
-                                  .copyWith(color: muted),
-                            ),
-                          ),
-                          Text(
-                            'Train Switcher',
-                            style: context.textTheme.titleSmall!
-                                .copyWith(color: context.colors.primary),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            context.l10n.otherGameText,
-                            style: context.textTheme.bodySmall!
-                                .copyWith(color: context.colors.primary),
-                          ),
-                          const SizedBox(height: 4),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Text(
-                                context.l10n.otherGamePlay,
-                                style: context.textTheme.labelLarge!
-                                    .copyWith(color: context.colors.secondary),
-                              ),
-                              Icon(
-                                Icons.chevron_right,
-                                size: 20,
-                                color: context.colors.secondary,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    context.l10n.otherGameLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style:
+                        context.textTheme.labelSmall!.copyWith(color: muted),
+                  ),
+                  Text(
+                    'Train Switcher',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textTheme.titleSmall!
+                        .copyWith(color: context.colors.onPrimary),
+                  ),
+                ],
               ),
-              Positioned(
-                top: 0,
-                right: 0,
-                child: IconButton(
-                  onPressed: onClose,
-                  iconSize: 18,
-                  visualDensity: VisualDensity.compact,
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  icon: Icon(Icons.close, color: muted),
-                ),
+            ),
+            const SizedBox(width: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+              decoration: BoxDecoration(
+                color: context.colors.accent,
+                borderRadius: BorderRadius.circular(10),
               ),
-            ],
-          ),
+              child: Text(
+                context.l10n.otherGamePlay,
+                style: context.textTheme.labelLarge!
+                    .copyWith(color: context.colors.primary),
+              ),
+            ),
+            IconButton(
+              onPressed: onClose,
+              iconSize: 18,
+              tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+              icon: Icon(Icons.close, color: muted),
+            ),
+          ],
         ),
       ),
     );

@@ -42,6 +42,10 @@ class AppBehaviorConfig {
   /// Config default, see PolicyRepositoryImpl).
   static const bool otherGameCardOn = true;
 
+  /// Some categories are opened with a rewarded ad (Remote Config default,
+  /// see PolicyRepositoryImpl). Off opens every category for everyone.
+  static const bool categoryLocksOn = true;
+
   /// Notification permission is asked when the player returns home after
   /// this many games (not on a game that shows the review prompt).
   static const int gamesBeforeReminderPrompt = 3;
