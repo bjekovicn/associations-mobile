@@ -57,7 +57,8 @@
                        {
                            "id":  14,
                            "name":  "Muzika",
-                           "photo":  "assets/images/categories/instrumenti.jpg"
+                           "photo":  "assets/images/categories/instrumenti.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  15,
@@ -134,8 +135,7 @@
                        {
                            "id":  29,
                            "name":  "Znamenitosti",
-                           "photo":  "assets/images/categories/gradjevine.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/gradjevine.png"
                        },
                        {
                            "id":  3,
