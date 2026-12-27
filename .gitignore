@@ -17,6 +17,7 @@ settings.json
 google-services.json
 firebase_options.dart
 *.config.dart
+lib/core/gen/
 
 # IntelliJ related
 *.iml
