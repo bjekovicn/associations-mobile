@@ -8,12 +8,14 @@
                        {
                            "id":  2,
                            "name":  "Objects",
-                           "photo":  "assets/images/categories/predmeti.jpg"
+                           "photo":  "assets/images/categories/predmeti.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  3,
                            "name":  "Geography",
-                           "photo":  "assets/images/categories/geografija.jpg"
+                           "photo":  "assets/images/categories/geografija.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  4,
@@ -34,8 +36,7 @@
                        {
                            "id":  7,
                            "name":  "Plants",
-                           "photo":  "assets/images/categories/biljke.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/biljke.jpg"
                        },
                        {
                            "id":  8,
@@ -45,12 +46,14 @@
                        {
                            "id":  9,
                            "name":  "Music",
-                           "photo":  "assets/images/categories/instrumenti.jpg"
+                           "photo":  "assets/images/categories/instrumenti.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  10,
                            "name":  "Basketball",
-                           "photo":  "assets/images/categories/kosarka.png"
+                           "photo":  "assets/images/categories/kosarka.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  11,
@@ -61,13 +64,13 @@
                        {
                            "id":  12,
                            "name":  "Medicine and Pharmacy",
-                           "photo":  "assets/images/categories/farmacija.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/farmacija.png"
                        },
                        {
                            "id":  13,
                            "name":  "Professions",
-                           "photo":  "assets/images/categories/zanimanja.png"
+                           "photo":  "assets/images/categories/zanimanja.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  14,
@@ -78,8 +81,7 @@
                        {
                            "id":  15,
                            "name":  "Martial Arts",
-                           "photo":  "assets/images/categories/borilacki.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/borilacki.png"
                        },
                        {
                            "id":  16,
@@ -89,14 +91,12 @@
                        {
                            "id":  17,
                            "name":  "Motorsport",
-                           "photo":  "assets/images/categories/moto.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/moto.png"
                        },
                        {
                            "id":  18,
                            "name":  "IT",
-                           "photo":  "assets/images/categories/it.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/it.png"
                        },
                        {
                            "id":  19,

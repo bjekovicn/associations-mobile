@@ -29,7 +29,8 @@
                        {
                            "id":  6,
                            "name":  "Fußball",
-                           "photo":  "assets/images/categories/fudbal.jpg"
+                           "photo":  "assets/images/categories/fudbal.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  7,
@@ -40,12 +41,14 @@
                        {
                            "id":  8,
                            "name":  "Tiere",
-                           "photo":  "assets/images/categories/zivotinje.jpg"
+                           "photo":  "assets/images/categories/zivotinje.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  9,
                            "name":  "Musik",
-                           "photo":  "assets/images/categories/instrumenti.jpg"
+                           "photo":  "assets/images/categories/instrumenti.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  10,
@@ -61,8 +64,7 @@
                        {
                            "id":  12,
                            "name":  "Medizin und Pharmazie",
-                           "photo":  "assets/images/categories/farmacija.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/farmacija.png"
                        },
                        {
                            "id":  13,
@@ -78,13 +80,13 @@
                        {
                            "id":  15,
                            "name":  "Kampfsportarten",
-                           "photo":  "assets/images/categories/borilacki.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/borilacki.png"
                        },
                        {
                            "id":  16,
                            "name":  "Marken und Unternehmen",
-                           "photo":  "assets/images/categories/brands.png"
+                           "photo":  "assets/images/categories/brands.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  17,
@@ -95,14 +97,12 @@
                        {
                            "id":  18,
                            "name":  "IT",
-                           "photo":  "assets/images/categories/it.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/it.png"
                        },
                        {
                            "id":  19,
                            "name":  "Sehenswürdigkeiten",
-                           "photo":  "assets/images/categories/gradjevine.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/gradjevine.png"
                        }
                    ],
     "associations":  [

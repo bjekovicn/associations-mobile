@@ -8,12 +8,14 @@
                        {
                            "id":  2,
                            "name":  "Gjenstander",
-                           "photo":  "assets/images/categories/predmeti.jpg"
+                           "photo":  "assets/images/categories/predmeti.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  3,
                            "name":  "Geografi",
-                           "photo":  "assets/images/categories/geografija.jpg"
+                           "photo":  "assets/images/categories/geografija.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  4,
@@ -23,8 +25,7 @@
                        {
                            "id":  5,
                            "name":  "Motor og Bil",
-                           "photo":  "assets/images/categories/automoto.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/automoto.png"
                        },
                        {
                            "id":  6,
@@ -40,7 +41,8 @@
                        {
                            "id":  8,
                            "name":  "Dyr",
-                           "photo":  "assets/images/categories/zivotinje.jpg"
+                           "photo":  "assets/images/categories/zivotinje.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  9,
@@ -55,8 +57,7 @@
                        {
                            "id":  11,
                            "name":  "Tennis",
-                           "photo":  "assets/images/categories/tenis.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/tenis.png"
                        },
                        {
                            "id":  12,
@@ -67,7 +68,8 @@
                        {
                            "id":  13,
                            "name":  "Yrker",
-                           "photo":  "assets/images/categories/zanimanja.png"
+                           "photo":  "assets/images/categories/zanimanja.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  14,
@@ -84,25 +86,23 @@
                        {
                            "id":  16,
                            "name":  "Merkevarer og Selskaper",
-                           "photo":  "assets/images/categories/brands.png"
+                           "photo":  "assets/images/categories/brands.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  17,
                            "name":  "Motorsport",
-                           "photo":  "assets/images/categories/moto.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/moto.png"
                        },
                        {
                            "id":  18,
                            "name":  "IT",
-                           "photo":  "assets/images/categories/it.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/it.png"
                        },
                        {
                            "id":  19,
                            "name":  "Severdigheter",
-                           "photo":  "assets/images/categories/gradjevine.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/gradjevine.png"
                        }
                    ],
     "associations":  [
