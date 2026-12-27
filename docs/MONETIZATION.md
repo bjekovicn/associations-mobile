@@ -27,14 +27,14 @@ od još jedne reklame večeras.
 
 - Prikazuje se kad društvo **napusti ekran rezultata** (dugme „Nazad" ili sistemsko
   nazad), nikad na „Start" i nikad usred runde. Prekinuta runda nema reklamu.
-- Učestalost je ista kao do sada, a razlika je samo u trenutku: bez reklame poslije
-  prve partije, zatim poslije svake, uz najmanje 120 s razmaka.
+- Učestalost (odluka 27. 12. 2026, prije toga poslije svake partije): bez reklame poslije
+  prve dvije partije, zatim poslije svake druge (3, 5, 7…), uz najmanje 120 s razmaka.
 - Sve tri vrijednosti su u Remote Configu:
 
 | Ključ | Podrazumijevano | Dozvoljeno |
 |---|---|---|
 | `inter_first_after_games` | 1 | 1–10 |
-| `inter_every_games` | 1 | 1–4 |
+| `inter_every_games` | 2 | 1–4 |
 | `inter_min_gap_s` | 120 | 60–600 |
 
 - Ne prikazuje se ni u prvih `inter_min_gap_s` sekundi poslije rewarded reklame.
