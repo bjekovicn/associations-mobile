@@ -33,7 +33,8 @@
                        {
                            "id":  9,
                            "name":  "Motori i automobili",
-                           "photo":  "assets/images/categories/automoto.png"
+                           "photo":  "assets/images/categories/automoto.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  10,
@@ -43,7 +44,8 @@
                        {
                            "id":  11,
                            "name":  "Biljke",
-                           "photo":  "assets/images/categories/biljke.jpg"
+                           "photo":  "assets/images/categories/biljke.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  12,
@@ -53,7 +55,8 @@
                        {
                            "id":  14,
                            "name":  "Muzika",
-                           "photo":  "assets/images/categories/instrumenti.jpg"
+                           "photo":  "assets/images/categories/instrumenti.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  15,
@@ -68,12 +71,14 @@
                        {
                            "id":  17,
                            "name":  "Tenis",
-                           "photo":  "assets/images/categories/tenis.png"
+                           "photo":  "assets/images/categories/tenis.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  18,
                            "name":  "Medicina i farmacija",
-                           "photo":  "assets/images/categories/farmacija.png"
+                           "photo":  "assets/images/categories/farmacija.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  19,
@@ -88,7 +93,8 @@
                        {
                            "id":  21,
                            "name":  "Književnost",
-                           "photo":  "assets/images/categories/knjizevnost.jpg"
+                           "photo":  "assets/images/categories/knjizevnost.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  22,
@@ -98,32 +104,38 @@
                        {
                            "id":  24,
                            "name":  "Politika",
-                           "photo":  "assets/images/categories/politicari.png"
+                           "photo":  "assets/images/categories/politicari.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  25,
                            "name":  "Borilački sportovi",
-                           "photo":  "assets/images/categories/borilacki.png"
+                           "photo":  "assets/images/categories/borilacki.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  26,
                            "name":  "Brendovi i kompanije",
-                           "photo":  "assets/images/categories/brands.png"
+                           "photo":  "assets/images/categories/brands.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  27,
                            "name":  "Moto sport",
-                           "photo":  "assets/images/categories/moto.png"
+                           "photo":  "assets/images/categories/moto.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  28,
                            "name":  "IT",
-                           "photo":  "assets/images/categories/it.png"
+                           "photo":  "assets/images/categories/it.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  29,
                            "name":  "Znamenitosti",
-                           "photo":  "assets/images/categories/gradjevine.png"
+                           "photo":  "assets/images/categories/gradjevine.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  3,
@@ -133,12 +145,14 @@
                        {
                            "id":  30,
                            "name":  "Šminka",
-                           "photo":  "assets/images/categories/sminka.png"
+                           "photo":  "assets/images/categories/sminka.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  31,
                            "name":  "Pravo",
-                           "photo":  "assets/images/categories/pravo.png"
+                           "photo":  "assets/images/categories/pravo.png",
+                           "needsUnlock":  true
                        }
                    ],
     "associations":  [
@@ -72351,6 +72365,1506 @@
                              "name":  "Nepristrasnost suda",
                              "description":  null,
                              "categoryId":  31
+                         },
+                         {
+                             "id":  15722,
+                             "name":  "Ilija Srdanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15723,
+                             "name":  "Katarina Stanković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15724,
+                             "name":  "Željko Hubač",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15725,
+                             "name":  "Aleksandar Cvetković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15726,
+                             "name":  "Katarina Šćepanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15727,
+                             "name":  "Adem Mavrić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15728,
+                             "name":  "Miloš Jevtić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15729,
+                             "name":  "Tihomir Stanić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15730,
+                             "name":  "Tatjana Paunović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15731,
+                             "name":  "Milina Marić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15732,
+                             "name":  "Vesna Srećković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15733,
+                             "name":  "Aleksandar N. Nešković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15734,
+                             "name":  "Marija Bjelobrk",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15735,
+                             "name":  "Lidija Dimitrijević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15736,
+                             "name":  "Slobodan Vukosavić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15737,
+                             "name":  "Marija Vulović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15738,
+                             "name":  "Zlatko Kokanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15739,
+                             "name":  "Sara Valentik",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15740,
+                             "name":  "Dragana Đorđević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15741,
+                             "name":  "Predrag Mrđa",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15742,
+                             "name":  "Oliver Tošković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15743,
+                             "name":  "Mitar Krstić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15744,
+                             "name":  "Milana Pisarić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15745,
+                             "name":  "Dejan Bodiroga",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15746,
+                             "name":  "Maja Krstić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15747,
+                             "name":  "Saša Tomas",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15748,
+                             "name":  "Dejan Šoškić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15749,
+                             "name":  "Gordana Stefanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15750,
+                             "name":  "Milena Petrović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15751,
+                             "name":  "Aleksandra Perkov",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15752,
+                             "name":  "Živojin Milovanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15753,
+                             "name":  "Dejan Ivanišević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15754,
+                             "name":  "Danijela Stošić Panić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15755,
+                             "name":  "Aleksandra Štimac",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15756,
+                             "name":  "Dragan Stojković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15757,
+                             "name":  "Dušan Đurđević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15758,
+                             "name":  "Slavica Filipović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15759,
+                             "name":  "Mirza Ramusović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15760,
+                             "name":  "Aleksandar Milojković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15761,
+                             "name":  "Sanja Fric",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15762,
+                             "name":  "Vladan Jovanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15763,
+                             "name":  "Tomislav Veljković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15764,
+                             "name":  "Đoka Ćurčić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15765,
+                             "name":  "Aleksandra Ilić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15766,
+                             "name":  "Marina Petrović Jilih",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15767,
+                             "name":  "Nikola Mikić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15768,
+                             "name":  "Stanislav Milošević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15769,
+                             "name":  "Feđa Dimović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15770,
+                             "name":  "Andrea Besedeš Nađ",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15771,
+                             "name":  "Vera Radović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15772,
+                             "name":  "Aleksandar Čupić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15773,
+                             "name":  "Sreten Stojanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15774,
+                             "name":  "Uroš Mikić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15775,
+                             "name":  "Milena Đorđijević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15776,
+                             "name":  "Marija Maruna",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15777,
+                             "name":  "Ivan Mijailović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15778,
+                             "name":  "Stanko Fuštar",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15779,
+                             "name":  "Zoran Đajić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15780,
+                             "name":  "Ljubica Oparnica",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15781,
+                             "name":  "Sanela Ramadanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15782,
+                             "name":  "Imre Krizmanić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15783,
+                             "name":  "Nemanja Krstić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15784,
+                             "name":  "Jovan Vujičić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15785,
+                             "name":  "Tatjana Petrović Ropret",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15786,
+                             "name":  "Ivana Petrović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15787,
+                             "name":  "Miroslav Andrić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15788,
+                             "name":  "Vladan Mančić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15789,
+                             "name":  "Aleksandar Vasov",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15790,
+                             "name":  "Ana Trifunović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15791,
+                             "name":  "Jovana Devetaković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15792,
+                             "name":  "Jugoslav Ristić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15793,
+                             "name":  "Tibor Lazar",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15794,
+                             "name":  "Rastko Jović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15795,
+                             "name":  "Sanja Belić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15796,
+                             "name":  "Tanja Đorđević Hamidović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15797,
+                             "name":  "Jovo Bakić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15798,
+                             "name":  "Mikica Sibinović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15799,
+                             "name":  "Marko Nikolić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15800,
+                             "name":  "Jovana Jemović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15801,
+                             "name":  "Aleksandra Popin",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15802,
+                             "name":  "Dražen Drašković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15803,
+                             "name":  "Miloš Todorović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15804,
+                             "name":  "Aleksandar Arsić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15805,
+                             "name":  "Biljana Radovanović Brkanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15806,
+                             "name":  "Sanja Savčić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15807,
+                             "name":  "Zoran Stevanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15808,
+                             "name":  "Aleksandar Baucal",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15809,
+                             "name":  "Dragan Cvetković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15810,
+                             "name":  "Jelena Petrović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15811,
+                             "name":  "Mirjana Nikolić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15812,
+                             "name":  "Radomir Saičić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15813,
+                             "name":  "Dejan Đurđev",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15814,
+                             "name":  "Stefan Mladenović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15815,
+                             "name":  "Vesna Seničić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15816,
+                             "name":  "Daliborka Purić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15817,
+                             "name":  "Jugoslav Gašić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15818,
+                             "name":  "Uroš Radovančev",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15819,
+                             "name":  "Ivan Ćirić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15820,
+                             "name":  "Marijana Cvetković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15821,
+                             "name":  "Ana Savić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15822,
+                             "name":  "Dejan Jakšić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15823,
+                             "name":  "Slavoljub Uzunović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15824,
+                             "name":  "Slobodan Bubnjević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15825,
+                             "name":  "Marija Mitrović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15826,
+                             "name":  "Marija Lesjak",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15827,
+                             "name":  "Milan Bogunović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15828,
+                             "name":  "Goran Perišić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15829,
+                             "name":  "Mario Reljanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15830,
+                             "name":  "Irena Ljubomirović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15831,
+                             "name":  "Sarah El Sarag",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15832,
+                             "name":  "Suzana Rogan",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15833,
+                             "name":  "Dragan Stojić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15834,
+                             "name":  "Milica Jovanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15835,
+                             "name":  "Marija Milovanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15836,
+                             "name":  "Slobodan Savić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15837,
+                             "name":  "Maja Crnogorac Đurić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15838,
+                             "name":  "Zorica Stojanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15839,
+                             "name":  "Vladimir Savić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15840,
+                             "name":  "Marija Džunić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15841,
+                             "name":  "Dragan Milićev",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15842,
+                             "name":  "Zoran Stojiljković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15843,
+                             "name":  "Dragan Jovanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15844,
+                             "name":  "Vesna Spasojević Brkić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15845,
+                             "name":  "Milan Zdravković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15846,
+                             "name":  "Milica Vasiljević Blagojević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15847,
+                             "name":  "Ivan Milosavljević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15848,
+                             "name":  "Dragan Bogojević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15849,
+                             "name":  "Igor Cegledi",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15850,
+                             "name":  "Tatjana Pejčić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15851,
+                             "name":  "Tatjana Grujić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15852,
+                             "name":  "Milan Matić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15853,
+                             "name":  "Anđelka Bulatović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15854,
+                             "name":  "Petar Mitov",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15855,
+                             "name":  "Mladen Krstić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15856,
+                             "name":  "Tatjana Žunić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15857,
+                             "name":  "Jelka Aksentijević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15858,
+                             "name":  "Janko Međedović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15859,
+                             "name":  "Bojan Dimitrijević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15860,
+                             "name":  "Svetlana Stanarević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15861,
+                             "name":  "Igor Mikitišin",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15862,
+                             "name":  "Suzana Perović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15863,
+                             "name":  "Ana Dimitrijević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15864,
+                             "name":  "Ivana Budić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15865,
+                             "name":  "Nikola Cvetanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15866,
+                             "name":  "Vladimir Vukovanović Rastegorac",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15867,
+                             "name":  "Snežana Gordić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15868,
+                             "name":  "Danijela Đurić Mijović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15869,
+                             "name":  "Slavica Plavšić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15870,
+                             "name":  "Miljan Salata",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15871,
+                             "name":  "Ilija Batas Bjelić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15872,
+                             "name":  "Miroslav Panajotović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15873,
+                             "name":  "Bojan Blagojević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15874,
+                             "name":  "Branislav Andrić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15875,
+                             "name":  "Tanja Arsić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15876,
+                             "name":  "Emilija Marković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15877,
+                             "name":  "Saša Trailović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15878,
+                             "name":  "Miodrag Krmar",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15879,
+                             "name":  "Nenad Božović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15880,
+                             "name":  "Ana Mirković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15881,
+                             "name":  "Jelena Cvetković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15882,
+                             "name":  "Nikola Pejović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15883,
+                             "name":  "Ivan Novković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15884,
+                             "name":  "Marko Ljubomirović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15885,
+                             "name":  "Nada Vinokić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15886,
+                             "name":  "Aleksandra Nikolajević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15887,
+                             "name":  "Nebojša Todorović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15888,
+                             "name":  "Dejan Radivojević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15889,
+                             "name":  "Stefan Stevanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15890,
+                             "name":  "Estela Radonjić Živkov",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15891,
+                             "name":  "Marina Adamović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15892,
+                             "name":  "Emil Lilić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15893,
+                             "name":  "Dušan Veljković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15894,
+                             "name":  "Zoran Jončić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15895,
+                             "name":  "Iva Marković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15896,
+                             "name":  "Jasmina Đorđević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15897,
+                             "name":  "Ljubomir Milanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15898,
+                             "name":  "Predrag Večerinac",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15899,
+                             "name":  "Mihail Dudaš",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15900,
+                             "name":  "Svetlana Popović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15901,
+                             "name":  "Tatjana Stefanović Stanojević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15902,
+                             "name":  "Dejan Perić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15903,
+                             "name":  "Dejan Đokić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15904,
+                             "name":  "Marko Stamenić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15905,
+                             "name":  "Galjina Ognjanov",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15906,
+                             "name":  "Tamara Adamov Petijević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15907,
+                             "name":  "Dimitrije Kljajić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15908,
+                             "name":  "Goran Todorović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15909,
+                             "name":  "Nemanja Đurić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15910,
+                             "name":  "Gordana Kozoderović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15911,
+                             "name":  "Anamarija Petrović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15912,
+                             "name":  "Vladimir Ristić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15913,
+                             "name":  "Mirko Poledica",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15914,
+                             "name":  "Miloica Vasić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15915,
+                             "name":  "Milena Božović Manić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15916,
+                             "name":  "Danijela Gavrilović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15917,
+                             "name":  "Miloš Jovanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15918,
+                             "name":  "Zoran Bašić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15919,
+                             "name":  "Dušan Blagojević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15920,
+                             "name":  "Svetlana Batarilo",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15921,
+                             "name":  "Mirjana Beara Benjak",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15922,
+                             "name":  "Dragan Prpa",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15923,
+                             "name":  "Vuk Joković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15924,
+                             "name":  "Stefan Rudaković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15925,
+                             "name":  "Jelena Lepojević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15926,
+                             "name":  "Danijela Milovanović Rodić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15927,
+                             "name":  "Ivan Nikolić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15928,
+                             "name":  "Branislav Tomić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15929,
+                             "name":  "Nikola Vujčić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15930,
+                             "name":  "Vera Gligorijević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15931,
+                             "name":  "Dragana Čavlović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15932,
+                             "name":  "Zoran Stanić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15933,
+                             "name":  "Paljo Sampor",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15934,
+                             "name":  "Nemanja Karović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15935,
+                             "name":  "Dejana Mutavdžin",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15936,
+                             "name":  "Aleksandra Stanković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15937,
+                             "name":  "Branislav Bajkin",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15938,
+                             "name":  "Branislav Todić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15939,
+                             "name":  "Nikola Božović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15940,
+                             "name":  "Aleksandra Mihajlović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15941,
+                             "name":  "Tijana Dimitrijević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15942,
+                             "name":  "Srbislav Genić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15943,
+                             "name":  "Dušan Stamenković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15944,
+                             "name":  "Saša Obradović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15945,
+                             "name":  "Ksenija Đorđević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15946,
+                             "name":  "Jelena Živković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15947,
+                             "name":  "Aleksandar Delić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15948,
+                             "name":  "Nikola Maravić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15949,
+                             "name":  "Miloš Janošević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15950,
+                             "name":  "Neda Kokora",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15951,
+                             "name":  "Jelena Svorcan",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15952,
+                             "name":  "Stevan Cvetićanin",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15953,
+                             "name":  "Marko Stojanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15954,
+                             "name":  "Danica Igrutinović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15955,
+                             "name":  "Sanja Kekić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15956,
+                             "name":  "Ana Sarvanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15957,
+                             "name":  "Vladan Kuzmanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15958,
+                             "name":  "Ana Graovac",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15959,
+                             "name":  "Marija Marković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15960,
+                             "name":  "Aleksandar Nešković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15961,
+                             "name":  "Maja Baucal",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15962,
+                             "name":  "Rosa Milić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15963,
+                             "name":  "Ivana Marković",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15964,
+                             "name":  "Vladimir Gurbaj",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15965,
+                             "name":  "Ana Jovičić",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15966,
+                             "name":  "Jovan Kovačević",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15967,
+                             "name":  "Maja Milanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15968,
+                             "name":  "Vjera Pejanović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15969,
+                             "name":  "Vladimir Milutinović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15970,
+                             "name":  "Tatjana Došenović",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
+                         },
+                         {
+                             "id":  15971,
+                             "name":  "Nenad Fric",
+                             "description":  "Studentska lista",
+                             "categoryId":  24
                          }
                      ]
 }

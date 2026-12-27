@@ -62,6 +62,12 @@
   "reminderTitle3": "Associations est prêt quand vous l'êtes",
   "reminderBody3": "Choisissez vos catégories et lancez une partie quand vous voulez.",
   "otherGameLabel": "Notre nouveau jeu",
-  "otherGameText": "Actionne les aiguillages pour que chaque train rejoigne la gare de sa couleur. Gratuit et jouable hors ligne.",
-  "otherGamePlay": "Essayer"
+  "otherGamePlay": "Essayer",
+  "locked": "Verrouillée",
+  "openUntil": "jusqu’à {time}",
+  "lockedCategoriesInfo": "Regarde une publicité pour déverrouiller une catégorie pendant {hours} heures.",
+  "unlockText": "Regarde une publicité jusqu’au bout et cette catégorie sera déverrouillée pendant {hours} heures.",
+  "unlockButton": "Déverrouiller {hours} heures",
+  "unlockNoAd": "Aucune publicité disponible pour le moment. Vérifie ta connexion internet et réessaie.",
+  "unlockClosedEarly": "La publicité a été fermée trop tôt, la catégorie reste verrouillée."
 }

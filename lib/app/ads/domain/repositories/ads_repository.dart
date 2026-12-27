@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 
 import '/app/ads/domain/entities/ad_paid_entity.dart';
+import '/app/ads/domain/entities/reward_result.dart';
 import '/core/error_handling/failure.dart';
 
 abstract class AdsRepository {
@@ -25,6 +26,20 @@ abstract class AdsRepository {
 
   /// When the last interstitial was shown in this session, if any.
   DateTime? get lastInterstitialAt;
+
+  /// True when a rewarded ad is loaded.
+  bool get rewardedReady;
+
+  /// Makes sure a rewarded ad is loaded, also when the app was started
+  /// without internet. False when there is none to show right now.
+  Future<bool> prepareRewarded();
+
+  /// Shows the loaded rewarded ad; completes when it is closed. [place] says
+  /// in the analytics where in the app it was offered.
+  Future<RewardResult> showRewarded({required String place});
+
+  /// When the last rewarded ad was closed in this session, if any.
+  DateTime? get lastRewardedAt;
 
   /// True when AdMob requires an "Ad privacy" entry in the settings (EU).
   bool get privacyOptionsRequired;

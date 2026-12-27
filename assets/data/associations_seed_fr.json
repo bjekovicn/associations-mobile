@@ -23,7 +23,8 @@
                        {
                            "id":  5,
                            "name":  "Moteurs et Automobiles",
-                           "photo":  "assets/images/categories/automoto.png"
+                           "photo":  "assets/images/categories/automoto.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  6,
@@ -33,7 +34,8 @@
                        {
                            "id":  7,
                            "name":  "Plantes",
-                           "photo":  "assets/images/categories/biljke.jpg"
+                           "photo":  "assets/images/categories/biljke.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  8,
@@ -53,12 +55,14 @@
                        {
                            "id":  11,
                            "name":  "Tennis",
-                           "photo":  "assets/images/categories/tenis.png"
+                           "photo":  "assets/images/categories/tenis.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  12,
                            "name":  "Médecine et Pharmacie",
-                           "photo":  "assets/images/categories/farmacija.png"
+                           "photo":  "assets/images/categories/farmacija.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  13,
@@ -68,12 +72,14 @@
                        {
                            "id":  14,
                            "name":  "Littérature",
-                           "photo":  "assets/images/categories/knjizevnost.jpg"
+                           "photo":  "assets/images/categories/knjizevnost.jpg",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  15,
                            "name":  "Arts Martiaux",
-                           "photo":  "assets/images/categories/borilacki.png"
+                           "photo":  "assets/images/categories/borilacki.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  16,
@@ -83,17 +89,20 @@
                        {
                            "id":  17,
                            "name":  "Sport Automobile",
-                           "photo":  "assets/images/categories/moto.png"
+                           "photo":  "assets/images/categories/moto.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  18,
                            "name":  "Informatique",
-                           "photo":  "assets/images/categories/it.png"
+                           "photo":  "assets/images/categories/it.png",
+                           "needsUnlock":  true
                        },
                        {
                            "id":  19,
                            "name":  "Monuments",
-                           "photo":  "assets/images/categories/gradjevine.png"
+                           "photo":  "assets/images/categories/gradjevine.png",
+                           "needsUnlock":  true
                        }
                    ],
     "associations":  [

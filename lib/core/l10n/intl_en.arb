@@ -62,6 +62,12 @@
   "reminderTitle3": "Associations is ready when you are",
   "reminderBody3": "Pick your categories and start a round whenever you like.",
   "otherGameLabel": "Our new game",
-  "otherGameText": "Flip the switches so every train reaches the station of its colour. Free, and it works offline.",
-  "otherGamePlay": "Try it"
+  "otherGamePlay": "Try it",
+  "locked": "Locked",
+  "openUntil": "until {time}",
+  "lockedCategoriesInfo": "Watch an ad to unlock a locked category for {hours} hours.",
+  "unlockText": "Watch an ad to the end and this category is unlocked for the next {hours} hours.",
+  "unlockButton": "Unlock for {hours} hours",
+  "unlockNoAd": "No ad is available right now. Check your internet connection and try again.",
+  "unlockClosedEarly": "The ad was closed too early, so the category stays locked."
 }

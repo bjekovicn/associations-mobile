@@ -11,9 +11,24 @@ class CategoryLoaded extends HomeState {
   final List<CategoryEntity> categories;
   final Set<int> selectedIds;
 
-  CategoryLoaded(this.categories, {this.selectedIds = const {}});
+  /// Categories the player has to open with a rewarded ad.
+  final Set<int> lockedIds;
+
+  /// Opened categories and when they lock again.
+  final Map<int, DateTime> openUntil;
+
+  CategoryLoaded(
+    this.categories, {
+    this.selectedIds = const {},
+    this.lockedIds = const {},
+    this.openUntil = const {},
+  });
 
   bool get hasSelection => selectedIds.isNotEmpty;
+
+  bool get hasLocks => lockedIds.isNotEmpty;
+
+  bool isLocked(int categoryId) => lockedIds.contains(categoryId);
 
   bool isSelected(int categoryId) => selectedIds.contains(categoryId);
 }

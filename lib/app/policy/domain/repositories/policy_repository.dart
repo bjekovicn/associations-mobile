@@ -15,4 +15,7 @@ abstract class PolicyRepository {
 
   /// The card that recommends our other game, on or off for everyone.
   bool get otherGameCardOn;
+
+  /// Locked categories, on or off for everyone (off = all are open).
+  bool get categoryLocksOn;
 }
