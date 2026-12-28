@@ -8,26 +8,22 @@
     {
       "id": 2,
       "name": "Objetos",
-      "photo": "assets/images/categories/predmeti.jpg",
-      "needsUnlock": true
+      "photo": "assets/images/categories/predmeti.jpg"
     },
     {
       "id": 3,
       "name": "Geografia",
-      "photo": "assets/images/categories/geografija.jpg",
-      "needsUnlock": true
+      "photo": "assets/images/categories/geografija.jpg"
     },
     {
       "id": 4,
       "name": "Comida y Bebidas",
-      "photo": "assets/images/categories/hrana.jpg",
-      "needsUnlock": true
+      "photo": "assets/images/categories/hrana.jpg"
     },
     {
       "id": 5,
       "name": "Motores y Automoviles",
-      "photo": "assets/images/categories/automoto.png",
-      "needsUnlock": true
+      "photo": "assets/images/categories/automoto.png"
     },
     {
       "id": 6,
@@ -47,14 +43,12 @@
     {
       "id": 9,
       "name": "Musica",
-      "photo": "assets/images/categories/instrumenti.jpg",
-      "needsUnlock": true
+      "photo": "assets/images/categories/instrumenti.jpg"
     },
     {
       "id": 10,
       "name": "Baloncesto",
-      "photo": "assets/images/categories/kosarka.png",
-      "needsUnlock": true
+      "photo": "assets/images/categories/kosarka.png"
     },
     {
       "id": 11,
@@ -64,8 +58,7 @@
     {
       "id": 12,
       "name": "Medicina y Farmacia",
-      "photo": "assets/images/categories/farmacija.png",
-      "needsUnlock": true
+      "photo": "assets/images/categories/farmacija.png"
     },
     {
       "id": 13,
@@ -85,8 +78,7 @@
     {
       "id": 16,
       "name": "Marcas y Empresas",
-      "photo": "assets/images/categories/brands.png",
-      "needsUnlock": true
+      "photo": "assets/images/categories/brands.png"
     },
     {
       "id": 17,
@@ -101,8 +93,7 @@
     {
       "id": 19,
       "name": "Monumentos",
-      "photo": "assets/images/categories/gradjevine.png",
-      "needsUnlock": true
+      "photo": "assets/images/categories/gradjevine.png"
     }
   ],
   "associations": [

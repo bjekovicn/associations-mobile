@@ -14,7 +14,7 @@ class PolicyRepositoryImpl implements PolicyRepository {
   static final Map<String, (int, int, int)> params = {
     'inter_first_after_games': (AppBehaviorConfig.gamesBeforeAd, 1, 10),
     'inter_every_games': (AppBehaviorConfig.gamesBetweenAds, 1, 4),
-    'inter_min_gap_s': (AppBehaviorConfig.adMinGap.inSeconds, 60, 600),
+    'inter_min_gap_s': (AppBehaviorConfig.adMinGap.inSeconds, 0, 600),
     'reminder_first_after_days': (
       AppBehaviorConfig.reminderFirstAfterDays,
       2,
@@ -24,13 +24,11 @@ class PolicyRepositoryImpl implements PolicyRepository {
     'reminder_hour': (AppBehaviorConfig.reminderHour, 10, 21),
     'reminders_on': (AppBehaviorConfig.remindersOn ? 1 : 0, 0, 1),
     'other_game_card_on': (AppBehaviorConfig.otherGameCardOn ? 1 : 0, 0, 1),
-    'category_locks_on': (AppBehaviorConfig.categoryLocksOn ? 1 : 0, 0, 1),
   };
 
   InterstitialPolicyEntity _interstitial = buildInterstitial(_defaults);
   ReminderPolicyEntity _reminder = buildReminder(_defaults);
   bool _otherGameCardOn = buildOtherGameCardOn(_defaults);
-  bool _categoryLocksOn = buildCategoryLocksOn(_defaults);
 
   @override
   InterstitialPolicyEntity get interstitial => _interstitial;
@@ -40,9 +38,6 @@ class PolicyRepositoryImpl implements PolicyRepository {
 
   @override
   bool get otherGameCardOn => _otherGameCardOn;
-
-  @override
-  bool get categoryLocksOn => _categoryLocksOn;
 
   static int _defaults(String key) => params[key]!.$1;
 
@@ -76,9 +71,6 @@ class PolicyRepositoryImpl implements PolicyRepository {
   static bool buildOtherGameCardOn(int Function(String key) read) =>
       _clamped(read)('other_game_card_on') == 1;
 
-  static bool buildCategoryLocksOn(int Function(String key) read) =>
-      _clamped(read)('category_locks_on') == 1;
-
   @override
   Future<void> initialize() async {
     try {
@@ -97,7 +89,6 @@ class PolicyRepositoryImpl implements PolicyRepository {
       _interstitial = buildInterstitial(config.getInt);
       _reminder = buildReminder(config.getInt);
       _otherGameCardOn = buildOtherGameCardOn(config.getInt);
-      _categoryLocksOn = buildCategoryLocksOn(config.getInt);
       // for the next start
       unawaited(
         config.fetch().catchError(

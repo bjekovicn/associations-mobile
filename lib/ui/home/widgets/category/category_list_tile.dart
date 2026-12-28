@@ -3,23 +3,15 @@ import 'package:material_ui/material_ui.dart';
 import '/app/associations/domain/entities/category_entity.dart';
 import '/core/extensions/extensions.dart';
 import '/ui/common/overlays/common_wrapper.dart';
-import '/ui/home/widgets/category/category_lock_overlay.dart';
-import '/ui/home/widgets/category/category_open_until.dart';
 
 class CategoryListTile extends StatelessWidget {
   const CategoryListTile({
     super.key,
     required this.category,
     required this.trailing,
-    this.locked = false,
-    this.openUntil,
   });
   final CategoryEntity category;
   final Widget? trailing;
-  final bool locked;
-
-  /// When an unlocked category locks again.
-  final DateTime? openUntil;
 
   @override
   Widget build(BuildContext context) {
@@ -67,13 +59,6 @@ class CategoryListTile extends StatelessWidget {
             ),
           ),
         ),
-        if (locked) const Positioned.fill(child: CategoryLockOverlay()),
-        if (openUntil != null)
-          Positioned(
-            top: 10,
-            left: 10,
-            child: CategoryOpenUntil(until: openUntil!),
-          ),
         // Positioned trailing widget
         if (trailing != null)
           Positioned(

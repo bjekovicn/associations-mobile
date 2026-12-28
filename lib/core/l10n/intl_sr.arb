@@ -62,12 +62,5 @@
   "reminderTitle3": "Asocijacije su spremne kad i ti",
   "reminderBody3": "Izaberi kategorije i pokreni rundu kad god poželiš.",
   "otherGameLabel": "Naša nova igra",
-  "otherGamePlay": "Probaj",
-  "locked": "Zaključano",
-  "openUntil": "do {time}",
-  "lockedCategoriesInfo": "Zaključane kategorije otključavaš na {hours} sata kada pogledaš reklamu.",
-  "unlockText": "Pogledaj reklamu do kraja i ova kategorija je otključana naredna {hours} sata.",
-  "unlockButton": "Otključaj na {hours} sata",
-  "unlockNoAd": "Reklama trenutno nije dostupna. Proveri internet i pokušaj ponovo.",
-  "unlockClosedEarly": "Reklama nije odgledana do kraja, pa kategorija ostaje zaključana."
+  "otherGamePlay": "Probaj"
 }

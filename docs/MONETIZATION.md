@@ -21,39 +21,26 @@ Zaključak: igra živi od interstitiala i od društava vikendom. Igrač vrijedi 
 centi mjesečno, pa je zadržavanje (da se društvo vrati sljedeći vikend) vrjednije
 od još jedne reklame večeras.
 
-## U kodu (verzija 2.2.0)
+## U kodu (verzija 2.3.1)
 
 ### Interstitial
 
 - Prikazuje se kad društvo **napusti ekran rezultata** (dugme „Nazad" ili sistemsko
   nazad), nikad na „Start" i nikad usred runde. Prekinuta runda nema reklamu.
-- Učestalost (odluka 27. 12. 2026, prije toga poslije svake partije): bez reklame poslije
-  prve dvije partije, zatim poslije svake druge (3, 5, 7…), uz najmanje 120 s razmaka.
+- Učestalost (odluka 29. 12. 2026, prije toga poslije svake druge): poslije **svake** partije,
+  bez razmaka u sekundama. Jedini izuzetak je prva partija na telefonu (pravilo iz guidelinesa).
 - Sve tri vrijednosti su u Remote Configu:
 
 | Ključ | Podrazumijevano | Dozvoljeno |
 |---|---|---|
 | `inter_first_after_games` | 1 | 1–10 |
-| `inter_every_games` | 2 | 1–4 |
-| `inter_min_gap_s` | 120 | 60–600 |
+| `inter_every_games` | 1 | 1–4 |
+| `inter_min_gap_s` | 0 | 0–600 |
 
-- Ne prikazuje se ni u prvih `inter_min_gap_s` sekundi poslije rewarded reklame.
+### Bez rewarded reklama i zaključanih kategorija
 
-### Zaključane kategorije (rewarded)
-
-- Odluka 27. 12. 2026: polovina kategorija je zaključana (srpski 14 od 28, ostali jezici 9 od
-  19). Oznaka je `needsUnlock` u `assets/data/associations_seed_*.json`.
-- Jedna rewarded reklama, odgledana do kraja, otključava jednu kategoriju na **24 sata**. To piše
-  iznad liste kategorija, u ponudi i na dugmetu, a na otključanoj kategoriji piše do kada važi.
-- Drugog načina nema: ako reklama nije dostupna (nema interneta), kategorija ostaje zaključana i
-  igrač dobija poruku da pokuša ponovo.
-- Partija bez izbora kategorija koristi samo one koje su u tom trenutku otključane.
-- Otključavanje važi za jezik na kojem je kategorija otključana.
-- ID reklamne jedinice je `REWARDED_ID` u `.env` (GitHub secret `REWARDED_ID`).
-
-| Ključ | Podrazumijevano | Dozvoljeno |
-|---|---|---|
-| `category_locks_on` | 1 | 0–1 (0 otključava sve kategorije svima) |
+- Odluka 29. 12. 2026: rewarded reklame i zaključane kategorije (verzija 2.3.0, uvedene
+  27. 12. 2026) su uklonjene. Sve kategorije su otvorene svima.
 
 ### Podsjetnici
 
@@ -98,10 +85,7 @@ od još jedne reklame večeras.
 | `game_start` | runda počinje | `game_n`, `seconds`, `categories` |
 | `game_end` | runda istekne | `game_n`, `duration_s`, `correct`, `incorrect` |
 | `inter_result` | izlazak sa rezultata | `result`: shown, not_due, not_ready, off |
-| `ad_paid` | prihod svakog prikaza | `format`, `place` (`game_end`, `unlock_category`), `value_micros`, … |
-| `reward_offer` | otvorena je ponuda za otključavanje | `place`, `ready` |
-| `reward_tap` | igrač je prihvatio ponudu | `place`, `ready` |
-| `reward_done` | rewarded reklama je zatvorena | `place`, `earned` |
+| `ad_paid` | prihod svakog prikaza | `format`, `place` (`game_end`), `value_micros`, … |
 | `app_open_source` | start ili dodir podsjetnika | `source`: icon, reminder |
 | `notification_permission` | odgovor na dozvolu | `granted` |
 | `other_game_shown` | kartica je na ekranu pri startu | |
@@ -118,15 +102,11 @@ Svojstvo korisnika `games_bucket`: `1-5`, `6-20`, `21-100`, `100+`.
    adaptera u aplikaciji nikad ne pobjeđuje (145 zahtjeva, 0 prikaza). Dodati
    `gma_mediation_unity` i porediti eCPM 2 sedmice prije i poslije. Ovo je jedina
    stavka koja diže cijenu svakog prikaza bez ijedne reklame više.
-3. **A/B test učestalosti:** `inter_every_games` 1 naspram 2. Cilj je prihod, a D7 je
+3. **A/B test učestalosti:** `inter_every_games` 2 naspram 1. Cilj je prihod, a D7 je
    zaštita. Traje cijele sedmice (najmanje 3), jer igra živi vikendom. Sa ≈ 1.300 MAU
    vidi se samo razlika od ≈ 30% ili više.
-4. **Rewarded, tek uz odobrenje** (prototip prvo, po pravilima): „▶ 3 runde bez
-   reklama" na ekranu rezultata, kad bi sljedeći izlazak imao reklamu. Zamjenjuje do 3
-   interstitiala jednom rewarded reklamom, pa ide samo kao A/B test sa ukupnim
-   prihodom kao ciljem.
-5. **Odloženo (odluka 9. 12. 2026):** kupovina u aplikaciji („Premium" bez reklama, sa
-   svim kategorijama). Igra ostaje besplatna. Zaključane kategorije su uvedene 27. 12. 2026.
-6. **Ne radimo:** baner (eCPM 0,14 USD, već isproban), app open reklame (društvo
+4. **Odloženo (odluka 9. 12. 2026):** kupovina u aplikaciji („Premium" bez reklama, sa
+   svim kategorijama). Igra ostaje besplatna.
+5. **Ne radimo:** rewarded i zaključane kategorije (odluka 29. 12. 2026), baner (eCPM 0,14 USD, već isproban), app open reklame (društvo
    se vraća telefonu usred večeri), reklame na startu ili tokom runde, i više
    podsjetnika od formule.

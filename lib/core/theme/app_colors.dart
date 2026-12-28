@@ -25,7 +25,6 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.errorOverlay,
     required this.errorOverlayLight,
     required this.shadow,
-    required this.lockOverlay,
     required this.toggleOff,
     required this.toggleKnobShadow,
     required this.disabledBorder,
@@ -71,9 +70,6 @@ class AppColors extends ThemeExtension<AppColors> {
 
   final Color shadow;
 
-  /// Darkens the photo of a locked category.
-  final Color lockOverlay;
-
   final Color toggleOff;
   final Color toggleKnobShadow;
 
@@ -103,7 +99,6 @@ class AppColors extends ThemeExtension<AppColors> {
     errorOverlay: AppPalette.red.withValues(alpha: 0.6),
     errorOverlayLight: AppPalette.red.withValues(alpha: 0.5),
     shadow: AppPalette.black.withValues(alpha: 0.3),
-    lockOverlay: AppPalette.black.withValues(alpha: 0.5),
     toggleOff: AppPalette.deepPurple,
     toggleKnobShadow: AppPalette.black26,
     disabledBorder: AppPalette.grey300,

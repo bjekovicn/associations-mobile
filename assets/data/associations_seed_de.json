@@ -23,32 +23,27 @@
                        {
                            "id":  5,
                            "name":  "Motoren und Autos",
-                           "photo":  "assets/images/categories/automoto.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/automoto.png"
                        },
                        {
                            "id":  6,
                            "name":  "Fußball",
-                           "photo":  "assets/images/categories/fudbal.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/fudbal.jpg"
                        },
                        {
                            "id":  7,
                            "name":  "Pflanzen",
-                           "photo":  "assets/images/categories/biljke.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/biljke.jpg"
                        },
                        {
                            "id":  8,
                            "name":  "Tiere",
-                           "photo":  "assets/images/categories/zivotinje.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/zivotinje.jpg"
                        },
                        {
                            "id":  9,
                            "name":  "Musik",
-                           "photo":  "assets/images/categories/instrumenti.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/instrumenti.jpg"
                        },
                        {
                            "id":  10,
@@ -58,8 +53,7 @@
                        {
                            "id":  11,
                            "name":  "Tennis",
-                           "photo":  "assets/images/categories/tenis.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/tenis.png"
                        },
                        {
                            "id":  12,
@@ -74,8 +68,7 @@
                        {
                            "id":  14,
                            "name":  "Literatur",
-                           "photo":  "assets/images/categories/knjizevnost.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/knjizevnost.jpg"
                        },
                        {
                            "id":  15,
@@ -85,14 +78,12 @@
                        {
                            "id":  16,
                            "name":  "Marken und Unternehmen",
-                           "photo":  "assets/images/categories/brands.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/brands.png"
                        },
                        {
                            "id":  17,
                            "name":  "Motorsport",
-                           "photo":  "assets/images/categories/moto.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/moto.png"
                        },
                        {
                            "id":  18,

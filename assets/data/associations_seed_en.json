@@ -8,14 +8,12 @@
                        {
                            "id":  2,
                            "name":  "Objects",
-                           "photo":  "assets/images/categories/predmeti.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/predmeti.jpg"
                        },
                        {
                            "id":  3,
                            "name":  "Geography",
-                           "photo":  "assets/images/categories/geografija.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/geografija.jpg"
                        },
                        {
                            "id":  4,
@@ -25,8 +23,7 @@
                        {
                            "id":  5,
                            "name":  "Motors and Automobiles",
-                           "photo":  "assets/images/categories/automoto.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/automoto.png"
                        },
                        {
                            "id":  6,
@@ -46,20 +43,17 @@
                        {
                            "id":  9,
                            "name":  "Music",
-                           "photo":  "assets/images/categories/instrumenti.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/instrumenti.jpg"
                        },
                        {
                            "id":  10,
                            "name":  "Basketball",
-                           "photo":  "assets/images/categories/kosarka.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/kosarka.png"
                        },
                        {
                            "id":  11,
                            "name":  "Tennis",
-                           "photo":  "assets/images/categories/tenis.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/tenis.png"
                        },
                        {
                            "id":  12,
@@ -69,14 +63,12 @@
                        {
                            "id":  13,
                            "name":  "Professions",
-                           "photo":  "assets/images/categories/zanimanja.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/zanimanja.png"
                        },
                        {
                            "id":  14,
                            "name":  "Literature",
-                           "photo":  "assets/images/categories/knjizevnost.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/knjizevnost.jpg"
                        },
                        {
                            "id":  15,
@@ -101,8 +93,7 @@
                        {
                            "id":  19,
                            "name":  "Landmarks",
-                           "photo":  "assets/images/categories/gradjevine.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/gradjevine.png"
                        }
                    ],
     "associations":  [

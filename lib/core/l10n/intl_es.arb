@@ -62,12 +62,5 @@
   "reminderTitle3": "Associations te espera cuando quieras",
   "reminderBody3": "Elige tus categorías y empieza una ronda cuando te apetezca.",
   "otherGameLabel": "Nuestro nuevo juego",
-  "otherGamePlay": "Pruébalo",
-  "locked": "Bloqueada",
-  "openUntil": "hasta las {time}",
-  "lockedCategoriesInfo": "Mira un anuncio para desbloquear una categoría durante {hours} horas.",
-  "unlockText": "Mira un anuncio hasta el final y esta categoría quedará desbloqueada durante {hours} horas.",
-  "unlockButton": "Desbloquear {hours} horas",
-  "unlockNoAd": "Ahora no hay ningún anuncio disponible. Comprueba tu conexión a internet e inténtalo de nuevo.",
-  "unlockClosedEarly": "El anuncio se cerró antes de terminar, así que la categoría sigue bloqueada."
+  "otherGamePlay": "Pruébalo"
 }

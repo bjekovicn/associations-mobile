@@ -24,10 +24,10 @@ class AppBehaviorConfig {
   static const int gamesBeforeAd = 1;
 
   /// After that, an interstitial every this many games.
-  static const int gamesBetweenAds = 2;
+  static const int gamesBetweenAds = 1;
 
-  /// At least this long between two interstitials.
-  static const Duration adMinGap = Duration(seconds: 120);
+  /// At least this long between two interstitials. Zero: no game is skipped.
+  static const Duration adMinGap = Duration.zero;
   static const int gamesBeforeReviewPrompt = 2;
   static const ReviewFlow reviewFlow = ReviewFlow.inAppRating;
 
@@ -41,10 +41,6 @@ class AppBehaviorConfig {
   /// The card on the home screen that recommends Train Switcher (Remote
   /// Config default, see PolicyRepositoryImpl).
   static const bool otherGameCardOn = true;
-
-  /// Some categories are opened with a rewarded ad (Remote Config default,
-  /// see PolicyRepositoryImpl). Off opens every category for everyone.
-  static const bool categoryLocksOn = true;
 
   /// Notification permission is asked when the player returns home after
   /// this many games (not on a game that shows the review prompt).

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:associations/app/ads/domain/entities/ad_paid_entity.dart';
-import 'package:associations/app/ads/domain/entities/reward_result.dart';
 import 'package:associations/app/ads/domain/logic/interstitial_schedule.dart';
 import 'package:associations/app/ads/domain/logic/show_interstitial_after_game.dart';
 import 'package:associations/app/ads/domain/repositories/ads_repository.dart';
@@ -16,24 +15,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 
 class _FakeAds implements AdsRepository {
-  @override
-  bool get rewardedReady => false;
-
-  @override
-  DateTime? get lastRewardedAt => lastRewarded;
-
-  @override
-  Future<bool> prepareRewarded() async => false;
-
-  @override
-  Future<RewardResult> showRewarded({required String place}) async =>
-      RewardResult.unavailable;
-
   bool ready = true;
   bool on = true;
   int shown = 0;
   DateTime? last;
-  DateTime? lastRewarded;
 
   @override
   bool get enabled => on;
@@ -68,9 +53,6 @@ class _FakeAds implements AdsRepository {
 }
 
 class _FakePolicy implements PolicyRepository {
-  @override
-  bool get categoryLocksOn => throw UnimplementedError();
-
   @override
   bool get otherGameCardOn => throw UnimplementedError();
 
@@ -189,17 +171,6 @@ void main() {
 
       expect(ads.shown, 0);
       expect(results(), ['not_due']);
-    });
-
-    test('no interstitial right after a rewarded ad', () async {
-      stats.gamesPlayed = 3;
-      ads.last = DateTime(2026, 12, 9, 19);
-      ads.lastRewarded = DateTime(2026, 12, 9, 20);
-
-      await show(now: DateTime(2026, 12, 9, 20, 1));
-      await show(now: DateTime(2026, 12, 9, 20, 2));
-
-      expect(results(), ['not_due', 'shown']);
     });
 
     test('logs not_ready when no ad is loaded, off without consent', () async {
