@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '/core/extensions/extensions.dart';
 
-/// [reward] is the green button that starts a rewarded ad.
-enum CommonButtonType { primary, secondary, tertiary, reward }
+enum CommonButtonType { primary, secondary, tertiary }
 
 enum CommonButtonSize { small, medium, large }
 
@@ -37,7 +36,6 @@ class CommonButton extends StatelessWidget {
               CommonButtonType.primary => context.colors.primary,
               CommonButtonType.secondary => Colors.transparent,
               CommonButtonType.tertiary => Colors.transparent,
-              CommonButtonType.reward => context.colors.successBackground,
             },
           ),
           child: Container(
@@ -64,10 +62,6 @@ class CommonButton extends StatelessWidget {
                     width: 4,
                     color: Colors.transparent,
                   ),
-                CommonButtonType.reward => Border.all(
-                    width: 4,
-                    color: context.colors.successBackground,
-                  ),
               },
               gradient: switch (type) {
                 CommonButtonType.primary => LinearGradient(
@@ -79,7 +73,6 @@ class CommonButton extends StatelessWidget {
                   ),
                 CommonButtonType.secondary => null,
                 CommonButtonType.tertiary => null,
-                CommonButtonType.reward => null,
               },
             ),
             child: Text(
@@ -95,7 +88,6 @@ class CommonButton extends StatelessWidget {
                   CommonButtonType.primary => context.colors.onPrimary,
                   CommonButtonType.secondary => context.colors.primary,
                   CommonButtonType.tertiary => context.colors.primary,
-                  CommonButtonType.reward => context.colors.onStatus,
                 },
               ),
             ),

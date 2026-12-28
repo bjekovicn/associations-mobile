@@ -15,6 +15,3 @@ secret FLUTTER_ENV_B64 | base64 --decode > .env
 secret FIREBASE_OPTIONS_DART_B64 | base64 --decode > lib/firebase_options.dart
 mkdir -p android/app
 secret GOOGLE_SERVICES_JSON_B64 | base64 --decode > android/app/google-services.json
-
-# The rewarded ad unit has its own secret, so it can be changed without the whole .env.
-printf '\nREWARDED_ID=%s\n' "$(secret REWARDED_ID)" >> .env

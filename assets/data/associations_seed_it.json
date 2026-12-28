@@ -3,8 +3,7 @@
                        {
                            "id":  1,
                            "name":  "Storia",
-                           "photo":  "assets/images/categories/istorija.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/istorija.png"
                        },
                        {
                            "id":  2,
@@ -14,8 +13,7 @@
                        {
                            "id":  3,
                            "name":  "Geografia",
-                           "photo":  "assets/images/categories/geografija.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/geografija.jpg"
                        },
                        {
                            "id":  4,
@@ -25,8 +23,7 @@
                        {
                            "id":  5,
                            "name":  "Motori e Automobili",
-                           "photo":  "assets/images/categories/automoto.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/automoto.png"
                        },
                        {
                            "id":  6,
@@ -36,14 +33,12 @@
                        {
                            "id":  7,
                            "name":  "Piante",
-                           "photo":  "assets/images/categories/biljke.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/biljke.jpg"
                        },
                        {
                            "id":  8,
                            "name":  "Animali",
-                           "photo":  "assets/images/categories/zivotinje.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/zivotinje.jpg"
                        },
                        {
                            "id":  9,
@@ -53,8 +48,7 @@
                        {
                            "id":  10,
                            "name":  "Pallacanestro",
-                           "photo":  "assets/images/categories/kosarka.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/kosarka.png"
                        },
                        {
                            "id":  11,
@@ -64,8 +58,7 @@
                        {
                            "id":  12,
                            "name":  "Medicina e Farmacia",
-                           "photo":  "assets/images/categories/farmacija.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/farmacija.png"
                        },
                        {
                            "id":  13,
@@ -80,14 +73,12 @@
                        {
                            "id":  15,
                            "name":  "Arti Marziali",
-                           "photo":  "assets/images/categories/borilacki.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/borilacki.png"
                        },
                        {
                            "id":  16,
                            "name":  "Marchi e Aziende",
-                           "photo":  "assets/images/categories/brands.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/brands.png"
                        },
                        {
                            "id":  17,

@@ -139,7 +139,6 @@ void main() {
           googlePlayUrl: '',
           interstitialId: '',
           bannerId: '',
-          rewardedId: '',
         ),
         storage,
       );

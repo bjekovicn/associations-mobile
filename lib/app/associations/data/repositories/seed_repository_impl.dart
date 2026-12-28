@@ -239,7 +239,6 @@ _SeedData _parseSeedJson(String jsonString) {
             businessId: cat['id'] as int,
             name: cat['name'] as String,
             photo: cat['photo'] as String?,
-            needsUnlock: cat['needsUnlock'] as bool? ?? false,
           ),
         )
         .toList(),

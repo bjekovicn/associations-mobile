@@ -8,14 +8,12 @@
                        {
                            "id":  2,
                            "name":  "Gjenstander",
-                           "photo":  "assets/images/categories/predmeti.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/predmeti.jpg"
                        },
                        {
                            "id":  3,
                            "name":  "Geografi",
-                           "photo":  "assets/images/categories/geografija.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/geografija.jpg"
                        },
                        {
                            "id":  4,
@@ -35,14 +33,12 @@
                        {
                            "id":  7,
                            "name":  "Planter",
-                           "photo":  "assets/images/categories/biljke.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/biljke.jpg"
                        },
                        {
                            "id":  8,
                            "name":  "Dyr",
-                           "photo":  "assets/images/categories/zivotinje.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/zivotinje.jpg"
                        },
                        {
                            "id":  9,
@@ -62,32 +58,27 @@
                        {
                            "id":  12,
                            "name":  "Medisin og Farmasi",
-                           "photo":  "assets/images/categories/farmacija.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/farmacija.png"
                        },
                        {
                            "id":  13,
                            "name":  "Yrker",
-                           "photo":  "assets/images/categories/zanimanja.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/zanimanja.png"
                        },
                        {
                            "id":  14,
                            "name":  "Litteratur",
-                           "photo":  "assets/images/categories/knjizevnost.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/knjizevnost.jpg"
                        },
                        {
                            "id":  15,
                            "name":  "Kampsport",
-                           "photo":  "assets/images/categories/borilacki.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/borilacki.png"
                        },
                        {
                            "id":  16,
                            "name":  "Merkevarer og Selskaper",
-                           "photo":  "assets/images/categories/brands.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/brands.png"
                        },
                        {
                            "id":  17,

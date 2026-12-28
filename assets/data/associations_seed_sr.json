@@ -8,8 +8,7 @@
                        {
                            "id":  2,
                            "name":  "Domaće serije i filmovi",
-                           "photo":  "assets/images/categories/domaci_filmovi_i_serije.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/domaci_filmovi_i_serije.png"
                        },
                        {
                            "id":  5,
@@ -29,14 +28,12 @@
                        {
                            "id":  8,
                            "name":  "Hrana i piće",
-                           "photo":  "assets/images/categories/hrana.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/hrana.jpg"
                        },
                        {
                            "id":  9,
                            "name":  "Motori i automobili",
-                           "photo":  "assets/images/categories/automoto.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/automoto.png"
                        },
                        {
                            "id":  10,
@@ -51,14 +48,12 @@
                        {
                            "id":  12,
                            "name":  "Životinje",
-                           "photo":  "assets/images/categories/zivotinje.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/zivotinje.jpg"
                        },
                        {
                            "id":  14,
                            "name":  "Muzika",
-                           "photo":  "assets/images/categories/instrumenti.jpg",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/instrumenti.jpg"
                        },
                        {
                            "id":  15,
@@ -68,14 +63,12 @@
                        {
                            "id":  16,
                            "name":  "Košarka",
-                           "photo":  "assets/images/categories/kosarka.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/kosarka.png"
                        },
                        {
                            "id":  17,
                            "name":  "Tenis",
-                           "photo":  "assets/images/categories/tenis.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/tenis.png"
                        },
                        {
                            "id":  18,
@@ -90,8 +83,7 @@
                        {
                            "id":  20,
                            "name":  "Zanimanja",
-                           "photo":  "assets/images/categories/zanimanja.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/zanimanja.png"
                        },
                        {
                            "id":  21,
@@ -106,20 +98,17 @@
                        {
                            "id":  24,
                            "name":  "Politika",
-                           "photo":  "assets/images/categories/politicari.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/politicari.png"
                        },
                        {
                            "id":  25,
                            "name":  "Borilački sportovi",
-                           "photo":  "assets/images/categories/borilacki.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/borilacki.png"
                        },
                        {
                            "id":  26,
                            "name":  "Brendovi i kompanije",
-                           "photo":  "assets/images/categories/brands.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/brands.png"
                        },
                        {
                            "id":  27,
@@ -129,8 +118,7 @@
                        {
                            "id":  28,
                            "name":  "IT",
-                           "photo":  "assets/images/categories/it.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/it.png"
                        },
                        {
                            "id":  29,
@@ -140,14 +128,12 @@
                        {
                            "id":  3,
                            "name":  "Domaći glumci i glumice",
-                           "photo":  "assets/images/categories/domaci_glumci_i_glumice.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/domaci_glumci_i_glumice.png"
                        },
                        {
                            "id":  30,
                            "name":  "Šminka",
-                           "photo":  "assets/images/categories/sminka.png",
-                           "needsUnlock":  true
+                           "photo":  "assets/images/categories/sminka.png"
                        },
                        {
                            "id":  31,

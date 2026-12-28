@@ -62,12 +62,5 @@
   "reminderTitle3": "Associations er klar når du er",
   "reminderBody3": "Velg kategorier og start en runde når du vil.",
   "otherGameLabel": "Vårt nye spill",
-  "otherGamePlay": "Prøv det",
-  "locked": "Låst",
-  "openUntil": "til {time}",
-  "lockedCategoriesInfo": "Se en annonse for å låse opp en låst kategori i {hours} timer.",
-  "unlockText": "Se en annonse helt til slutten, så er denne kategorien låst opp de neste {hours} timene.",
-  "unlockButton": "Lås opp i {hours} timer",
-  "unlockNoAd": "Ingen annonse er tilgjengelig akkurat nå. Sjekk internettforbindelsen og prøv igjen.",
-  "unlockClosedEarly": "Annonsen ble lukket for tidlig, så kategorien er fortsatt låst."
+  "otherGamePlay": "Prøv det"
 }

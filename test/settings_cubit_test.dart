@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:associations/app/ads/domain/entities/ad_paid_entity.dart';
-import 'package:associations/app/ads/domain/entities/reward_result.dart';
 import 'package:associations/app/ads/domain/repositories/ads_repository.dart';
 import 'package:associations/app/associations/domain/logic/change_language.dart';
 import 'package:associations/app/settings/domain/repositories/settings_repository.dart';
@@ -31,19 +30,6 @@ class _FakeSettingsRepository implements SettingsRepository {
 }
 
 class _FakeAdsRepository implements AdsRepository {
-  @override
-  bool get rewardedReady => false;
-
-  @override
-  DateTime? get lastRewardedAt => null;
-
-  @override
-  Future<bool> prepareRewarded() async => false;
-
-  @override
-  Future<RewardResult> showRewarded({required String place}) async =>
-      RewardResult.unavailable;
-
   final StreamController<void> controller = StreamController<void>.broadcast();
   bool privacy = false;
   int privacyOpened = 0;

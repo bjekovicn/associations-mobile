@@ -7,14 +7,12 @@ class AppConfig {
   final String googlePlayUrl;
   final String interstitialId;
   final String bannerId;
-  final String rewardedId;
 
   AppConfig({
     required this.baseUrl,
     required this.googlePlayUrl,
     required this.interstitialId,
     required this.bannerId,
-    required this.rewardedId,
   });
 
   @factoryMethod
@@ -23,8 +21,7 @@ class AppConfig {
       'BASE_URL',
       'GOOGLE_PLAY_URL',
       'INTERSTITIAL_ID',
-      'BANNER_ID',
-      'REWARDED_ID',
+      'BANNER_ID'
     ];
 
     for (var key in requiredKeys) {
@@ -38,7 +35,6 @@ class AppConfig {
       googlePlayUrl: dotenv.env['GOOGLE_PLAY_URL']!,
       interstitialId: dotenv.env['INTERSTITIAL_ID']!,
       bannerId: dotenv.env['BANNER_ID']!,
-      rewardedId: dotenv.env['REWARDED_ID']!,
     );
   }
 }
