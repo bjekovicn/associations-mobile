@@ -59,38 +59,9 @@ env:
   ANDROID_SDK: /usr/local/lib/android/sdk
 
 jobs:
-  # Seconds long, and stops a wrong request before 10 minutes of build.
-  guard:
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - name: Check the inputs
-        shell: bash
-        env:
-          TRACK: ${{ inputs.track }}
-          STATUS: ${{ inputs.release_status }}
-          FRACTION: ${{ inputs.user_fraction }}
-          BRANCH: ${{ github.ref_name }}
-        run: |
-          case "$TRACK" in
-            internal+closed-testing | closed-testing | open-testing | production)
-              if [ "$BRANCH" != "develop" ] && [ "$BRANCH" != "main" ]; then
-                echo "::error::'$TRACK' is published only from develop or main, not from '$BRANCH'."
-                exit 1
-              fi ;;
-          esac
-          if [ "$STATUS" = "inProgress" ]; then
-            if ! [[ "$FRACTION" =~ ^0\.[0-9]+$ ]] || [ "$FRACTION" = "0.0" ]; then
-              echo "::error::inProgress needs user_fraction between 0.01 and 0.99, got '$FRACTION'." && exit 1
-            fi
-          elif [ -n "$FRACTION" ]; then
-            echo "::error::user_fraction is only used with release_status inProgress." && exit 1
-          fi
-
-  # Runs next to the build, so it costs no wall time. The deploy waits for both.
+  # Runs next to the build, so it costs no wall time. The build job waits for it before the upload.
   quality-checks:
     name: Guidelines, rules, analyze and tests
-    needs: guard
     if: ${{ inputs.run_checks }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -139,7 +110,7 @@ jobs:
       # so a fresh checkout builds without them.
       - name: Cache build_runner
         if: hashFiles('pubspec.lock') != ''
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: .dart_tool/build/entrypoint
           key: build-runner-entrypoint-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
@@ -154,16 +125,15 @@ jobs:
       - if: hashFiles('test/**') != ''
         run: flutter test
 
+  # One job from the checkout to Google Play: a second job would wait for a runner, and send the bundle up and
+  # down again, which costs about a minute.
   build:
-    needs: guard
+    name: Build and publish
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
-      contents: write # the bundle goes to a draft GitHub Release (see below)
-    outputs:
-      package: ${{ steps.meta.outputs.package }}
-      build_number: ${{ steps.meta.outputs.build_number }}
-      version: ${{ steps.meta.outputs.version }}
+      contents: write # the tag and the GitHub Release with the bundle
+      actions: read # to wait for the checks
     env:
       BUILD_NUMBER_OFFSET: ${{ vars.ANDROID_BUILD_NUMBER_OFFSET || '1' }}
       ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
@@ -171,7 +141,31 @@ jobs:
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
       ADMOB_ENV_JSON: ${{ secrets.ADMOB_ENV_JSON }}
+      GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64 }}
     steps:
+      - name: Check the inputs
+        shell: bash
+        env:
+          TRACK: ${{ inputs.track }}
+          STATUS: ${{ inputs.release_status }}
+          FRACTION: ${{ inputs.user_fraction }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          case "$TRACK" in
+            internal+closed-testing | closed-testing | open-testing | production)
+              if [ "$BRANCH" != "develop" ] && [ "$BRANCH" != "main" ]; then
+                echo "::error::'$TRACK' is published only from develop or main, not from '$BRANCH'."
+                exit 1
+              fi ;;
+          esac
+          if [ "$STATUS" = "inProgress" ]; then
+            if ! [[ "$FRACTION" =~ ^0\.[0-9]+$ ]] || [ "$FRACTION" = "0.0" ]; then
+              echo "::error::inProgress needs user_fraction between 0.01 and 0.99, got '$FRACTION'." && exit 1
+            fi
+          elif [ -n "$FRACTION" ]; then
+            echo "::error::user_fraction is only used with release_status inProgress." && exit 1
+          fi
+
       # Cheap checks first: a missing secret fails in seconds, not after the build.
       - name: Validate required secrets
         shell: bash
@@ -181,6 +175,9 @@ jobs:
           for var in ANDROID_KEYSTORE_B64 ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD ANDROID_STORE_PASSWORD; do
             [ -n "${!var}" ] || { echo "::error::Missing secret $var"; exit 1; }
           done
+          if [ "$TRACK" != "skip" ] && [ -z "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64" ]; then
+            echo "::error::Missing secret GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64" && exit 1
+          fi
 
       - uses: actions/checkout@v5
         with:
@@ -207,24 +204,6 @@ jobs:
             echo "::error::guidelines is at ${pinned::7}, flutter-guidelines main is at ${latest::7}. Run: git submodule update --remote guidelines, fix what the new rules require, commit."
             exit 1
           fi
-
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "21"
-
-      # Gradle dependencies, wrapper and build cache. Written only from the default branch, read everywhere.
-      - uses: gradle/actions/setup-gradle@v5
-
-      # The runner image lacks this NDK and CMake: without the cache Gradle downloads about 1 GB on every run.
-      - name: Restore Android NDK and CMake
-        id: ndk_cache
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            ${{ env.ANDROID_SDK }}/ndk/${{ env.NDK_VERSION }}
-            ${{ env.ANDROID_SDK }}/cmake/${{ env.CMAKE_VERSION }}
-          key: android-ndk-${{ env.NDK_VERSION }}-cmake-${{ env.CMAKE_VERSION }}
 
       - uses: subosito/flutter-action@v2
         with:
@@ -270,29 +249,62 @@ jobs:
           SECRETS_JSON: ${{ toJSON(secrets) }}
         run: bash tool/ci/restore_config.sh
 
-      - run: flutter pub get
-      - if: hashFiles('l10n.yaml') != ''
-        run: flutter gen-l10n
       # build_runner spends most of its minute compiling its own build script; keep only that between runs.
       # Never cache the asset graph: it says outputs written into lib/ (flutter_gen) already exist,
       # so a fresh checkout builds without them.
       - name: Cache build_runner
         if: hashFiles('pubspec.lock') != ''
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: .dart_tool/build/entrypoint
           key: build-runner-entrypoint-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
-      - name: Code generation
+
+      # Runs in the background while the next steps download Java, Gradle and the NDK.
+      - name: Start packages and code generation
         shell: bash
         run: |
+          cat > "$RUNNER_TEMP/codegen.sh" <<'SCRIPT'
+          set -euo pipefail
+          flutter pub get
+          if [ -f l10n.yaml ]; then flutter gen-l10n; fi
           if grep -qE '^[[:space:]]+build_runner:' pubspec.yaml; then
             dart run build_runner build --delete-conflicting-outputs
           fi
+          SCRIPT
+          nohup bash -c 'bash "$RUNNER_TEMP/codegen.sh"; echo $? > "$RUNNER_TEMP/codegen.exit"' \
+            > "$RUNNER_TEMP/codegen.log" 2>&1 &
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      # Gradle dependencies, wrapper and build cache. Written only from the default branch, read everywhere.
+      - uses: gradle/actions/setup-gradle@v5
+
+      # The runner image lacks this NDK and CMake: without the cache Gradle downloads about 1 GB on every run.
+      - name: Restore Android NDK and CMake
+        id: ndk_cache
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            ${{ env.ANDROID_SDK }}/ndk/${{ env.NDK_VERSION }}
+            ${{ env.ANDROID_SDK }}/cmake/${{ env.CMAKE_VERSION }}
+          key: android-ndk-${{ env.NDK_VERSION }}-cmake-${{ env.CMAKE_VERSION }}
+
+      - name: Finish packages and code generation
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          until [ -f "$RUNNER_TEMP/codegen.exit" ]; do sleep 1; done
+          cat "$RUNNER_TEMP/codegen.log"
+          exit "$(cat "$RUNNER_TEMP/codegen.exit")"
 
       # Phones only (arm, arm64): no x86_64, so the Dart code is compiled twice instead of three times.
       - name: Build release app bundle
+        id: bundle
         run: >
-          flutter build appbundle --release
+          flutter build appbundle --release --no-pub
           --target-platform android-arm,android-arm64
           --dart-define-from-file=config/env.json
           --build-name=${{ steps.meta.outputs.version }}
@@ -301,6 +313,73 @@ jobs:
       # Play rejects native libraries below 16 KB alignment (Android 15+ devices with 16 KB pages).
       - name: Check 16 KB page size alignment
         run: python3 guidelines/tool/check_16kb.py build/app/outputs/bundle/release/app-release.aab
+
+      # Nothing reaches Play before the checks passed. They usually finish long before the build.
+      - name: Wait for the checks
+        if: inputs.run_checks && inputs.track != 'skip'
+        shell: bash
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while true; do
+            result="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+              --jq '.jobs[] | select(.name == "Guidelines, rules, analyze and tests") | .conclusion // "running"' || echo running)"
+            case "$result" in
+              success) echo "The checks passed." && exit 0 ;;
+              running | "") sleep 5 ;;
+              *) echo "::error::The checks ended with '$result': nothing is uploaded." && exit 1 ;;
+            esac
+          done
+
+      # One upload, then the same version code on every track named (guidelines/tool/play_upload.py).
+      - name: Upload to Google Play
+        id: play
+        if: inputs.track != 'skip'
+        shell: bash
+        env:
+          TRACK: ${{ inputs.track }}
+          STATUS: ${{ inputs.release_status }}
+          FRACTION: ${{ inputs.user_fraction }}
+          PACKAGE: ${{ steps.meta.outputs.package }}
+          NAME: "${{ steps.meta.outputs.version }} (${{ steps.meta.outputs.build_number }})"
+          PLAY_SERVICE_ACCOUNT_JSON: play-service-account.json
+        run: |
+          echo "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64" | base64 --decode > "$PLAY_SERVICE_ACCOUNT_JSON"
+          case "$TRACK" in
+            internal+closed-testing) tracks=internal,alpha ;;
+            closed-testing) tracks=alpha ;;
+            open-testing) tracks=beta ;;
+            *) tracks="$TRACK" ;;
+          esac
+          python3 guidelines/tool/play_upload.py --package "$PACKAGE" --aab build/app/outputs/bundle/release/app-release.aab \
+            --tracks "$tracks" --status "$STATUS" --fraction "$FRACTION" --name "$NAME" --whatsnew whatsnew
+
+      # Every build on Play maps to one commit: tag v<version>+<build> and a GitHub Release with the bundle.
+      # A build that did not reach Play (skip, or a failed upload) stays a draft, where it can be downloaded.
+      # Never an Actions artifact: those count against the account's monthly storage (500 MB on GitHub Free).
+      - name: Keep the bundle and publish the tag
+        if: always() && steps.bundle.outcome == 'success'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          BUILD: ${{ steps.meta.outputs.build_number }}
+          TRACK: ${{ inputs.track }}
+          ON_PLAY: ${{ steps.play.outcome == 'success' }}
+        run: |
+          tag="v${VERSION}+${BUILD}"
+          options=(--draft)
+          if [ "$ON_PLAY" = "true" ]; then
+            options=(--generate-notes)
+            [ "$TRACK" = "production" ] || options+=(--prerelease)
+          fi
+          case "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2> /dev/null || true)" in
+            true) gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes ;; # left by an earlier attempt
+            false) echo "Release $tag is already published." && exit 0 ;;
+          esac
+          gh release create "$tag" build/app/outputs/bundle/release/app-release.aab --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "$VERSION ($BUILD), $TRACK" "${options[@]}"
 
       # Save the NDK only when it was missing and is now complete (a cut download must not be cached).
       - name: Check that NDK and CMake are fully installed
@@ -313,32 +392,12 @@ jobs:
           fi
       - name: Save Android NDK and CMake
         if: always() && steps.ndk_ready.outputs.ready == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: |
             ${{ env.ANDROID_SDK }}/ndk/${{ env.NDK_VERSION }}
             ${{ env.ANDROID_SDK }}/cmake/${{ env.CMAKE_VERSION }}
           key: android-ndk-${{ env.NDK_VERSION }}-cmake-${{ env.CMAKE_VERSION }}
-
-      # The bundle travels to deploy and tag as an asset of a draft GitHub Release, not as an Actions artifact:
-      # artifacts count against the account's monthly Actions storage (500 MB on GitHub Free), which a few
-      # dozen bundles fill until the next month, and release assets do not. The tag job publishes the draft.
-      - name: Keep the bundle on a draft release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.meta.outputs.version }}
-          BUILD: ${{ steps.meta.outputs.build_number }}
-          TRACK: ${{ inputs.track }}
-        run: |
-          tag="v${VERSION}+${BUILD}"
-          aab=build/app/outputs/bundle/release/app-release.aab
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$tag" "$aab" --repo "$GITHUB_REPOSITORY" --clobber
-          else
-            gh release create "$tag" "$aab" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft \
-              --title "$VERSION ($BUILD), $TRACK"
-          fi
 
       - name: Summary
         shell: bash
@@ -364,80 +423,3 @@ jobs:
             printf '\n### Open high-priority items (docs/TODO.html)\n\n%s\n' "${open_high:-None.}" >> "$GITHUB_STEP_SUMMARY"
             [ -z "$open_high" ] || echo "::warning::Open high-priority items in docs/TODO.html, see the summary."
           fi
-
-  deploy:
-    needs: [quality-checks, build]
-    if: |
-      always() && inputs.track != 'skip' &&
-      needs.build.result == 'success' &&
-      (needs.quality-checks.result == 'success' || needs.quality-checks.result == 'skipped')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write # only users with push access see draft releases
-    env:
-      GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64 }}
-    steps:
-      # Release notes (whatsnew/whatsnew-<locale>) and the guidelines' upload script; a checkout takes seconds.
-      - uses: actions/checkout@v5
-        with:
-          submodules: true
-          token: ${{ secrets.GUIDELINES_TOKEN || github.token }}
-
-      - name: Download the bundle
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: v${{ needs.build.outputs.version }}+${{ needs.build.outputs.build_number }}
-        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern app-release.aab --dir build/
-
-      # One upload, then the same version code on every track named (guidelines/tool/play_upload.py).
-      - name: Upload to Google Play
-        shell: bash
-        env:
-          TRACK: ${{ inputs.track }}
-          STATUS: ${{ inputs.release_status }}
-          FRACTION: ${{ inputs.user_fraction }}
-          PACKAGE: ${{ needs.build.outputs.package }}
-          NAME: "${{ needs.build.outputs.version }} (${{ needs.build.outputs.build_number }})"
-          PLAY_SERVICE_ACCOUNT_JSON: play-service-account.json
-        run: |
-          [ -n "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64" ] || { echo "::error::Missing secret GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64"; exit 1; }
-          echo "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_B64" | base64 --decode > "$PLAY_SERVICE_ACCOUNT_JSON"
-          case "$TRACK" in
-            internal+closed-testing) tracks=internal,alpha ;;
-            closed-testing) tracks=alpha ;;
-            open-testing) tracks=beta ;;
-            *) tracks="$TRACK" ;;
-          esac
-          python3 guidelines/tool/play_upload.py --package "$PACKAGE" --aab build/app-release.aab \
-            --tracks "$tracks" --status "$STATUS" --fraction "$FRACTION" --name "$NAME" --whatsnew whatsnew
-
-  # Every build on Play maps to one commit: tag v<version>+<build> and a GitHub Release with the bundle.
-  tag:
-    needs: [build, deploy]
-    if: needs.deploy.result == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      VERSION: ${{ needs.build.outputs.version }}
-      BUILD: ${{ needs.build.outputs.build_number }}
-      TRACK: ${{ inputs.track }}
-    steps:
-      # The build job left the bundle on a draft release; publishing it creates the tag.
-      - name: Publish the tag and the release
-        shell: bash
-        run: |
-          tag="v${VERSION}+${BUILD}"
-          pre=true
-          [ "$TRACK" = "production" ] && pre=false
-          if [ "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" != "true" ]; then
-            echo "Release $tag is already published." && exit 0
-          fi
-          notes="$(gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" -f tag_name="$tag" \
-            -f target_commitish="$GITHUB_SHA" --jq .body || true)"
-          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease="$pre" \
-            --title "$VERSION ($BUILD), $TRACK" --notes "$notes"
